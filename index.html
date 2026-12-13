@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber-Navidad & Año Nuevo 2027 | Equipo de Ciberseguridad</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: JetBrains Mono & Orbitron/Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        display: ['"Outfit"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050811',
+                        midnight: '#0a1124',
+                        neonGreen: '#00ff88',
+                        electricCyan: '#00f0ff',
+                        festiveCrimson: '#ff2a5f',
+                        cyberGold: '#ffd700',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para atmósfera Cyber-Festiva */
+        body {
+            background-color: #050811;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 25%, rgba(255, 42, 95, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(0, 255, 136, 0.07) 0%, transparent 45%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Rejilla cibernética sutil en el fondo */
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+        }
+
+        /* Efectos de brillo neón */
+        .glow-green {
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3), inset 0 0 10px rgba(0, 255, 136, 0.1);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+        }
+        .glow-crimson {
+            box-shadow: 0 0 18px rgba(255, 42, 95, 0.35);
+        }
+        .text-glow {
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.6), 0 0 28px rgba(0, 240, 255, 0.4);
+        }
+        .text-glow-gold {
+            text-shadow: 0 0 14px rgba(255, 215, 0, 0.65);
+        }
+
+        /* Cursor parpadeante de terminal */
+        .cursor-blink {
+            display: inline-block;
+            width: 10px;
+            height: 1.2em;
+            background-color: #00ff88;
+            vertical-align: middle;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Animaciones del árbol SVG */
+        .circuit-line {
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: drawCircuit 2.5s ease-out forwards;
+        }
+        @keyframes drawCircuit {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .led-node {
+            transition: all 0.3s ease;
+            transform-origin: center;
+            transform-box: fill-box;
+        }
+        .led-node:hover {
+            transform: scale(1.45);
+            cursor: pointer;
+        }
+
+        /* Efecto holográfico en credencial VIP */
+        .vip-card {
+            background: linear-gradient(135deg, rgba(10, 17, 36, 0.95) 0%, rgba(16, 28, 56, 0.9) 50%, rgba(8, 14, 28, 0.98) 100%);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .vip-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 40%,
+                rgba(0, 255, 136, 0.08) 48%,
+                rgba(0, 240, 255, 0.14) 50%,
+                rgba(255, 215, 0, 0.08) 52%,
+                transparent 60%
+            );
+            transform: rotate(25deg);
+            animation: shimmer 6s infinite linear;
+            pointer-events: none;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-40%) translateY(-40%) rotate(25deg); }
+            100% { transform: translateX(40%) translateY(40%) rotate(25deg); }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050811; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00ff88; }
+    </style>
+</head>
+<body class="font-mono antialiased selection:bg-neonGreen selection:text-obsidian cyber-grid">
+
+    <!-- Canvas de fondo para Nieve Binaria (0 y 1 + copos) y Fuegos Artificiales Digitales -->
+    <canvas id="cyberCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Barra Superior de Estado SOC -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/80 border-b border-cyan-500/20">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neonGreen opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-neonGreen"></span>
+                </span>
+                <span class="text-xs sm:text-sm font-semibold tracking-wider text-neonGreen">
+                    SOC_STATUS: <span class="text-white">DEFCON_FESTIVE_2027</span>
+                </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span class="hidden md:inline-block text-xs text-slate-400">
+                    FIREWALL: <span class="text-electricCyan">MERRY_XMAS_v20.27</span>
+                </span>
+                <!-- Botón de Audio Chiptune -->
+                <button id="audioToggleBtn" onclick="toggleAudio()" 
+                    class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyberGold/50 bg-cyberGold/10 text-cyberGold hover:bg-cyberGold/20 transition-all cursor-pointer">
+                    <span id="audioIcon">🔇</span>
+                    <span id="audioText">Activar Villancico 8-Bit</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 pt-8 pb-20 space-y-20">
+
+        <!-- 1. HERO / TERMINAL FESTIVA -->
+        <section class="text-center space-y-6 pt-4">
+            <!-- Ventana de Terminal Simulada -->
+            <div class="max-w-3xl mx-auto rounded-xl overflow-hidden border border-neonGreen/40 bg-midnight/90 backdrop-blur-md shadow-2xl glow-green text-left">
+                <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-festiveCrimson"></span>
+                        <span class="w-3 h-3 rounded-full bg-cyberGold"></span>
+                        <span class="w-3 h-3 rounded-full bg-neonGreen"></span>
+                    </div>
+                    <span class="text-xs text-slate-400">root@cyber-soc-hq:~# bash</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-neonGreen/10 text-neonGreen border border-neonGreen/30">TLS 1.3 SECURED</span>
+                </div>
+                <div class="p-4 sm:p-6 space-y-2 text-xs sm:text-sm md:text-base">
+                    <div class="text-neonGreen font-semibold">
+                        <span class="text-electricCyan">guest@northpole-soc:~$</span> 
+                        <span id="typewriterText"></span><span class="cursor-blink"></span>
+                    </div>
+                    <div id="terminalOutput" class="text-slate-300 space-y-1 pt-2 hidden">
+                        <p class="text-slate-400">[+] Verificando integridad de paquetes festivos... <span class="text-neonGreen">OK (SHA-256 validado)</span></p>
+                        <p class="text-slate-400">[+] Desplegando parches de alegría, salud y éxito para 2027... <span class="text-neonGreen">100%</span></p>
+                        <p class="text-cyberGold font-semibold">[★] Acceso concedido al equipo de élite: SOC / Red Team / Blue Team / AppSec.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Título Principal Festivo -->
+            <div class="space-y-4 pt-4">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-festiveCrimson/40 bg-festiveCrimson/10 text-festiveCrimson text-xs font-bold tracking-widest uppercase">
+                    <span>🎄</span> Protocolo de Celebración Activo <span>🛡️</span>
+                </div>
+                <h1 class="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-tight text-white leading-tight">
+                    FELIZ NAVIDAD Y PRÓSPERO <br class="hidden sm:inline" />
+                    <span class="bg-gradient-to-r from-neonGreen via-electricCyan to-cyberGold bg-clip-text text-transparent text-glow">
+                        AÑO NUEVO 2027
+                    </span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed">
+                    A los guardianes incansables de la red, cazadores de amenazas y defensores del perímetro: 
+                    gracias por mantener cada bit a salvo durante todo el año. ¡Que el 2027 llegue con <span class="text-neonGreen font-semibold">cero brechas</span> y <span class="text-cyberGold font-semibold">máxima resiliencia</span>!
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. ÁRBOL DE NAVIDAD CIBERNÉTICO INTERACTIVO -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-midnight/70 border border-cyan-500/20 rounded-2xl p-6 sm:p-10 backdrop-blur-md">
+            
+            <!-- Columna Izquierda: Árbol SVG de Circuitos -->
+            <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
+                <div id="treeGlowBackdrop" class="absolute w-64 h-64 bg-neonGreen/10 rounded-full blur-3xl transition-all duration-500"></div>
+                
+                <svg id="cyberTreeSvg" viewBox="0 0 360 410" class="w-full max-w-[340px] h-auto relative z-10 drop-shadow-2xl">
+                    <defs>
+                        <filter id="neonBlur" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="3.5" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                        <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#0f172a"/>
+                            <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.4"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Base / Servidor Raíz -->
+                    <rect x="145" y="340" width="70" height="36" rx="6" fill="url(#trunkGrad)" stroke="#00f0ff" stroke-width="1.5"/>
+                    <line x1="158" y1="352" x2="202" y2="352" stroke="#00ff88" stroke-width="2" stroke-dasharray="4 3"/>
+                    <line x1="158" y1="364" x2="202" y2="364" stroke="#ff2a5f" stroke-width="2" stroke-dasharray="6 2"/>
+                    <rect x="115" y="376" width="130" height="10" rx="5" fill="#1e293b" stroke="#00ff88" stroke-width="1"/>
+
+                    <!-- Estructura de Circuitos del Árbol (Pistas PCB) -->
+                    <g stroke="#00ff88" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+                        <!-- Nivel Inferior -->
+                        <path class="circuit-line" d="M180 340 L180 65" />
+                        <path class="circuit-line" d="M180 320 L70 320 L110 265 L180 265" />
+                        <path class="circuit-line" d="M180 320 L290 320 L250 265 L180 265" />
+                        
+                        <!-- Nivel Medio -->
+                        <path class="circuit-line" d="M180 250 L95 250 L135 190 L180 190" />
+                        <path class="circuit-line" d="M180 250 L265 250 L225 190 L180 190" />
+
+                        <!-- Nivel Superior -->
+                        <path class="circuit-line" d="M180 175 L120 175 L155 115 L180 115" />
+                        <path class="circuit-line" d="M180 175 L240 175 L205 115 L180 115" />
+
+                        <!-- Cúspide -->
+                        <path class="circuit-line" d="M145 100 L180 55 L215 100" stroke="#00f0ff" />
+
+                        <!-- Trazas internas de microchips -->
+                        <polyline points="125,320 140,295 180,295" stroke="#00f0ff" stroke-width="1.4" opacity="0.7"/>
+                        <polyline points="235,320 220,295 180,295" stroke="#00f0ff" stroke-width="1.4" opacity="0.7"/>
+                        <polyline points="140,250 155,222 180,222" stroke="#00f0ff" stroke-width="1.4" opacity="0.7"/>
+                        <polyline points="220,250 205,222 180,222" stroke="#00f0ff" stroke-width="1.4" opacity="0.7"/>
+                    </g>
+
+                    <!-- Estrella / Escudo Root en la cima -->
+                    <g id="treeStar" filter="url(#neonBlur)" class="cursor-pointer" onclick="inspectNode('Root CA 2027', 'Certificado Raíz de Confianza renovado para todo el año.')">
+                        <polygon points="180,18 189,38 211,40 194,54 199,75 180,64 161,75 166,54 149,40 171,38" 
+                                 fill="#ffd700" stroke="#ffffff" stroke-width="1.2"/>
+                        <circle cx="180" cy="48" r="5" fill="#050811"/>
+                    </g>
+
+                    <!-- Nodos LED Interactivos (Esferas de Ciberseguridad) -->
+                    <g id="ledContainer" filter="url(#neonBlur)">
+                        <!-- Fila 1 -->
+                        <circle class="led-node" cx="155" cy="115" r="7" fill="#ff2a5f" data-title="WAF Shield" data-desc="Bloqueando el 100% de ataques SQLi e inyecciones de Grinch."/>
+                        <circle class="led-node" cx="205" cy="115" r="7" fill="#00f0ff" data-title="MFA Token" data-desc="Autenticación multifactor verificada en cada chimenea."/>
+                        <!-- Fila 2 -->
+                        <circle class="led-node" cx="120" cy="175" r="8" fill="#ffd700" data-title="Zero-Day Patch" data-desc="Sistemas críticos parchados antes de la cena navideña."/>
+                        <circle class="led-node" cx="180" cy="150" r="8" fill="#00ff88" data-title="SIEM Core" data-desc="Correlación de eventos navideños en tiempo real sin falsos positivos."/>
+                        <circle class="led-node" cx="240" cy="175" r="8" fill="#ff2a5f" data-title="EDR Sentinel" data-desc="Endpoints protegidos contra malware festivo."/>
+                        <!-- Fila 3 -->
+                        <circle class="led-node" cx="135" cy="190" r="7" fill="#00f0ff" data-title="VPN Tunnel" data-desc="Conexión remota cifrada para brindar desde cualquier lugar."/>
+                        <circle class="led-node" cx="225" cy="190" r="7" fill="#ffd700" data-title="Threat Intel" data-desc="IOCs actualizados: cero amenazas en el horizonte 2027."/>
+                        <!-- Fila 4 -->
+                        <circle class="led-node" cx="95" cy="250" r="9" fill="#00ff88" data-title="SOC Tier 1-3" data-desc="Analistas listos y alerta, manteniendo la paz digital."/>
+                        <circle class="led-node" cx="180" cy="222" r="8" fill="#ff2a5f" data-title="Red Team" data-desc="Simulaciones éticas superadas con éxito total."/>
+                        <circle class="led-node" cx="265" cy="250" r="9" fill="#00f0ff" data-title="Blue Team" data-desc="Defensa en profundidad impenetrable."/>
+                        <!-- Fila 5 -->
+                        <circle class="led-node" cx="110" cy="265" r="7" fill="#ffd700" data-title="Backup Inmutable" data-desc="Copias de seguridad listas y verificadas."/>
+                        <circle class="led-node" cx="250" cy="265" r="7" fill="#00ff88" data-title="Cloud Security" data-desc="Contenedores y clusters blindados."/>
+                        <!-- Fila 6 (Base) -->
+                        <circle class="led-node" cx="70" cy="320" r="9" fill="#ff2a5f" data-title="Zero Trust" data-desc="Nunca confiar, siempre verificar... ¡excepto los regalos!"/>
+                        <circle class="led-node" cx="140" cy="295" r="8" fill="#00f0ff" data-title="DLP Active" data-desc="Cero fugas de datos confidenciales."/>
+                        <circle class="led-node" cx="220" cy="295" r="8" fill="#ffd700" data-title="DevSecOps" data-desc="Código seguro desde el primer commit de 2027."/>
+                        <circle class="led-node" cx="290" cy="320" r="9" fill="#00ff88" data-title="99.999% Uptime" data-desc="Disponibilidad absoluta para celebrar sin interrupciones."/>
+                    </g>
+                </svg>
+
+                <!-- Tooltip interactivo al hacer clic en un nodo del árbol -->
+                <div id="nodeInspector" class="mt-3 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-electricCyan/40 text-center max-w-xs transition-all">
+                    <p id="nodeTitle" class="text-xs font-bold text-electricCyan">💡 Haz clic en cualquier nodo LED del árbol</p>
+                    <p id="nodeDesc" class="text-[11px] text-slate-300 mt-0.5">Inspecciona los módulos de defensa navideña activos.</p>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Controles Overclock y Telemetría Festiva -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold tracking-wider uppercase text-neonGreen">// ÁRBOL DE TOPOLOGÍA SEGURA</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                        Infraestructura Blindada para el Nuevo Año
+                    </h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Cada nodo de nuestro árbol representa el esfuerzo, la precisión y la camaradería de este equipo. Activa el <strong class="text-cyberGold">Modo Overclock</strong> para celebrar con fuegos artificiales digitales y música sintetizada.
+                    </p>
+                </div>
+
+                <!-- Métricas en vivo -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+                        <div class="text-lg sm:text-xl font-extrabold text-neonGreen">0</div>
+                        <div class="text-[11px] text-slate-400">Brechas 2026</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+                        <div class="text-lg sm:text-xl font-extrabold text-electricCyan">100%</div>
+                        <div class="text-[11px] text-slate-400">Parches OK</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+                        <div class="text-lg sm:text-xl font-extrabold text-cyberGold">2027</div>
+                        <div class="text-[11px] text-slate-400">Año Objetivo</div>
+                    </div>
+                </div>
+
+                <!-- Botón Principal de Overclock -->
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button id="overclockBtn" onclick="toggleOverclock()" 
+                        class="flex-1 py-3.5 px-6 rounded-xl font-display font-bold text-sm sm:text-base tracking-wide uppercase transition-all duration-300 cursor-pointer flex items-center justify-center gap-2.5 bg-gradient-to-r from-neonGreen to-electricCyan text-obsidian shadow-lg hover:scale-[1.02] active:scale-[0.98]">
+                        <span id="overclockIcon">⚡</span>
+                        <span id="overclockLabel">Activar Modo Overclock Festivo</span>
+                    </button>
+
+                    <button onclick="launchFireworkBurst()" 
+                        class="py-3.5 px-4 rounded-xl font-semibold text-xs sm:text-sm border border-festiveCrimson/60 bg-festiveCrimson/15 text-festiveCrimson hover:bg-festiveCrimson/25 transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <span>🎆</span> Lanzar Salva
+                    </button>
+                </div>
+
+                <p id="overclockStatus" class="text-xs text-slate-400 italic">
+                    Estado del reloj: Frecuencia nominal (60 Hz). Listo para overclocking navideño.
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. TARJETAS DE DESEOS DE CIBERSEGURIDAD (GRID INTERACTIVO) -->
+        <section class="space-y-8">
+            <div class="text-center space-y-2">
+                <span class="text-xs font-bold tracking-widest uppercase text-electricCyan">// PAYLOADS DE BUENOS DESEOS</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+                    Nuestros Deseos para el Equipo en 2027
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Tarjeta 1 -->
+                <article class="group p-6 rounded-2xl bg-midnight/80 border border-slate-800 hover:border-neonGreen transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(0,255,136,0.2)]">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-neonGreen/10 border border-neonGreen/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            🛡️
+                        </div>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-neonGreen/10 text-neonGreen font-semibold">
+                            CVSS: 0.0 (SAFE)
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white group-hover:text-neonGreen transition-colors mb-2">
+                        0 Vulnerabilidades Críticas
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Que nuestros servidores, endpoints y aplicaciones duerman tan tranquilos esta Navidad como en Nochebuena, libres de cualquier Zero-Day inesperado.
+                    </p>
+                </article>
+
+                <!-- Tarjeta 2 -->
+                <article class="group p-6 rounded-2xl bg-midnight/80 border border-slate-800 hover:border-electricCyan transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(0,240,255,0.2)]">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-electricCyan/10 border border-electricCyan/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            🎅
+                        </div>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-electricCyan/10 text-electricCyan font-semibold">
+                            MFA: VERIFIED
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white group-hover:text-electricCyan transition-colors mb-2">
+                        100% Uptime & Zero-Trust
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Que la única intrusión autorizada en estas fiestas sea la de Santa Claus por la chimenea, con token hardware y segundo factor de autenticación activado.
+                    </p>
+                </article>
+
+                <!-- Tarjeta 3 -->
+                <article class="group p-6 rounded-2xl bg-midnight/80 border border-slate-800 hover:border-festiveCrimson transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(255,42,95,0.2)]">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-festiveCrimson/10 border border-festiveCrimson/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            🚨
+                        </div>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-festiveCrimson/10 text-festiveCrimson font-semibold">
+                            ALERTAS P1: 0
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white group-hover:text-festiveCrimson transition-colors mb-2">
+                        Parches Aplicados a Tiempo
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Por un 2027 sin llamadas de guardia a las 3:00 AM, sin incidentes P1 en días festivos y con ventanas de mantenimiento que siempre salgan a la primera.
+                    </p>
+                </article>
+
+                <!-- Tarjeta 4 -->
+                <article class="group p-6 rounded-2xl bg-midnight/80 border border-slate-800 hover:border-cyberGold transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(255,215,0,0.2)]">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyberGold/10 border border-cyberGold/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            🔐
+                        </div>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-cyberGold/10 text-cyberGold font-semibold">
+                            AES-256-GCM
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white group-hover:text-cyberGold transition-colors mb-2">
+                        Cifrado de Extremo a Extremo
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Que la alegría, la salud, los nuevos proyectos y el éxito profesional lleguen a cada uno de ustedes y sus familias sin latencia ni pérdida de paquetes.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. GENERADOR DE CREDENCIAL / PASE VIP NAVIDEÑO 2027 -->
+        <section class="bg-midnight/80 border border-cyberGold/30 rounded-2xl p-6 sm:p-10 backdrop-blur-md">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Formulario -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold tracking-widest uppercase text-cyberGold">// GENERADOR DE ACCESO FESTIVO</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                            Tu Pase VIP Navideño 2027
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300">
+                            Personaliza tu credencial digital de celebración y comparte tu brindis con el resto del equipo.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="memberName" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                                Nombre o Alias / Handle:
+                            </label>
+                            <input type="text" id="memberName" maxlength="32" placeholder="Ej. Alex / @CyberGuardian"
+                                oninput="updateBadge()"
+                                class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 focus:border-neonGreen focus:outline-none text-sm text-white placeholder-slate-500 transition-colors"/>
+                        </div>
+
+                        <div>
+                            <label for="memberRole" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                                Especialidad / Escuadrón:
+                            </label>
+                            <select id="memberRole" onchange="updateBadge()"
+                                class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 focus:border-electricCyan focus:outline-none text-sm text-white transition-colors">
+                                <option value="Analista SOC">🛡️ Analista SOC (Blue Team)</option>
+                                <option value="Pentester / Red Team">⚔️ Pentester / Red Team</option>
+                                <option value="Arquitecto de Seguridad">🏗️ Arquitecto de Seguridad</option>
+                                <option value="Threat Hunter">🎯 Threat Hunter & CTI</option>
+                                <option value="Ingeniero DevSecOps">⚙️ Ingeniero DevSecOps</option>
+                                <option value="CISO / Líder Cyber">👑 CISO / Líder de Ciberseguridad</option>
+                            </select>
+                        </div>
+
+                        <div class="pt-1 flex flex-wrap gap-3">
+                            <button onclick="copyToastMessage()" 
+                                class="flex-1 py-2.5 px-4 rounded-xl bg-cyberGold/15 border border-cyberGold/50 text-cyberGold hover:bg-cyberGold/25 text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2">
+                                <span>📋</span> Copiar Brindis para Slack/Teams
+                            </button>
+                        </div>
+                        <p id="copyFeedback" class="text-xs text-neonGreen hidden">
+                            ✓ ¡Brindis copiado al portapapeles! Pégalo en el canal del equipo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Vista Previa de la Credencial VIP Animada -->
+                <div class="lg:col-span-7 flex justify-center">
+                    <div id="vipBadgeCard" class="vip-card w-full max-w-md rounded-2xl p-6 shadow-2xl animate-float">
+                        <!-- Cabecera de Credencial -->
+                        <div class="flex items-center justify-between border-b border-cyan-500/20 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-neonGreen to-electricCyan flex items-center justify-center text-obsidian font-black text-lg">
+                                    27
+                                </div>
+                                <div>
+                                    <div class="text-[10px] tracking-widest text-electricCyan font-bold uppercase">CYBERSECURITY DIVISION</div>
+                                    <div class="font-display font-extrabold text-white text-base">PASE VIP NAVIDEÑO 2027</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-festiveCrimson/20 border border-festiveCrimson/50 text-festiveCrimson text-[10px] font-bold">
+                                CLEARANCE: L5
+                            </span>
+                        </div>
+
+                        <!-- Cuerpo de Credencial -->
+                        <div class="py-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-[10px] text-slate-400 uppercase">OPERADOR AUTORIZADO</div>
+                                    <div id="badgeDisplayName" class="font-display font-black text-xl sm:text-2xl text-white tracking-wide">
+                                        AGENTE CYBER_2027
+                                    </div>
+                                </div>
+                                <div id="badgeEmoji" class="text-3xl">🛡️</div>
+                            </div>
+
+                            <div class="inline-block px-3 py-1 rounded-lg bg-neonGreen/10 border border-neonGreen/30 text-neonGreen text-xs font-semibold">
+                                <span id="badgeDisplayRole">Analista SOC (Blue Team)</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-slate-800 text-xs text-slate-300 leading-relaxed italic">
+                                "<span id="badgeDisplayWish">Que tus logs siempre estén limpios, tus alertas sean precisas y tu 2027 esté lleno de éxitos y tranquilidad junto a los tuyos.</span>"
+                            </div>
+                        </div>
+
+                        <!-- Pie con Hash y Código QR Simulado -->
+                        <div class="pt-3 border-t border-cyan-500/20 flex items-center justify-between text-[10px] text-slate-400">
+                            <div class="space-y-0.5">
+                                <div>HASH: <span id="badgeHash" class="text-cyberGold font-mono">0xXMAS2027...F9A1</span></div>
+                                <div>VÁLIDO: <span class="text-neonGreen">DIC 2026 - DIC 2027</span></div>
+                            </div>
+                            <!-- Mini matriz SVG estilo QR -->
+                            <svg width="36" height="36" viewBox="0 0 36 36" class="text-electricCyan opacity-80">
+                                <rect x="2" y="2" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <rect x="5" y="5" width="4" height="4" fill="currentColor"/>
+                                <rect x="24" y="2" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <rect x="27" y="5" width="4" height="4" fill="currentColor"/>
+                                <rect x="2" y="24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <rect x="5" y="27" width="4" height="4" fill="currentColor"/>
+                                <rect x="16" y="4" width="4" height="4" fill="#00ff88"/>
+                                <rect x="16" y="16" width="4" height="4" fill="#ffd700"/>
+                                <rect x="24" y="16" width="4" height="4" fill="currentColor"/>
+                                <rect x="16" y="24" width="4" height="4" fill="#ff2a5f"/>
+                                <rect x="28" y="28" width="6" height="6" fill="#00ff88"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-slate-800/80 bg-obsidian/90 py-8 text-center text-xs text-slate-400 space-y-2">
+        <p class="text-slate-300 font-semibold">
+            Hecho con 💚, código limpio y espíritu festivo para nuestro Equipo de Ciberseguridad.
+        </p>
+        <p>
+            <span class="text-neonGreen">EOF</span> // Que el 2027 sea un año de innovación, resiliencia y grandes victorias.
+        </p>
+    </footer>
+
+    <!-- Lógica JavaScript: Efecto Terminal, Canvas Nieve Binaria + Fuegos Artificiales, Audio Chiptune y Credencial VIP -->
+    <script>
+        /* ==========================================================================
+           1. EFECTO MÁQUINA DE ESCRIBIR EN TERMINAL
+           ========================================================================== */
+        const commandText = 'sudo ./celebrate_holidays.sh --team="CyberSecurity" --year=2027';
+        const typewriterEl = document.getElementById('typewriterText');
+        const terminalOutputEl = document.getElementById('terminalOutput');
+        let charIndex = 0;
+
+        function runTypewriter() {
+            if (charIndex < commandText.length) {
+                typewriterEl.textContent += commandText.charAt(charIndex);
+                charIndex++;
+                setTimeout(runTypewriter, 45);
+            } else {
+                setTimeout(() => {
+                    terminalOutputEl.classList.remove('hidden');
+                }, 350);
+            }
+        }
+
+        /* ==========================================================================
+           2. CANVAS: NIEVE BINARIA (0, 1 Y COPOS) + FUEGOS ARTIFICIALES DIGITALES
+           ========================================================================== */
+        const canvas = document.getElementById('cyberCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let snowParticles = [];
+        let fireworks = [];
+        let fireworkParticles = [];
+        let isOverclocked = false;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Inicializar partículas de nieve binaria
+        const glyphs = ['0', '1', '❄', '0', '1', '✦'];
+        const snowColors = ['#00ff88', '#00f0ff', '#ffffff', '#ffd700'];
+
+        function initSnow() {
+            const count = Math.min(Math.floor(width / 14), 110);
+            snowParticles = [];
+            for (let i = 0; i < count; i++) {
+                snowParticles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    speedY: 0.6 + Math.random() * 1.4,
+                    speedX: (Math.random() - 0.5) * 0.6,
+                    size: 10 + Math.random() * 6,
+                    glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
+                    color: snowColors[Math.floor(Math.random() * snowColors.length)],
+                    opacity: 0.25 + Math.random() * 0.55
+                });
+            }
+        }
+        initSnow();
+
+        // Clase para Fuegos Artificiales Digitales
+        function launchFireworkBurst(customX, customY) {
+            const targetX = customX || (width * 0.15 + Math.random() * width * 0.7);
+            const targetY = customY || (height * 0.12 + Math.random() * height * 0.4);
+            const palette = ['#00ff88', '#00f0ff', '#ff2a5f', '#ffd700'];
+            const color = palette[Math.floor(Math.random() * palette.length)];
+
+            const particleCount = 42;
+            for (let i = 0; i < particleCount; i++) {
+                const angle = (Math.PI * 2 * i) / particleCount;
+                const speed = 1.5 + Math.random() * 3.8;
+                fireworkParticles.push({
+                    x: targetX,
+                    y: targetY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: 0.014 + Math.random() * 0.015,
+                    color: color,
+                    char: Math.random() > 0.5 ? (Math.random() > 0.5 ? '1' : '0') : '•'
+                });
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Dibujar nieve binaria
+            const speedMultiplier = isOverclocked ? 2.4 : 1;
+            snowParticles.forEach(p => {
+                p.y += p.speedY * speedMultiplier;
+                p.x += p.speedX * speedMultiplier;
+
+                if (p.y > height + 20) {
+                    p.y = -15;
+                    p.x = Math.random() * width;
+                }
+                if (p.x > width) p.x = 0;
+                if (p.x < 0) p.x = width;
+
+                ctx.save();
+                ctx.globalAlpha = p.opacity;
+                ctx.fillStyle = p.color;
+                ctx.font = `${p.size}px "JetBrains Mono", monospace`;
+                ctx.fillText(p.glyph, p.x, p.y);
+                ctx.restore();
+            });
+
+            // Lanzar fuegos artificiales automáticos en Modo Overclock
+            if (isOverclocked && Math.random() < 0.06) {
+                launchFireworkBurst();
+            }
+
+            // Actualizar y dibujar explosiones de fuegos artificiales
+            for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+                const fp = fireworkParticles[i];
+                fp.x += fp.vx;
+                fp.y += fp.vy;
+                fp.vy += 0.04; // gravedad suave
+                fp.alpha -= fp.decay;
+
+                if (fp.alpha <= 0) {
+                    fireworkParticles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = fp.alpha;
+                ctx.fillStyle = fp.color;
+                ctx.font = 'bold 12px "JetBrains Mono", monospace';
+                ctx.fillText(fp.char, fp.x, fp.y);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        /* ==========================================================================
+           3. INTERACTIVIDAD DEL ÁRBOL LED Y MODO OVERCLOCK
+           ========================================================================== */
+        const ledNodes = document.querySelectorAll('.led-node');
+        const ledColors = ['#00ff88', '#00f0ff', '#ff2a5f', '#ffd700'];
+
+        // Parpadeo orgánico de las luces LED del árbol
+        setInterval(() => {
+            ledNodes.forEach((node, idx) => {
+                if (isOverclocked || Math.random() > 0.65) {
+                    const nextColor = ledColors[(idx + Math.floor(Math.random() * ledColors.length)) % ledColors.length];
+                    node.setAttribute('fill', nextColor);
+                }
+            });
+        }, 550);
+
+        // Clic en cada nodo del árbol
+        ledNodes.forEach(node => {
+            node.addEventListener('click', () => {
+                const title = node.getAttribute('data-title');
+                const desc = node.getAttribute('data-desc');
+                inspectNode(title, desc);
+            });
+        });
+
+        function inspectNode(title, desc) {
+            const titleEl = document.getElementById('nodeTitle');
+            const descEl = document.getElementById('nodeDesc');
+            titleEl.textContent = `⚡ Módulo Activo: ${title}`;
+            descEl.textContent = desc;
+        }
+
+        function toggleOverclock() {
+            isOverclocked = !isOverclocked;
+            const btn = document.getElementById('overclockBtn');
+            const label = document.getElementById('overclockLabel');
+            const status = document.getElementById('overclockStatus');
+            const backdrop = document.getElementById('treeGlowBackdrop');
+
+            if (isOverclocked) {
+                label.textContent = 'Desactivar Modo Overclock';
+                btn.classList.remove('from-neonGreen', 'to-electricCyan');
+                btn.classList.add('from-festiveCrimson', 'to-cyberGold');
+                status.textContent = '🔥 OVERCLOCK ACTIVO: Frecuencia 5.2 GHz | Fuegos artificiales y luces al máximo.';
+                status.classList.add('text-cyberGold');
+                backdrop.classList.remove('bg-neonGreen/10');
+                backdrop.classList.add('bg-cyberGold/25', 'scale-125');
+                launchFireworkBurst();
+                launchFireworkBurst();
+                if (!isPlayingAudio) {
+                    startChiptune();
+                }
+            } else {
+                label.textContent = 'Activar Modo Overclock Festivo';
+                btn.classList.remove('from-festiveCrimson', 'to-cyberGold');
+                btn.classList.add('from-neonGreen', 'to-electricCyan');
+                status.textContent = 'Estado del reloj: Frecuencia nominal (60 Hz). Listo para overclocking navideño.';
+                status.classList.remove('text-cyberGold');
+                backdrop.classList.remove('bg-cyberGold/25', 'scale-125');
+                backdrop.classList.add('bg-neonGreen/10');
+            }
+        }
+
+        /* ==========================================================================
+           4. SINTETIZADOR DE VILLANCICO 8-BIT (WEB AUDIO API SIN ARCHIVOS EXTERNOS)
+           ========================================================================== */
+        let audioCtx = null;
+        let isPlayingAudio = false;
+        let melodyTimer = null;
+
+        // Melodía de "Jingle Bells" en frecuencias Hz + duración en ms
+        const jingleBellsNotes = [
+            { f: 329.63, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 440 }, // E E E
+            { f: 329.63, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 440 }, // E E E
+            { f: 329.63, d: 220 }, { f: 392.00, d: 220 }, { f: 261.63, d: 320 }, { f: 293.66, d: 140 }, { f: 329.63, d: 650 }, // E G C D E
+            { f: 349.23, d: 220 }, { f: 349.23, d: 220 }, { f: 349.23, d: 320 }, { f: 349.23, d: 140 }, // F F F F
+            { f: 349.23, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 220 }, // F E E E
+            { f: 329.63, d: 220 }, { f: 293.66, d: 220 }, { f: 293.66, d: 220 }, { f: 329.63, d: 220 }, { f: 293.66, d: 420 }, { f: 392.00, d: 450 } // E D D E D G
+        ];
+
+        function playTone(freq, duration) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'square'; // Onda cuadrada clásica 8-bit
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration / 1000);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration / 1000);
+        }
+
+        function startChiptune() {
+            if (isPlayingAudio) return;
+            isPlayingAudio = true;
+            updateAudioUI();
+            let noteIdx = 0;
+
+            function step() {
+                if (!isPlayingAudio) return;
+                const note = jingleBellsNotes[noteIdx];
+                playTone(note.f, note.d * 0.9);
+                noteIdx = (noteIdx + 1) % jingleBellsNotes.length;
+                const pause = noteIdx === 0 ? 900 : note.d + 40;
+                melodyTimer = setTimeout(step, pause);
+            }
+            step();
+        }
+
+        function stopChiptune() {
+            isPlayingAudio = false;
+            clearTimeout(melodyTimer);
+            updateAudioUI();
+        }
+
+        function toggleAudio() {
+            if (isPlayingAudio) {
+                stopChiptune();
+            } else {
+                startChiptune();
+            }
+        }
+
+        function updateAudioUI() {
+            const icon = document.getElementById('audioIcon');
+            const text = document.getElementById('audioText');
+            if (isPlayingAudio) {
+                icon.textContent = '🔊';
+                text.textContent = 'Silenciar Villancico';
+            } else {
+                icon.textContent = '🔇';
+                text.textContent = 'Activar Villancico 8-Bit';
+            }
+        }
+
+        /* ==========================================================================
+           5. GENERADOR DE CREDENCIAL VIP NAVIDEÑA 2027
+           ========================================================================== */
+        const roleWishes = {
+            'Analista SOC': {
+                emoji: '🛡️',
+                wish: 'Que tus dashboards brillen solo con luces navideñas, tus alertas sean siempre verdaderos positivos y tu 2027 sea de total tranquilidad.'
+            },
+            'Pentester / Red Team': {
+                emoji: '⚔️',
+                wish: 'Que encuentres todas las banderas del éxito en 2027, escales privilegios hacia tus mayores metas y disfrutes de unas fiestas sin bloqueos.'
+            },
+            'Arquitecto de Seguridad': {
+                emoji: '🏗️',
+                wish: 'Que cada diseño en 2027 sea tan sólido como un búnker Zero-Trust y tan armonioso como una noche de paz en familia.'
+            },
+            'Threat Hunter': {
+                emoji: '🎯',
+                wish: 'Que en 2027 caces grandes oportunidades, mantengas cada amenaza a raya y celebres estas fiestas con la satisfacción del deber cumplido.'
+            },
+            'Ingeniero DevSecOps': {
+                emoji: '⚙️',
+                wish: 'Que todos tus pipelines desplieguen felicidad en verde, cero regresiones y un 2027 automatizado hacia el éxito.'
+            },
+            'CISO / Líder Cyber': {
+                emoji: '👑',
+                wish: 'Gracias por guiar al escuadrón con visión y liderazgo. ¡Por un 2027 con riesgo residual mínimo y logros extraordinarios!'
+            }
+        };
+
+        function simpleHash(str) {
+            let hash = 2027;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash |= 0;
+            }
+            return '0x' + Math.abs(hash).toString(16).toUpperCase().padStart(8, 'F');
+        }
+
+        function updateBadge() {
+            const nameInput = document.getElementById('memberName').value.trim();
+            const roleSelect = document.getElementById('memberRole').value;
+            const displayName = nameInput ? nameInput.toUpperCase() : 'AGENTE CYBER_2027';
+            const roleData = roleWishes[roleSelect] || roleWishes['Analista SOC'];
+
+            document.getElementById('badgeDisplayName').textContent = displayName;
+            document.getElementById('badgeDisplayRole').textContent = roleSelect;
+            document.getElementById('badgeEmoji').textContent = roleData.emoji;
+            document.getElementById('badgeDisplayWish').textContent = roleData.wish;
+            document.getElementById('badgeHash').textContent = `${simpleHash(displayName + roleSelect)}...2027`;
+        }
+
+        function copyToastMessage() {
+            const name = document.getElementById('badgeDisplayName').textContent;
+            const role = document.getElementById('badgeDisplayRole').textContent;
+            const wish = document.getElementById('badgeDisplayWish').textContent;
+
+            const message = `🎄🛡️ ¡Feliz Navidad y Próspero Año Nuevo 2027, equipo! 🛡️🎄\nOperador: ${name} (${role})\n"${wish}"\n#CyberNavidad2027 #ZeroTrust #BlueTeam #RedTeam`;
+
+            // Uso de textarea temporal + execCommand para máxima compatibilidad en iframes
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = message;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const feedback = document.getElementById('copyFeedback');
+            feedback.classList.remove('hidden');
+            launchFireworkBurst();
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Inicialización al cargar la ventana
+        window.onload = function() {
+            runTypewriter();
+            animateCanvas();
+            updateBadge();
+        };
+    </script>
+</body>
+</html>
