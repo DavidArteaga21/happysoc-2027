@@ -2,27 +2,28 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Feliz Navidad y Próspero Año Nuevo 2027 - Scitum Colombia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#020813">
+    <title>Feliz Navidad y Próspero Año Nuevo 2027 — Scitum Colombia</title>
     <style>
         /* ==========================================================================
-           RESET & VARIABLES CORPORATIVAS FESTIVAS SCITUM COLOMBIA (100% NATIVO)
+           RESET & VARIABLES DE DISEÑO (100% AUTOCONTENIDO, SIN DEPENDENCIAS)
            ========================================================================== */
         :root {
-            --bg-deep: #040914;
-            --bg-card: #0a1428;
-            --bg-card-alt: #0f1d38;
-            --scitum-red: #e30613;
-            --scitum-red-glow: rgba(227, 6, 19, 0.45);
-            --cyber-cyan: #00e5ff;
-            --cyber-blue: #0077ff;
-            --neon-green: #00e676;
+            --bg-deep: #020813;
+            --bg-navy: #07142b;
+            --bg-card: rgba(9, 24, 52, 0.88);
+            --scitum-blue: #0066cc;
+            --scitum-cyan: #00b4d8;
+            --scitum-light: #48cae4;
             --cyber-gold: #ffd166;
-            --text-main: #f8fafc;
+            --neon-emerald: #06d6a0;
+            --festive-red: #e63946;
+            --text-main: #f1f5f9;
             --text-muted: #94a3b8;
-            --border-glass: rgba(255, 255, 255, 0.12);
+            --border-glow: rgba(0, 180, 216, 0.35);
             --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
         }
 
         * {
@@ -34,22 +35,27 @@
 
         html, body {
             width: 100%;
-            min-height: 100vh;
+            min-height: 100%;
             background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(0, 102, 204, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(0, 180, 216, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(230, 57, 70, 0.12) 0%, transparent 50%);
             color: var(--text-main);
             font-family: var(--font-sans);
             overflow-x: hidden;
             line-height: 1.5;
         }
 
-        body {
+        /* Rejilla tecnológica de fondo */
+        .cyber-grid-bg {
+            background-size: 36px 36px;
             background-image:
-                radial-gradient(circle at 20% 10%, rgba(227, 6, 19, 0.16) 0%, transparent 45%),
-                radial-gradient(circle at 85% 25%, rgba(0, 229, 255, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 50% 90%, rgba(0, 119, 255, 0.14) 0%, transparent 50%);
+                linear-gradient(to right, rgba(0, 180, 216, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 180, 216, 0.045) 1px, transparent 1px);
         }
 
-        /* Canvas de fondo (Nieve binaria y fuegos artificiales) */
+        /* Canvas fijo para nieve binaria y fuegos artificiales */
         #bgCanvas {
             position: fixed;
             inset: 0;
@@ -60,36 +66,104 @@
         }
 
         /* ==========================================================================
-           1. PANTALLA DE INTRO (SPLASH SCREEN TÁCTIL)
+           1. BOTÓN FLOTANTE DE AUDIO DESDE EL INICIO (Z-INDEX MÁXIMO)
            ========================================================================== */
-        #introScreen {
+        .floating-audio-btn {
+            position: fixed;
+            top: max(14px, env(safe-area-inset-top));
+            right: 14px;
+            z-index: 9999;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 209, 102, 0.65);
+            background: rgba(5, 16, 36, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--cyber-gold);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55), 0 0 15px rgba(255, 209, 102, 0.25);
+            transition: transform 0.2s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+            user-select: none;
+        }
+
+        .floating-audio-btn:active {
+            transform: scale(0.94);
+        }
+
+        .floating-audio-btn.playing {
+            border-color: var(--neon-emerald);
+            color: var(--neon-emerald);
+            background: rgba(6, 40, 32, 0.92);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55), 0 0 18px rgba(6, 214, 160, 0.38);
+            animation: audioPulse 1.6s infinite ease-in-out;
+        }
+
+        @keyframes audioPulse {
+            0%, 100% { box-shadow: 0 0 12px rgba(6, 214, 160, 0.35); }
+            50% { box-shadow: 0 0 24px rgba(6, 214, 160, 0.7); }
+        }
+
+        .audio-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+
+        .audio-bars span {
+            width: 2.5px;
+            height: 4px;
+            background: currentColor;
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+
+        .floating-audio-btn.playing .audio-bars span:nth-child(1) { animation: eqBar 0.5s infinite alternate; }
+        .floating-audio-btn.playing .audio-bars span:nth-child(2) { animation: eqBar 0.35s infinite alternate 0.15s; }
+        .floating-audio-btn.playing .audio-bars span:nth-child(3) { animation: eqBar 0.45s infinite alternate 0.25s; }
+
+        @keyframes eqBar {
+            0% { height: 3px; }
+            100% { height: 12px; }
+        }
+
+        /* ==========================================================================
+           2. PANTALLA DE INTRO (SPLASH SCREEN MÓVIL)
+           ========================================================================== */
+        #introOverlay {
             position: fixed;
             inset: 0;
-            z-index: 100;
-            background: linear-gradient(165deg, #030712 0%, #091326 60%, #140710 100%);
+            z-index: 5000;
+            background: radial-gradient(circle at 50% 20%, #071936 0%, #020813 85%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 64px 16px 24px;
             overflow-y: auto;
-            transition: opacity 0.55s ease, transform 0.55s ease;
+            transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
-        #introScreen.hidden-intro {
+        #introOverlay.hidden-intro {
             opacity: 0;
             transform: scale(1.04);
             pointer-events: none;
         }
 
-        .intro-box {
+        .intro-card {
             width: 100%;
-            max-width: 440px;
-            background: rgba(10, 20, 40, 0.92);
-            border: 1px solid rgba(227, 6, 19, 0.45);
+            max-width: 460px;
+            background: rgba(7, 20, 43, 0.92);
+            border: 1px solid rgba(0, 180, 216, 0.4);
             border-radius: 24px;
             padding: 20px 18px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(227, 6, 19, 0.25);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7), 0 0 35px rgba(0, 102, 204, 0.3);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -97,104 +171,161 @@
             text-align: center;
         }
 
-        /* Logo SCITUM COLOMBIA en Intro */
-        .scitum-brand-pill {
+        /* Logo SCITUM COLOMBIA */
+        .scitum-logo-box {
             display: inline-flex;
             align-items: center;
             gap: 12px;
-            background: rgba(4, 9, 20, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.14);
             padding: 10px 18px;
             border-radius: 16px;
+            background: rgba(2, 8, 19, 0.85);
+            border: 1px solid rgba(0, 180, 216, 0.45);
         }
 
         .scitum-wordmark {
             text-align: left;
+        }
+
+        .scitum-title {
+            font-weight: 900;
+            font-size: 24px;
+            letter-spacing: 0.2em;
+            color: #ffffff;
             line-height: 1;
         }
 
-        .scitum-wordmark .title {
-            font-size: 1.65rem;
-            font-weight: 900;
-            letter-spacing: 0.18em;
-            color: #ffffff;
-        }
-
-        .scitum-wordmark .subtitle {
-            font-size: 0.72rem;
-            font-weight: 800;
+        .scitum-sub {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
             letter-spacing: 0.28em;
-            color: var(--scitum-red);
+            color: var(--scitum-light);
             margin-top: 4px;
+            text-transform: uppercase;
         }
 
-        /* Escenario del Santa Claus Bailando */
+        /* Escenario de Santa Claus Bailando */
         .santa-stage {
             width: 100%;
-            background: radial-gradient(circle at 50% 60%, rgba(227, 6, 19, 0.18), rgba(4, 9, 20, 0.9) 75%);
-            border: 1px solid rgba(0, 229, 255, 0.22);
+            background: radial-gradient(circle at 50% 60%, rgba(0, 102, 204, 0.24), rgba(2, 8, 19, 0.9) 75%);
+            border: 1px solid rgba(0, 180, 216, 0.28);
             border-radius: 18px;
-            padding: 10px 8px 12px;
+            padding: 12px 10px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        /* Animaciones del Santa Bailarín */
+        .santa-stage.music-active {
+            border-color: rgba(255, 209, 102, 0.65);
+            box-shadow: inset 0 0 25px rgba(255, 209, 102, 0.15), 0 0 22px rgba(0, 180, 216, 0.3);
+        }
+
+        /* Animaciones del Santa Claus */
         @keyframes santaBounce {
-            0%, 100% { transform: translateY(0px) rotate(-2deg); }
-            25% { transform: translateY(-8px) rotate(1.5deg); }
-            50% { transform: translateY(0px) rotate(2deg); }
-            75% { transform: translateY(-7px) rotate(-1.5deg); }
+            0%, 100% { transform: translateY(0px) rotate(-2.5deg); }
+            25% { transform: translateY(-9px) rotate(1.5deg); }
+            50% { transform: translateY(0px) rotate(2.5deg); }
+            75% { transform: translateY(-8px) rotate(-1.5deg); }
         }
-        @keyframes armLeftSwing {
-            0%, 100% { transform: rotate(-22deg); }
-            50% { transform: rotate(28deg); }
+        @keyframes santaHips {
+            0%, 100% { transform: translateX(-3px) rotate(-3deg); }
+            50% { transform: translateX(3px) rotate(3deg); }
         }
-        @keyframes armRightSwing {
-            0%, 100% { transform: rotate(26deg); }
+        @keyframes armLeftDance {
+            0%, 100% { transform: rotate(-20deg); }
+            50% { transform: rotate(32deg); }
+        }
+        @keyframes armRightDance {
+            0%, 100% { transform: rotate(28deg); }
             50% { transform: rotate(-24deg); }
         }
-        @keyframes hatWiggle {
-            0%, 100% { transform: rotate(0deg) translate(0, 0); }
-            50% { transform: rotate(14deg) translate(3px, -4px); }
+        @keyframes hatBounce {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(4px, -5px) rotate(15deg); }
         }
-        @keyframes legStepL {
-            0%, 100% { transform: translateY(0px); }
+        @keyframes footLeft {
+            0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-5px); }
         }
-        @keyframes legStepR {
+        @keyframes footRight {
             0%, 100% { transform: translateY(-5px); }
-            50% { transform: translateY(0px); }
+            50% { transform: translateY(0); }
         }
-        @keyframes floatNoteA {
+        @keyframes noteRise1 {
             0% { opacity: 0; transform: translate(0, 6px) scale(0.8); }
-            45% { opacity: 1; }
-            100% { opacity: 0; transform: translate(-14px, -22px) scale(1.2); }
+            40% { opacity: 1; }
+            100% { opacity: 0; transform: translate(-14px, -24px) scale(1.2); }
         }
-        @keyframes floatNoteB {
+        @keyframes noteRise2 {
             0% { opacity: 0; transform: translate(0, 6px) scale(0.8); }
-            45% { opacity: 1; }
-            100% { opacity: 0; transform: translate(14px, -25px) scale(1.2); }
-        }
-        @keyframes ledFloorPulse {
-            0%, 100% { opacity: 0.45; }
-            50% { opacity: 1; }
+            40% { opacity: 1; }
+            100% { opacity: 0; transform: translate(15px, -26px) scale(1.2); }
         }
 
-        .santa-torso { animation: santaBounce 0.68s ease-in-out infinite; transform-origin: 100px 145px; }
-        .santa-arm-l { animation: armLeftSwing 0.68s ease-in-out infinite; transform-origin: 68px 102px; }
-        .santa-arm-r { animation: armRightSwing 0.68s ease-in-out infinite; transform-origin: 132px 102px; }
-        .santa-pom { animation: hatWiggle 0.68s ease-in-out infinite; transform-origin: 118px 40px; }
-        .santa-leg-l { animation: legStepL 0.68s ease-in-out infinite; }
-        .santa-leg-r { animation: legStepR 0.68s ease-in-out infinite; }
-        .note-a { animation: floatNoteA 1.5s ease-out infinite; }
-        .note-b { animation: floatNoteB 1.8s ease-out infinite 0.4s; }
-        .led-floor { animation: ledFloorPulse 0.68s ease-in-out infinite; }
+        .santa-body {
+            animation: santaBounce 0.72s ease-in-out infinite;
+            transform-origin: 100px 150px;
+        }
+        .santa-torso {
+            animation: santaHips 0.72s ease-in-out infinite;
+            transform-origin: 100px 132px;
+        }
+        .santa-left-arm {
+            animation: armLeftDance 0.72s ease-in-out infinite;
+            transform-origin: 68px 104px;
+        }
+        .santa-right-arm {
+            animation: armRightDance 0.72s ease-in-out infinite;
+            transform-origin: 132px 104px;
+        }
+        .santa-pom {
+            animation: hatBounce 0.72s ease-in-out infinite;
+            transform-origin: 118px 42px;
+        }
+        .santa-left-leg { animation: footLeft 0.72s ease-in-out infinite; }
+        .santa-right-leg { animation: footRight 0.72s ease-in-out infinite; }
+        .note-1 { animation: noteRise1 1.5s ease-out infinite; }
+        .note-2 { animation: noteRise2 1.8s ease-out infinite 0.45s; }
+
+        /* Aceleración rítmica cuando el audio está encendido */
+        .santa-stage.music-active .santa-body,
+        .santa-stage.music-active .santa-torso,
+        .santa-stage.music-active .santa-left-arm,
+        .santa-stage.music-active .santa-right-arm,
+        .santa-stage.music-active .santa-pom,
+        .santa-stage.music-active .santa-left-leg,
+        .santa-stage.music-active .santa-right-leg {
+            animation-duration: 0.48s;
+        }
+
+        .santa-badge {
+            margin-top: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(0, 102, 204, 0.25);
+            border: 1px solid rgba(0, 180, 216, 0.45);
+            color: var(--scitum-light);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .santa-stage.music-active .santa-badge {
+            background: rgba(255, 209, 102, 0.2);
+            border-color: var(--cyber-gold);
+            color: var(--cyber-gold);
+        }
 
         /* Terminal Festiva en Intro */
-        .terminal-card {
+        .intro-terminal {
             width: 100%;
-            background: #020611;
-            border: 1px solid rgba(0, 229, 255, 0.28);
+            background: #020813;
+            border: 1px solid rgba(0, 180, 216, 0.35);
             border-radius: 14px;
             overflow: hidden;
             text-align: left;
@@ -202,361 +333,305 @@
         }
 
         .terminal-bar {
-            background: #0f172a;
-            padding: 7px 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 0.68rem;
+            padding: 7px 12px;
+            background: #0c192e;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+            font-size: 10px;
             color: var(--text-muted);
         }
 
-        .dots { display: flex; gap: 5px; }
-        .dot { width: 9px; height: 9px; border-radius: 50%; }
-        .dot-r { background: #ef4444; }
-        .dot-y { background: #f59e0b; }
-        .dot-g { background: #10b981; }
+        .terminal-dots {
+            display: flex;
+            gap: 5px;
+        }
+        .terminal-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
 
         .terminal-body {
-            padding: 12px;
-            font-size: 0.74rem;
-            min-height: 118px;
+            padding: 10px 12px;
+            font-size: 11px;
+            min-height: 98px;
             display: flex;
             flex-direction: column;
             gap: 5px;
         }
 
-        .cursor {
+        .cursor-blink {
             display: inline-block;
             width: 7px;
-            height: 13px;
-            background: var(--cyber-cyan);
+            height: 12px;
+            background: var(--scitum-cyan);
             vertical-align: middle;
             animation: blink 0.85s step-end infinite;
         }
         @keyframes blink { 50% { opacity: 0; } }
 
-        .progress-track {
-            width: 100%;
-            height: 5px;
-            background: #1e293b;
-            border-radius: 99px;
-            overflow: hidden;
-            margin-top: 4px;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 10%;
-            background: linear-gradient(90deg, var(--scitum-red), var(--cyber-gold), var(--cyber-cyan));
-            transition: width 0.3s ease;
-        }
-
-        .btn-enter {
+        .enter-btn {
             width: 100%;
             padding: 15px 18px;
             border: none;
             border-radius: 16px;
-            background: linear-gradient(135deg, var(--scitum-red) 0%, #b91c1c 100%);
+            background: linear-gradient(135deg, var(--scitum-blue) 0%, var(--scitum-cyan) 100%);
             color: #ffffff;
-            font-size: 0.95rem;
+            font-size: 15px;
             font-weight: 800;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
             cursor: pointer;
-            box-shadow: 0 8px 24px var(--scitum-red-glow);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: transform 0.15s ease, filter 0.2s ease;
+            box-shadow: 0 8px 25px rgba(0, 180, 216, 0.4);
+            transition: transform 0.2s ease, filter 0.2s ease;
         }
-        .btn-enter:active { transform: scale(0.97); }
+
+        .enter-btn:active {
+            transform: scale(0.97);
+        }
 
         /* ==========================================================================
-           2. LAYOUT PRINCIPAL MOBILE-FIRST
+           3. CONTENIDO PRINCIPAL (MOBILE-FIRST)
            ========================================================================== */
         .app-header {
             position: sticky;
             top: 0;
-            z-index: 30;
-            background: rgba(4, 9, 20, 0.88);
+            z-index: 100;
+            background: rgba(2, 8, 19, 0.88);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 10px 14px;
-        }
-
-        .header-inner {
-            max-width: 640px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+            border-bottom: 1px solid rgba(0, 180, 216, 0.22);
+            padding: 12px 16px;
+            padding-right: 128px; /* Espacio reservado para el botón flotante de audio */
         }
 
         .header-brand {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 10px;
         }
 
         .header-brand-text {
             display: flex;
             flex-direction: column;
-            line-height: 1.05;
         }
 
-        .header-brand-text strong {
-            font-size: 1.05rem;
-            letter-spacing: 0.16em;
+        .header-brand-title {
             font-weight: 900;
+            font-size: 16px;
+            letter-spacing: 0.16em;
+            color: #ffffff;
+            line-height: 1.1;
         }
 
-        .header-brand-text span {
-            font-size: 0.62rem;
-            letter-spacing: 0.22em;
-            color: var(--scitum-red);
-            font-weight: 800;
-        }
-
-        .btn-mini {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            color: #f8fafc;
-            padding: 7px 11px;
-            border-radius: 10px;
-            font-size: 0.72rem;
+        .header-brand-sub {
+            font-family: var(--font-mono);
+            font-size: 10px;
             font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+            letter-spacing: 0.2em;
+            color: var(--scitum-light);
         }
-        .btn-mini:active { transform: scale(0.96); }
 
-        .container {
+        .main-container {
             position: relative;
             z-index: 10;
-            max-width: 640px;
+            max-width: 680px;
             margin: 0 auto;
-            padding: 18px 14px 48px;
+            padding: 24px 16px 64px;
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            gap: 28px;
         }
 
-        /* Hero Principal */
-        .hero-card {
-            background: linear-gradient(160deg, rgba(15, 29, 56, 0.9) 0%, rgba(10, 20, 40, 0.95) 100%);
-            border: 1px solid rgba(0, 229, 255, 0.25);
-            border-radius: 24px;
-            padding: 22px 16px;
+        /* Hero Section */
+        .hero-section {
             text-align: center;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
         }
 
-        .festive-chip {
+        .hero-pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(227, 6, 19, 0.18);
-            border: 1px solid rgba(227, 6, 19, 0.45);
-            color: #fda4af;
-            font-size: 0.7rem;
-            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(0, 102, 204, 0.22);
+            border: 1px solid rgba(0, 180, 216, 0.45);
+            color: var(--scitum-light);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
             letter-spacing: 0.08em;
-            padding: 5px 12px;
-            border-radius: 99px;
-            margin-bottom: 12px;
-            text-transform: uppercase;
         }
 
         .hero-title {
-            font-size: 1.48rem;
+            font-size: clamp(24px, 6.5vw, 38px);
             font-weight: 900;
-            line-height: 1.22;
+            line-height: 1.18;
             letter-spacing: -0.01em;
-            color: #ffffff;
-            margin-bottom: 10px;
-        }
-
-        .hero-title span {
-            background: linear-gradient(90deg, var(--cyber-gold), var(--cyber-cyan), #ffffff);
+            background: linear-gradient(135deg, #ffffff 15%, var(--scitum-light) 55%, var(--cyber-gold) 95%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 180, 216, 0.25);
         }
 
-        .hero-sub {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 16px;
+        .hero-desc {
+            font-size: 14px;
+            color: #cbd5e1;
+            max-width: 520px;
         }
 
+        /* Controles Táctiles Principales */
         .controls-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
+            width: 100%;
+            margin-top: 4px;
         }
 
-        .btn-control {
-            padding: 13px 10px;
+        .ctrl-btn {
+            padding: 13px 12px;
             border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            font-size: 0.78rem;
+            font-size: 12px;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            gap: 7px;
+            transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.25s ease;
+            border: 1px solid transparent;
         }
-        .btn-control:active { transform: scale(0.96); }
+
+        .ctrl-btn:active {
+            transform: scale(0.96);
+        }
 
         .btn-overclock {
-            background: linear-gradient(135deg, #0284c7, #00e5ff);
-            color: #020617;
-            border: none;
-            box-shadow: 0 6px 18px rgba(0, 229, 255, 0.28);
+            background: linear-gradient(135deg, var(--scitum-blue), var(--scitum-cyan));
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 180, 216, 0.3);
         }
 
         .btn-overclock.active {
-            background: linear-gradient(135deg, var(--scitum-red), var(--cyber-gold));
-            color: #ffffff;
-            box-shadow: 0 6px 22px rgba(255, 209, 102, 0.45);
+            background: linear-gradient(135deg, var(--festive-red), #f59e0b);
+            box-shadow: 0 4px 20px rgba(230, 57, 70, 0.45);
         }
 
-        .btn-music {
+        .btn-music-sync {
             background: rgba(255, 209, 102, 0.14);
-            border-color: rgba(255, 209, 102, 0.45);
+            border-color: rgba(255, 209, 102, 0.55);
             color: var(--cyber-gold);
         }
 
-        .btn-music.playing {
-            background: rgba(0, 230, 118, 0.18);
-            border-color: var(--neon-green);
-            color: var(--neon-green);
+        .btn-music-sync.active {
+            background: rgba(6, 214, 160, 0.18);
+            border-color: var(--neon-emerald);
+            color: var(--neon-emerald);
+        }
+
+        .tap-hint {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
         }
 
         /* ==========================================================================
-           3. PINO DE NAVIDAD CIBERNÉTICO INTERACTIVO (11 NODOS)
+           4. PINO CIBERNÉTICO INTERACTIVO (UNIÓN DEL EQUIPO + 10 ÁREAS)
            ========================================================================== */
         .section-card {
-            background: rgba(10, 20, 40, 0.92);
-            border: 1px solid var(--border-glass);
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
             border-radius: 24px;
-            padding: 20px 14px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+            padding: 20px 16px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .section-tag {
             font-family: var(--font-mono);
-            font-size: 0.68rem;
-            color: var(--cyber-cyan);
+            font-size: 11px;
             font-weight: 700;
+            color: var(--scitum-light);
             letter-spacing: 0.1em;
             text-transform: uppercase;
         }
 
         .section-title {
-            font-size: 1.25rem;
+            font-size: 20px;
             font-weight: 800;
-            margin-top: 3px;
+            color: #ffffff;
+            margin-top: 4px;
         }
 
-        .section-hint {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            margin-top: 3px;
-        }
-
-        /* Contenedor del Árbol SVG */
         .tree-wrapper {
-            width: 100%;
             display: flex;
-            justify-content: center;
-            margin: 6px 0 12px;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
         }
 
-        #pcbTree {
+        .tree-svg {
             width: 100%;
-            max-width: 390px;
+            max-width: 360px;
             height: auto;
             overflow: visible;
         }
 
-        .tree-node {
+        .tree-orb {
             cursor: pointer;
-            transition: transform 0.2s ease;
+            transition: transform 0.25s ease;
             transform-box: fill-box;
             transform-origin: center;
         }
-        .tree-node:active {
-            transform: scale(1.15);
+
+        .tree-orb:hover, .tree-orb.selected-orb {
+            transform: scale(1.22);
         }
 
-        .node-ring {
-            transition: all 0.25s ease;
+        .orb-ring {
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 2;
+            opacity: 0;
+            transition: opacity 0.25s ease;
         }
 
-        /* Carrusel Horizontal Deslizable de Áreas */
-        .pills-carousel {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding: 6px 2px 12px;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-        .pills-carousel::-webkit-scrollbar { display: none; }
-
-        .area-pill {
-            flex: 0 0 auto;
-            scroll-snap-align: center;
-            padding: 9px 14px;
-            border-radius: 99px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #cbd5e1;
-            font-size: 0.76rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.2s ease;
+        .tree-orb.selected-orb .orb-ring {
+            opacity: 1;
+            animation: ringPulse 1.4s infinite ease-out;
         }
 
-        .area-pill.selected {
-            background: linear-gradient(135deg, var(--scitum-red), #b91c1c);
-            border-color: var(--cyber-gold);
-            color: #ffffff;
-            box-shadow: 0 4px 14px var(--scitum-red-glow);
+        @keyframes ringPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.65); opacity: 0; }
         }
 
-        .area-pill.crown-pill.selected {
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: #040914;
-            border-color: #ffffff;
-        }
-
-        /* Tarjeta Motivacional Dinámica */
-        .motivation-box {
-            background: linear-gradient(145deg, #060d1f 0%, #0e1d3b 100%);
-            border: 1px solid rgba(255, 209, 102, 0.45);
-            border-radius: 18px;
+        /* Tarjeta de Frase Motivacional Seleccionada */
+        .area-spotlight {
+            width: 100%;
+            margin-top: 14px;
             padding: 16px;
-            margin-top: 4px;
-            transition: all 0.25s ease;
+            border-radius: 18px;
+            background: rgba(2, 8, 19, 0.92);
+            border: 1.5px solid var(--cyber-gold);
+            box-shadow: 0 0 22px rgba(255, 209, 102, 0.18);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .motivation-top {
+        .spotlight-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -564,71 +639,159 @@
             margin-bottom: 8px;
         }
 
-        .motivation-badge {
-            display: inline-flex;
+        .spotlight-title-wrap {
+            display: flex;
             align-items: center;
-            gap: 7px;
-            font-size: 0.95rem;
+            gap: 8px;
+        }
+
+        .spotlight-icon {
+            font-size: 22px;
+        }
+
+        .spotlight-name {
+            font-size: 16px;
             font-weight: 800;
-            color: var(--cyber-gold);
+            color: #ffffff;
         }
 
-        .motivation-tag {
+        .spotlight-badge {
             font-family: var(--font-mono);
-            font-size: 0.65rem;
-            padding: 3px 8px;
-            border-radius: 6px;
-            background: rgba(0, 229, 255, 0.14);
-            color: var(--cyber-cyan);
+            font-size: 10px;
             font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(255, 209, 102, 0.18);
+            color: var(--cyber-gold);
+            white-space: nowrap;
         }
 
-        .motivation-quote {
-            font-size: 0.86rem;
-            color: #f1f5f9;
+        .spotlight-phrase {
+            font-size: 13.5px;
+            color: #e2e8f0;
             line-height: 1.55;
         }
 
+        /* Carrusel Horizontal Deslizable + Botones Prev/Next */
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            width: 100%;
+        }
+
+        .nav-arrow-btn {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 180, 216, 0.4);
+            background: rgba(7, 20, 43, 0.9);
+            color: var(--scitum-light);
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-arrow-btn:active {
+            transform: scale(0.92);
+            background: rgba(0, 180, 216, 0.25);
+        }
+
+        .areas-carousel {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 4px 2px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            flex: 1;
+        }
+
+        .areas-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .area-chip {
+            scroll-snap-align: center;
+            flex-shrink: 0;
+            padding: 9px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: rgba(2, 8, 19, 0.8);
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .area-chip.active-chip {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.45), rgba(0, 180, 216, 0.35));
+            border-color: var(--scitum-cyan);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(0, 180, 216, 0.35);
+        }
+
+        .area-chip.crown-chip.active-chip {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.4), rgba(255, 209, 102, 0.3));
+            border-color: var(--cyber-gold);
+            color: var(--cyber-gold);
+            box-shadow: 0 0 14px rgba(255, 209, 102, 0.35);
+        }
+
         /* ==========================================================================
-           4. GENERADOR DE PASE VIP NAVIDEÑO 2027
+           5. GENERADOR DE PASE VIP NAVIDEÑO 2027
            ========================================================================== */
-        .form-group {
+        .vip-form {
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            margin-bottom: 12px;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
-        .form-label {
-            font-size: 0.75rem;
+        .form-group label {
+            display: block;
+            font-size: 12px;
             font-weight: 700;
             color: #cbd5e1;
+            margin-bottom: 5px;
         }
 
-        .form-input, .form-select {
+        .form-control {
             width: 100%;
             padding: 12px 14px;
             border-radius: 12px;
-            background: #040914;
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(0, 180, 216, 0.35);
+            background: #020813;
             color: #ffffff;
-            font-size: 0.9rem;
-            font-family: var(--font-sans);
+            font-size: 14px;
+            font-family: inherit;
             outline: none;
         }
-        .form-input:focus, .form-select:focus {
-            border-color: var(--cyber-cyan);
+
+        .form-control:focus {
+            border-color: var(--scitum-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.18);
         }
 
         /* Credencial VIP Holográfica */
         .vip-pass {
-            margin: 14px 0;
-            border-radius: 20px;
-            padding: 18px 16px;
-            background: linear-gradient(135deg, #071226 0%, #160918 52%, #081a33 100%);
-            border: 1.5px solid rgba(255, 209, 102, 0.55);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(227, 6, 19, 0.15);
             position: relative;
+            border-radius: 20px;
+            padding: 18px;
+            background: linear-gradient(135deg, #071630 0%, #0b2954 50%, #030b1a 100%);
+            border: 1.5px solid rgba(0, 180, 216, 0.55);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 180, 216, 0.15);
             overflow: hidden;
         }
 
@@ -639,986 +802,1126 @@
             left: -60%;
             width: 220%;
             height: 220%;
-            background: linear-gradient(45deg, transparent 44%, rgba(255, 255, 255, 0.08) 50%, transparent 56%);
-            animation: holoSweep 5s linear infinite;
+            background: linear-gradient(
+                45deg,
+                transparent 42%,
+                rgba(0, 180, 216, 0.16) 48%,
+                rgba(255, 209, 102, 0.18) 51%,
+                transparent 56%
+            );
+            animation: holoSweep 5.5s infinite linear;
             pointer-events: none;
         }
+
         @keyframes holoSweep {
-            0% { transform: translate(-25%, -25%); }
-            100% { transform: translate(25%, 25%); }
+            0% { transform: translate(-30%, -30%); }
+            100% { transform: translate(30%, 30%); }
         }
 
-        .vip-top {
+        .vip-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-            padding-bottom: 10px;
-            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(0, 180, 216, 0.25);
         }
 
-        .vip-stamp {
-            background: rgba(227, 6, 19, 0.25);
-            border: 1px solid var(--scitum-red);
-            color: #fecdd3;
-            font-size: 0.65rem;
-            font-weight: 800;
-            padding: 4px 8px;
+        .vip-brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .vip-tag {
+            padding: 4px 9px;
             border-radius: 8px;
-            letter-spacing: 0.06em;
+            background: rgba(255, 209, 102, 0.18);
+            border: 1px solid rgba(255, 209, 102, 0.55);
+            color: var(--cyber-gold);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 800;
         }
 
-        .vip-name {
-            font-size: 1.25rem;
+        .vip-body {
+            padding: 14px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .vip-holder-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .vip-holder-name {
+            font-size: 19px;
             font-weight: 900;
             color: #ffffff;
-            letter-spacing: 0.03em;
             word-break: break-word;
         }
 
-        .vip-area-badge {
+        .vip-area-pill {
             display: inline-block;
-            margin-top: 6px;
-            padding: 4px 10px;
+            align-self: flex-start;
+            padding: 5px 11px;
             border-radius: 8px;
-            background: rgba(0, 229, 255, 0.15);
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            color: var(--cyber-cyan);
-            font-size: 0.74rem;
+            background: rgba(0, 102, 204, 0.3);
+            border: 1px solid rgba(0, 180, 216, 0.45);
+            color: var(--scitum-light);
+            font-size: 12px;
             font-weight: 700;
         }
 
-        .vip-wish {
-            margin-top: 12px;
-            padding: 10px 12px;
+        .vip-quote {
+            padding: 12px;
             border-radius: 12px;
-            background: rgba(4, 9, 20, 0.75);
-            font-size: 0.78rem;
+            background: rgba(2, 8, 19, 0.82);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            font-size: 12.5px;
             color: #e2e8f0;
             font-style: italic;
         }
 
         .vip-footer {
-            margin-top: 12px;
-            padding-top: 8px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.15);
+            padding-top: 10px;
+            border-top: 1px solid rgba(0, 180, 216, 0.25);
             display: flex;
+            align-items: center;
             justify-content: space-between;
             font-family: var(--font-mono);
-            font-size: 0.64rem;
+            font-size: 10px;
             color: var(--text-muted);
         }
 
-        .btn-copy {
+        .copy-btn {
             width: 100%;
-            padding: 14px;
-            border-radius: 14px;
+            margin-top: 14px;
+            padding: 14px 16px;
             border: none;
-            background: linear-gradient(135deg, #00b4d8, #0077ff);
-            color: #ffffff;
-            font-size: 0.85rem;
-            font-weight: 800;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #059669 0%, var(--neon-emerald) 100%);
+            color: #02130d;
+            font-size: 13px;
+            font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 6px 20px rgba(0, 119, 255, 0.35);
+            box-shadow: 0 6px 20px rgba(6, 214, 160, 0.35);
+            transition: transform 0.18s ease;
         }
-        .btn-copy:active { transform: scale(0.97); }
+
+        .copy-btn:active {
+            transform: scale(0.97);
+        }
 
         .copy-toast {
             margin-top: 10px;
-            text-align: center;
-            font-size: 0.76rem;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(6, 214, 160, 0.16);
+            border: 1px solid var(--neon-emerald);
+            color: var(--neon-emerald);
+            font-size: 12px;
             font-weight: 700;
-            color: var(--neon-green);
+            text-align: center;
             display: none;
+        }
+
+        .copy-toast.show {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .app-footer {
             position: relative;
             z-index: 10;
             text-align: center;
-            padding: 20px 16px 32px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 0.74rem;
+            padding: 24px 16px 36px;
+            border-top: 1px solid rgba(0, 180, 216, 0.2);
+            background: rgba(2, 8, 19, 0.94);
+            font-size: 12px;
             color: var(--text-muted);
         }
     </style>
 </head>
-<body>
+<body class="cyber-grid-bg">
 
-    <!-- Canvas de Nieve Binaria y Fuegos Artificiales -->
+    <!-- Fondo animado con nieve binaria y fuegos artificiales -->
     <canvas id="bgCanvas"></canvas>
 
     <!-- ==========================================================================
-         1. PANTALLA DE INTRO (SPLASH SCREEN TÁCTIL)
+         1. BOTÓN FLOTANTE DE AUDIO VISIBLE DESDE EL INICIO (SPLASH + SITIO)
          ========================================================================== -->
-    <div id="introScreen">
-        <div class="intro-box">
-            <!-- Logo SCITUM COLOMBIA (Sin palabra Ciberseguridad en el intro) -->
-            <div class="scitum-brand-pill">
-                <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-label="Escudo SCITUM">
-                    <path d="M32 4L54 13.5V30.5C54 44.8 44.6 56.4 32 60C19.4 56.4 10 44.8 10 30.5V13.5L32 4Z" fill="#e30613" stroke="#ffffff" stroke-width="2.5"/>
-                    <path d="M40 21H26.5C23.5 21 21.5 22.8 21.5 25.3C21.5 27.8 23.5 29.5 26.5 29.5H37.5C40.5 29.5 42.5 31.2 42.5 33.8C42.5 36.4 40.5 38.5 37.5 38.5H23" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+    <button id="floatingAudioBtn" class="floating-audio-btn" type="button" aria-label="Activar o silenciar música navideña">
+        <span id="floatingAudioIcon">🔇</span>
+        <span id="floatingAudioLabel">Activar Música</span>
+        <span class="audio-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </span>
+    </button>
+
+    <!-- ==========================================================================
+         2. PANTALLA DE INTRO (SPLASH SCREEN MÓVIL)
+         ========================================================================== -->
+    <div id="introOverlay">
+        <div class="intro-card">
+            <!-- Logo SCITUM COLOMBIA (sin la palabra Ciberseguridad) -->
+            <div class="scitum-logo-box">
+                <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Escudo SCITUM">
+                    <defs>
+                        <linearGradient id="shieldGradIntro" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#00b4d8"/>
+                            <stop offset="55%" stop-color="#0066cc"/>
+                            <stop offset="100%" stop-color="#003566"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M32 4L54 13.5V30.5C54 44.8 44.6 56.4 32 60C19.4 56.4 10 44.8 10 30.5V13.5L32 4Z" fill="url(#shieldGradIntro)" stroke="#48cae4" stroke-width="2.2"/>
+                    <path d="M40 21H26.5C23.5 21 21.5 22.8 21.5 25.3C21.5 27.8 23.5 29.5 26.5 29.5H37.5C40.5 29.5 42.5 31.2 42.5 33.8C42.5 36.4 40.5 38.5 37.5 38.5H23" stroke="#90e0ef" stroke-width="4.2" stroke-linecap="round"/>
                     <circle cx="42.5" cy="21" r="2.6" fill="#ffd166"/>
-                    <circle cx="21.5" cy="38.5" r="2.6" fill="#00e5ff"/>
+                    <circle cx="21.5" cy="38.5" r="2.6" fill="#06d6a0"/>
                 </svg>
                 <div class="scitum-wordmark">
-                    <div class="title">SCITUM</div>
-                    <div class="subtitle">COLOMBIA</div>
+                    <div class="scitum-title">SCITUM</div>
+                    <div class="scitum-sub">COLOMBIA</div>
                 </div>
             </div>
 
-            <!-- Escenario de Santa Claus Animado Bailando -->
-            <div class="santa-stage">
-                <svg viewBox="0 0 200 205" width="165" height="168" aria-label="Santa Claus Bailando">
-                    <!-- Notas musicales -->
-                    <text x="28" y="54" fill="#ffd166" font-size="18" font-weight="bold" class="note-a">♪</text>
-                    <text x="155" y="46" fill="#00e5ff" font-size="20" font-weight="bold" class="note-b">♫</text>
+            <!-- Santa Claus Animado Bailando sobre Pista LED -->
+            <div id="santaStage" class="santa-stage">
+                <svg viewBox="0 0 200 208" width="168" height="175" aria-label="Santa Claus Bailando">
+                    <!-- Notas musicales flotantes -->
+                    <text x="28" y="54" fill="#ffd166" font-size="18" font-weight="bold" class="note-1">♪</text>
+                    <text x="154" y="46" fill="#00b4d8" font-size="20" font-weight="bold" class="note-2">♫</text>
 
-                    <!-- Pista LED Neón -->
-                    <ellipse cx="100" cy="192" rx="58" ry="9" fill="rgba(227, 6, 19, 0.35)" stroke="#00e5ff" stroke-width="1.5" class="led-floor"/>
+                    <!-- Pista LED neón bajo Santa -->
+                    <ellipse cx="100" cy="194" rx="58" ry="10" fill="rgba(0, 180, 216, 0.22)" stroke="#00b4d8" stroke-width="1.5"/>
+                    <ellipse cx="100" cy="194" rx="36" ry="5" fill="rgba(255, 209, 102, 0.25)"/>
 
-                    <!-- Piernas -->
-                    <g class="santa-leg-l">
-                        <rect x="75" y="146" width="17" height="30" rx="6" fill="#e30613"/>
-                        <path d="M67 173H94V185C94 188 91 190 88 190H67C63 190 61 187 61 183C61 177 64 173 67 173Z" fill="#0f172a"/>
-                        <rect x="73" y="171" width="21" height="5" rx="2" fill="#ffffff"/>
+                    <!-- Piernas y Botas -->
+                    <g class="santa-left-leg">
+                        <rect x="74" y="148" width="18" height="30" rx="6" fill="#d62828"/>
+                        <path d="M66 174H94V187C94 190 91 192 88 192H66C62 192 60 189 60 185C60 179 63 174 66 174Z" fill="#0f172a"/>
+                        <rect x="72" y="172" width="22" height="5" rx="2" fill="#ffffff"/>
                     </g>
-                    <g class="santa-leg-r">
-                        <rect x="108" y="146" width="17" height="30" rx="6" fill="#e30613"/>
-                        <path d="M106 173H133C136 173 139 177 139 183C139 187 137 190 133 190H112C109 190 106 188 106 185V173Z" fill="#0f172a"/>
-                        <rect x="106" y="171" width="21" height="5" rx="2" fill="#ffffff"/>
+                    <g class="santa-right-leg">
+                        <rect x="108" y="148" width="18" height="30" rx="6" fill="#d62828"/>
+                        <path d="M106 174H134C137 174 140 179 140 185C140 189 138 192 134 192H112C109 192 106 190 106 187V174Z" fill="#0f172a"/>
+                        <rect x="106" y="172" width="22" height="5" rx="2" fill="#ffffff"/>
                     </g>
 
                     <!-- Cuerpo Bailando -->
-                    <g class="santa-torso">
+                    <g class="santa-body">
                         <!-- Brazo Izquierdo -->
-                        <g class="santa-arm-l">
-                            <rect x="35" y="94" width="36" height="15" rx="7.5" fill="#e30613"/>
-                            <circle cx="35" cy="101.5" r="8.5" fill="#00e5ff"/>
-                            <rect x="41" y="93" width="6" height="17" rx="3" fill="#ffffff"/>
+                        <g class="santa-left-arm">
+                            <rect x="34" y="95" width="38" height="16" rx="8" fill="#e63946"/>
+                            <circle cx="34" cy="103" r="9" fill="#0066cc" stroke="#48cae4" stroke-width="1.6"/>
+                            <rect x="40" y="94" width="7" height="18" rx="3" fill="#ffffff"/>
                         </g>
                         <!-- Brazo Derecho -->
-                        <g class="santa-arm-r">
-                            <rect x="129" y="94" width="36" height="15" rx="7.5" fill="#e30613"/>
-                            <circle cx="165" cy="101.5" r="8.5" fill="#00e5ff"/>
-                            <rect x="153" y="93" width="6" height="17" rx="3" fill="#ffffff"/>
+                        <g class="santa-right-arm">
+                            <rect x="128" y="95" width="38" height="16" rx="8" fill="#e63946"/>
+                            <circle cx="166" cy="103" r="9" fill="#0066cc" stroke="#48cae4" stroke-width="1.6"/>
+                            <rect x="153" y="94" width="7" height="18" rx="3" fill="#ffffff"/>
                         </g>
 
-                        <!-- Abrigo -->
-                        <rect x="65" y="88" width="70" height="65" rx="26" fill="#e30613"/>
-                        <rect x="94" y="90" width="12" height="61" rx="4" fill="#ffffff"/>
-                        <!-- Cinturón -->
-                        <rect x="64" y="124" width="72" height="12" rx="4" fill="#091326"/>
-                        <rect x="90" y="121" width="20" height="18" rx="4" fill="#ffd166"/>
-                        <circle cx="100" cy="130" r="3.5" fill="#e30613"/>
+                        <!-- Torso -->
+                        <g class="santa-torso">
+                            <rect x="64" y="88" width="72" height="68" rx="28" fill="#e63946"/>
+                            <rect x="94" y="90" width="12" height="64" rx="4" fill="#ffffff"/>
+                            <rect x="63" y="126" width="74" height="13" rx="4" fill="#07142b"/>
+                            <rect x="90" y="123" width="20" height="19" rx="4" fill="#ffd166" stroke="#00b4d8" stroke-width="1.6"/>
+                            <circle cx="100" cy="132.5" r="3.5" fill="#0066cc"/>
+                        </g>
 
                         <!-- Cabeza y Barba -->
-                        <circle cx="100" cy="66" r="22" fill="#ffcdb2"/>
-                        <path d="M77 66C77 85 86 102 100 102C114 102 123 85 123 66C117 72 110 74 100 74C90 74 83 72 77 66Z" fill="#ffffff"/>
-                        <path d="M85 72C90 68 96 70 100 73C104 70 110 68 115 72C112 78 105 78 100 75C95 78 88 78 85 72Z" fill="#f1f5f9"/>
-                        <circle cx="100" cy="67" r="3.8" fill="#f4978e"/>
+                        <circle cx="100" cy="66" r="23" fill="#ffcdb2"/>
+                        <path d="M76 66C76 86 86 103 100 103C114 103 124 86 124 66C118 72 110 74 100 74C90 74 82 72 76 66Z" fill="#ffffff"/>
+                        <path d="M84 72C90 68 96 70 100 73C104 70 110 68 116 72C113 78 105 78 100 75C95 78 87 78 84 72Z" fill="#f1f5f9"/>
+                        <circle cx="100" cy="67" r="4" fill="#f4978e"/>
 
-                        <!-- Cyber-Visor -->
-                        <rect x="82" y="55" width="36" height="11" rx="4" fill="#040914" stroke="#00e5ff" stroke-width="2"/>
-                        <line x1="87" y1="60.5" x2="113" y2="60.5" stroke="#00e5ff" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- Visor Cibernético SCITUM -->
+                        <rect x="81" y="55" width="38" height="11" rx="4" fill="#020813" stroke="#00b4d8" stroke-width="2"/>
+                        <line x1="86" y1="60.5" x2="114" y2="60.5" stroke="#48cae4" stroke-width="2.2" stroke-linecap="round"/>
 
                         <!-- Gorro Navideño -->
-                        <path d="M78 50C80 33 94 25 114 31L121 46H78V50Z" fill="#e30613"/>
+                        <path d="M77 50C79 32 94 24 114 30L122 46H77V50Z" fill="#e63946"/>
                         <g class="santa-pom">
-                            <path d="M112 31C125 33 135 41 137 50L120 46Z" fill="#b91c1c"/>
-                            <circle cx="138" cy="51" r="6.5" fill="#ffffff"/>
+                            <path d="M112 30C126 32 136 40 138 50L120 46Z" fill="#d62828"/>
+                            <circle cx="139" cy="51" r="7" fill="#ffffff"/>
                         </g>
-                        <rect x="75" y="45" width="50" height="8.5" rx="4" fill="#ffffff"/>
+                        <rect x="74" y="45" width="52" height="9" rx="4.5" fill="#ffffff"/>
                     </g>
                 </svg>
+
+                <div id="santaBadge" class="santa-badge">🕺 SANTA SCITUM EN PISTA</div>
             </div>
 
-            <!-- Terminal Festiva -->
-            <div class="terminal-card">
+            <!-- Terminal Festiva Animada -->
+            <div class="intro-terminal">
                 <div class="terminal-bar">
-                    <div class="dots">
-                        <span class="dot dot-r"></span>
-                        <span class="dot dot-y"></span>
-                        <span class="dot dot-g"></span>
+                    <div class="terminal-dots">
+                        <span style="background:#e63946"></span>
+                        <span style="background:#ffd166"></span>
+                        <span style="background:#06d6a0"></span>
                     </div>
                     <span>scitum-co@navidad2027:~#</span>
                 </div>
                 <div class="terminal-body">
-                    <div style="color: #00e5ff; font-weight: 700;">
-                        <span style="color: #00e676;">$</span> <span id="typewriterText"></span><span class="cursor"></span>
+                    <div style="color:#48cae4; font-weight:700;">
+                        <span style="color:#06d6a0;">root@scitum-co:~$</span> <span id="introTyped"></span><span class="cursor-blink"></span>
                     </div>
-                    <div id="tLog1" style="display:none; color:#cbd5e1;">[+] Conectando con <strong style="color:#fff;">Scitum Colombia</strong>... <span style="color:#00e676;">OK</span></div>
-                    <div id="tLog2" style="display:none; color:#cbd5e1;">[+] Cargando buenos deseos para <span style="color:#ffd166;">2027</span>... <span style="color:#00e676;">100%</span></div>
-                    <div id="tLog3" style="display:none; color:#ffd166; font-weight:700;">[★] ¡Todo listo para celebrar en equipo!</div>
-                    <div class="progress-track">
-                        <div id="introBar" class="progress-fill"></div>
-                    </div>
+                    <div id="introLog1" style="display:none; color:#cbd5e1;">[+] Conectando familia <strong style="color:#fff;">Scitum Colombia</strong>... <span style="color:#06d6a0;">OK</span></div>
+                    <div id="introLog2" style="display:none; color:#cbd5e1;">[+] Sincronizando las 10 áreas + Unión del Equipo... <span style="color:#06d6a0;">100%</span></div>
+                    <div id="introLog3" style="display:none; color:#ffd166; font-weight:700;">[★] ¡Todo listo para celebrar Navidad y Año Nuevo 2027!</div>
                 </div>
             </div>
 
             <!-- Botón Táctil Grande de Entrada -->
-            <button type="button" class="btn-enter" onclick="closeIntro()">
-                🎄 ENTRAR A LA CELEBRACIÓN →
+            <button id="enterCelebrationBtn" class="enter-btn" type="button">
+                🎄 ENTRAR A LA CELEBRACIÓN 🎄
             </button>
         </div>
     </div>
 
     <!-- ==========================================================================
-         2. ENCABEZADO STICKY MÓVIL
+         3. ENCABEZADO MÓVIL COMPACTO
          ========================================================================== -->
     <header class="app-header">
-        <div class="header-inner">
-            <div class="header-brand">
-                <svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                    <path d="M32 4L54 13.5V30.5C54 44.8 44.6 56.4 32 60C19.4 56.4 10 44.8 10 30.5V13.5L32 4Z" fill="#e30613" stroke="#ffffff" stroke-width="2.5"/>
-                    <path d="M40 21H26.5C23.5 21 21.5 22.8 21.5 25.3C21.5 27.8 23.5 29.5 26.5 29.5H37.5C40.5 29.5 42.5 31.2 42.5 33.8C42.5 36.4 40.5 38.5 37.5 38.5H23" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-                </svg>
-                <div class="header-brand-text">
-                    <strong>SCITUM</strong>
-                    <span>COLOMBIA</span>
-                </div>
+        <div class="header-brand">
+            <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M32 4L54 13.5V30.5C54 44.8 44.6 56.4 32 60C19.4 56.4 10 44.8 10 30.5V13.5L32 4Z" fill="#0066cc" stroke="#48cae4" stroke-width="2.5"/>
+                <path d="M40 21H26.5C23.5 21 21.5 22.8 21.5 25.3C21.5 27.8 23.5 29.5 26.5 29.5H37.5C40.5 29.5 42.5 31.2 42.5 33.8C42.5 36.4 40.5 38.5 37.5 38.5H23" stroke="#90e0ef" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+            <div class="header-brand-text">
+                <span class="header-brand-title">SCITUM</span>
+                <span class="header-brand-sub">COLOMBIA</span>
             </div>
-
-            <button type="button" class="btn-mini" onclick="openIntro()">
-                🕺 Ver Intro
-            </button>
         </div>
     </header>
 
     <!-- ==========================================================================
-         CONTENIDO PRINCIPAL
+         CONTENIDO PRINCIPAL MOBILE-FIRST
          ========================================================================== -->
-    <main class="container">
+    <main class="main-container">
 
-        <!-- HERO CON TÍTULO EXACTO SOLICITADO -->
-        <section class="hero-card">
-            <div class="festive-chip">✨ Edición Especial • Fin de Año ✨</div>
+        <!-- HERO PRINCIPAL -->
+        <section class="hero-section">
+            <div class="hero-pill">
+                <span>🎄</span> EDICIÓN ESPECIAL 2027 <span>✨</span>
+            </div>
+
             <h1 class="hero-title">
-                FELIZ NAVIDAD Y PRÓSPERO AÑO NUEVO 2027 <span>TE DESEA SCITUM COLOMBIA</span>
+                FELIZ NAVIDAD Y PRÓSPERO AÑO NUEVO 2027 TE DESEA SCITUM COLOMBIA
             </h1>
-            <p class="hero-sub">
-                Un homenaje a la unión, el talento y la pasión de cada área que hace posible nuestro éxito. Toca cualquier parte de la pantalla para lanzar fuegos artificiales.
+
+            <p class="hero-desc">
+                Celebramos el talento, la pasión y el compañerismo de cada equipo que construye el éxito de <strong>Scitum Colombia</strong> día tras día.
             </p>
 
+            <!-- Botones Táctiles de Overclock y Música -->
             <div class="controls-grid">
-                <button type="button" id="overclockBtn" class="btn-control btn-overclock" onclick="toggleOverclock()">
-                    <span id="ocIcon">⚡</span>
-                    <span id="ocText">Modo Overclock Festivo</span>
+                <button id="overclockBtn" class="ctrl-btn btn-overclock" type="button">
+                    <span id="overclockIcon">⚡</span>
+                    <span id="overclockText">Modo Overclock Festivo</span>
                 </button>
-                <button type="button" id="musicBtn" class="btn-control btn-music" onclick="toggleMusic()">
-                    <span id="musicIcon">🔇</span>
-                    <span id="musicText">Música 8-Bit</span>
+                <button id="syncMusicBtn" class="ctrl-btn btn-music-sync" type="button">
+                    <span id="syncMusicIcon">🎵</span>
+                    <span id="syncMusicText">Música 8-Bit</span>
                 </button>
             </div>
+            <p class="tap-hint">💡 Toca cualquier parte del cielo para lanzar fuegos artificiales</p>
         </section>
 
-        <!-- 3. PINO DE NAVIDAD CIBERNÉTICO INTERACTIVO (11 NODOS) -->
+        <!-- ==========================================================================
+             4. PINO DE NAVIDAD CIBERNÉTICO INTERACTIVO (UNIÓN DEL EQUIPO + 10 ÁREAS)
+             ========================================================================== -->
         <section class="section-card">
             <div class="section-header">
-                <div class="section-tag">// ÁRBOL PCB DE SINERGIA 2027</div>
-                <h2 class="section-title">Nuestras 11 Estrellas en Unión</h2>
-                <p class="section-hint">Toca la corona dorada o cualquier esfera del pino para leer su mensaje</p>
+                <span class="section-tag">// ÁRBOL DE PILARES SCITUM COLOMBIA</span>
+                <h2 class="section-title">Toca cada esfera del pino</h2>
             </div>
 
-            <!-- Árbol SVG Estilo Circuito Impreso -->
             <div class="tree-wrapper">
-                <svg id="pcbTree" viewBox="0 0 380 455" xmlns="http://www.w3.org/2000/svg">
+                <!-- SVG Pino Cibernético con Corona Principal + 10 Esferas de Áreas -->
+                <svg id="scitumTreeSvg" class="tree-svg" viewBox="0 0 360 445" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                        <filter id="orbGlow" x="-40%" y="-40%" width="180%" height="180%">
                             <feGaussianBlur stdDeviation="3.5" result="blur"/>
                             <feMerge>
                                 <feMergeNode in="blur"/>
                                 <feMergeNode in="SourceGraphic"/>
                             </feMerge>
                         </filter>
+                        <linearGradient id="treeTrunk" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#07142b"/>
+                            <stop offset="50%" stop-color="#00b4d8" stop-opacity="0.55"/>
+                            <stop offset="100%" stop-color="#07142b"/>
+                        </linearGradient>
                     </defs>
 
-                    <!-- Base / Tronco PCB -->
-                    <rect x="155" y="385" width="70" height="36" rx="8" fill="#0f1d38" stroke="#00e5ff" stroke-width="2"/>
-                    <line x1="170" y1="397" x2="210" y2="397" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="5 3"/>
-                    <line x1="170" y1="409" x2="210" y2="409" stroke="#e30613" stroke-width="2.5"/>
-                    <rect x="120" y="421" width="140" height="12" rx="6" fill="#1e293b" stroke="#00e5ff" stroke-width="1.2"/>
+                    <!-- Base / Tronco Tecnológico -->
+                    <rect x="148" y="380" width="64" height="36" rx="6" fill="url(#treeTrunk)" stroke="#00b4d8" stroke-width="1.5"/>
+                    <line x1="160" y1="392" x2="200" y2="392" stroke="#48cae4" stroke-width="2" stroke-dasharray="4 3"/>
+                    <line x1="160" y1="404" x2="200" y2="404" stroke="#ffd166" stroke-width="2" stroke-dasharray="6 2"/>
+                    <rect x="115" y="416" width="130" height="10" rx="5" fill="#0f294a" stroke="#00b4d8" stroke-width="1"/>
 
-                    <!-- Pistas de Circuito del Pino -->
-                    <g stroke="#00e5ff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
+                    <!-- Estructura de Circuitos del Pino -->
+                    <g stroke="#00b4d8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
                         <!-- Eje central -->
-                        <line x1="190" y1="385" x2="190" y2="62"/>
-                        <!-- Nivel 1 (Superior) -->
-                        <polyline points="190,128 125,128 155,88 190,88"/>
-                        <polyline points="190,128 255,128 225,88 190,88"/>
-                        <!-- Nivel 2 -->
-                        <polyline points="190,192 98,192 135,148 190,148"/>
-                        <polyline points="190,192 282,192 245,148 190,148"/>
+                        <line x1="180" y1="380" x2="180" y2="62"/>
+                        <!-- Nivel 4 (Base ancha) -->
+                        <path d="M180 362 L46 362 L95 296 L180 296"/>
+                        <path d="M180 362 L314 362 L265 296 L180 296"/>
                         <!-- Nivel 3 -->
-                        <polyline points="190,260 72,260 112,212 190,212"/>
-                        <polyline points="190,260 308,260 268,212 190,212"/>
-                        <!-- Nivel 4 (Inferior) -->
-                        <polyline points="190,335 45,335 90,282 190,282"/>
-                        <polyline points="190,335 335,335 290,282 190,282"/>
-                        <!-- Conexiones diagonales internas -->
-                        <line x1="125" y1="128" x2="190" y2="165" stroke="#e30613" stroke-width="1.6"/>
-                        <line x1="255" y1="128" x2="190" y2="165" stroke="#e30613" stroke-width="1.6"/>
-                        <line x1="98" y1="192" x2="190" y2="235" stroke="#ffd166" stroke-width="1.6"/>
-                        <line x1="282" y1="192" x2="190" y2="235" stroke="#ffd166" stroke-width="1.6"/>
-                        <line x1="72" y1="260" x2="190" y2="305" stroke="#00e676" stroke-width="1.6"/>
-                        <line x1="308" y1="260" x2="190" y2="305" stroke="#00e676" stroke-width="1.6"/>
+                        <path d="M180 282 L75 282 L120 218 L180 218"/>
+                        <path d="M180 282 L285 282 L240 218 L180 218"/>
+                        <!-- Nivel 2 -->
+                        <path d="M180 204 L105 204 L142 142 L180 142"/>
+                        <path d="M180 204 L255 204 L218 142 L180 142"/>
+                        <!-- Nivel 1 (Cúspide) -->
+                        <path d="M136 128 L180 65 L224 128" stroke="#ffd166"/>
                     </g>
 
-                    <!-- CORONA PRINCIPAL (0): UNIÓN DEL EQUIPO -->
-                    <g class="tree-node" data-id="union" onclick="selectArea('union')" filter="url(#glow)">
-                        <polygon points="190,12 200,34 224,37 206,53 211,76 190,64 169,76 174,53 156,37 180,34"
-                                 fill="#ffd166" stroke="#ffffff" stroke-width="2"/>
-                        <circle class="node-ring" id="ring-union" cx="190" cy="46" r="10" fill="#e30613" stroke="#ffffff" stroke-width="2"/>
-                        <rect x="132" y="2" width="116" height="17" rx="8.5" fill="#040914" stroke="#ffd166" stroke-width="1.2"/>
-                        <text x="190" y="13.5" text-anchor="middle" fill="#ffd166" font-size="9.5" font-weight="800">★ UNIÓN DEL EQUIPO</text>
+                    <!-- CORONA PRINCIPAL: 0 - UNIÓN DEL EQUIPO (Estrella/Esfera Dorada en la cima) -->
+                    <g class="tree-orb selected-orb" data-index="0" transform="translate(180, 44)" filter="url(#orbGlow)">
+                        <circle class="orb-ring" r="26"/>
+                        <polygon points="0,-24 7,-8 24,-6 11,5 15,22 0,13 -15,22 -11,5 -24,-6 -7,-8" fill="#ffd166" stroke="#ffffff" stroke-width="1.5"/>
+                        <circle r="7" fill="#0066cc"/>
+                        <text y="-28" text-anchor="middle" fill="#ffd166" font-size="10" font-weight="800" font-family="sans-serif">★ UNIÓN DEL EQUIPO</text>
                     </g>
 
-                    <!-- NIVEL 1: Managers (1) y Comercial (2) -->
-                    <g class="tree-node" data-id="managers" onclick="selectArea('managers')" filter="url(#glow)">
-                        <circle class="node-ring" id="ring-managers" cx="125" cy="128" r="14" fill="#e30613" stroke="#ffffff" stroke-width="2"/>
-                        <text x="125" y="132" text-anchor="middle" fill="#fff" font-size="11">👑</text>
-                        <rect x="85" y="145" width="80" height="16" rx="8" fill="#040914" stroke="#e30613" stroke-width="1"/>
-                        <text x="125" y="156" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">Managers</text>
+                    <!-- NIVEL 1 (2 Áreas): Managers & Comercial -->
+                    <g class="tree-orb" data-index="1" transform="translate(136, 128)" filter="url(#orbGlow)">
+                        <circle class="orb-ring" r="16"/>
+                        <circle r="11" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
+                        <text y="23" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="700">Managers</text>
                     </g>
 
-                    <g class="tree-node" data-id="comercial" onclick="selectArea('comercial')" filter="url(#glow)">
-                        <circle class="node-ring" id="ring-comercial" cx="255" cy="128" r="14" fill="#00e676" stroke="#ffffff" stroke-width="2"/>
-                        <text x="255" y="132" text-anchor="middle" fill="#040914" font-size="11">🚀</text>
-                        <rect x="215" y="145" width="80" height="16" rx="8" fill="#040914" stroke="#00e676" stroke-width="1"/>
-                        <text x="255" y="156" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">Comercial</text>
+                    <g class="tree-orb" data-index="2" transform="translate(224, 128)" filter="url(#orbGlow)">
+                        <circle class="orb-ring" r="16"/>
+                        <circle r="11" fill="#06d6a0" stroke="#ffffff" stroke-width="1.4"/>
+                        <text y="23" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="700">Comercial</text>
                     </g>
 
-                    <!-- NIVEL 2: Preventa (3), Ciberseguridad (4), Monitoreo (5) -->
-                    <g class="tree-node" data-id="preventa" onclick="selectArea('preventa')" filter="url(#glow)">
-                        <circle class="node-ring" id="ring-preventa" cx="98" cy="192" r="14" fill="#ffd166" stroke="#ffffff" stroke-width="2"/>
-                        <text x="98" y="196" text-anchor="middle" fill="#040914" font-size="11">📐</text>
-                        <rect x="60" y="209" width="76" height="16" rx="8" fill="#040914" stroke="#ffd166" stroke-width="1"/>
-                        <text x="98" y="220" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">Preventa</text>
+                    <!-- NIVEL 2 (2 Áreas): Preventa & Ciberseguridad -->
+                    <g class="tree-orb" data-index="3" transform="translate(105, 204)" filter="url(#orbGlow)">
+                        <circle class="orb-ring" r="16"/>
+                        <circle r="11.5" fill="#ffd166" stroke="#ffffff" stroke-width="1.4"/>
+                        <text y="24" text-anchor="middle" fill="#fef08a" font-size="9" font-weight="700">Preventa</text>
                     </g>
 
-                    <g class="tree-node" data-id="ciberseguridad" onclick="selectArea('ciberseguridad')" filter="url(#glow)">
-                        <circle class="node-ring" id="ring-ciberseguridad" cx="190" cy="182" r="15" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
-                        <text x="190" y="186" text-anchor="middle" fill="#040914" font-size="11">🛡️</text>
-                        <rect x="142" y="200" width="96" height="16" rx="8" fill="#040914" stroke="#00e5ff" stroke-width="1"/>
-                        <text x="190" y="211" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">Ciberseguridad</text>
+                    <g class="tree-orb" data-index="4" transform="translate(255, 204)" filter="url(#orbGlow)">
+                        <circle class="orb-ring" r="16"/>
+                        <circle r="11.5" fill="#00b4d8" stroke="#ffffff" stroke-width="1.4"/>
+                        <text y="24" text-anchor="middle" fill="#bae6fd" font-size="9" font-weight="700">Ciberseguridad</text>
                     </g>
 
-                    <g class="tree-node" data-id="monitoreo" onclick="selectArea('monitoreo')" filter="url(#glow)">
-                        <circle class="node-ring" id="ring-monitoreo" cx="282" cy="192" r="14" fill="#e30613" stroke="#ffffff" stroke-width="2"/>
-                        <text x="282" y="196" text-anchor="middle" fill="#fff" font-size="11">📡</text>
-                        <rect x="242" y="209" width="80" height="16" rx="8" fill="#040914" stroke="#e30613" stroke-width="1"/>
-                        <text x="282" y="220" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">Monitoreo</text>
+                    <!-- NIVEL 3 (3 Áreas): Monitoreo, Seg. Ofensiva & Seg. Consultiva -->
+                    <g class="tree-orb" data-index="5" transform="translate(75, 282)" filter="url(#orbGlow)">
+                        <circle class="orb-ring" r="16"/>
+                        <circle r="11.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.4"/>
+                        <text y="24" text-anchor="middle" fill="#e0f2fe" font-size="9" font-weight="700">Monitoreo</text>
                     </g>
 
-                    <!-- NIVEL 3: Seguridad Ofensiva (6) y Seguridad Consultiva (7) -->
-                    <g class="tree-node" data-id="ofensiva" onclick="selectArea('ofensiva')" filter="url(#glow)">
-                        <circle class="node-ring" id="ring-ofensiva" cx="82" cy="262" r="14" fill="#ff5252" stroke="#ffffff" stroke-width="2"/>
-                        <text x="82" y="266" text-anchor="middle" fill="#fff" font-size="11">⚔️</text>
-                        <rect x="28" y="279" width="108" height="16" rx="8" fill="#040914" stroke="#ff5252" stroke-width="1"/>
-                        <text x="82" y="290" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">Seg. Ofensiva</text>
+                    <g class="tree-orb" data-index="6" transform="translate(180, 260)" filter="url(#orbGlow)">
+                        <circle class="orb-ring" r="16"/>
+                        <circle r="12" fill="#e63946" stroke="#ffffff" stroke-width="1.4"/>
+                        <text y="24" text-anchor="middle" fill="#fecdd3" font-size="9" font-weight="700">Seg. Ofensiva</text>
                     </g>
 
-                    <g class="tree-node" data-id="consultiva" onclick="selectArea('consultiva')" filter="url(#glow)">
-                        <circle class="node-ring" id="ring-consultiva" cx="298" cy="262" r="14" fill="#00e676" stroke="#ffffff" stroke-width="2"/>
-                        <text x="298" y="266" text-anchor="middle" fill="#040914" font-size="11">🧭</text>
-                        <rect x="242" y="279" width="112" height="16" rx="8" fill="#040914" stroke="#00e676" stroke-width="1"/>
-                        <text x="298" y="290" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">Seg. Consultiva</text>
+                    <g class="tree-orb" data-index="7" transform="translate(285, 282)" filter="url(#orbGlow)">
+                        <circle class="orb-ring" r="16"/>
+                        <circle r="11.5" fill="#a855f7" stroke="#ffffff" stroke-width="1.4"/>
+                        <text y="24" text-anchor="middle" fill="#f3e8ff" font-size="9" font-weight="700">Seg. Consultiva</text>
                     </g>
 
-                    <!-- NIVEL 4 (BASE): Implementaciones (8), Gestión Seg. Perimetral (9), Desarrollo (10) -->
-                    <g class="tree-node" data-id="implementaciones" onclick="selectArea('implementaciones')" filter="url(#glow)">
-                        <circle class="node-ring" id="ring-implementaciones" cx="62" cy="336" r="14" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
-                        <text x="62" y="340" text-anchor="middle" fill="#040914" font-size="11">⚙️</text>
-                        <rect x="8" y="353" width="108" height="16" rx="8" fill="#040914" stroke="#00e5ff" stroke-width="1"/>
-                        <text x="62" y="364" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">Implementaciones</text>
+                    <!-- NIVEL 4 (3 Áreas): Implementaciones, Gestión Seg. Perimetral & Desarrollo -->
+                    <g class="tree-orb" data-index="8" transform="translate(56, 362)" filter="url(#orbGlow)">
+                        <circle class="orb-ring" r="16"/>
+                        <circle r="11.5" fill="#10b981" stroke="#ffffff" stroke-width="1.4"/>
+                        <text y="23" text-anchor="middle" fill="#d1fae5" font-size="8.5" font-weight="700">Implementaciones</text>
                     </g>
 
-                    <g class="tree-node" data-id="perimetral" onclick="selectArea('perimetral')" filter="url(#glow)">
-                        <circle class="node-ring" id="ring-perimetral" cx="190" cy="328" r="14" fill="#ffd166" stroke="#ffffff" stroke-width="2"/>
-                        <text x="190" y="332" text-anchor="middle" fill="#040914" font-size="11">🧱</text>
-                        <rect x="122" y="346" width="136" height="16" rx="8" fill="#040914" stroke="#ffd166" stroke-width="1"/>
-                        <text x="190" y="357" text-anchor="middle" fill="#ffffff" font-size="8.2" font-weight="700">Gestión Seg. Perimetral</text>
+                    <g class="tree-orb" data-index="9" transform="translate(180, 342)" filter="url(#orbGlow)">
+                        <circle class="orb-ring" r="16"/>
+                        <circle r="12" fill="#0066cc" stroke="#48cae4" stroke-width="1.8"/>
+                        <text y="23" text-anchor="middle" fill="#90e0ef" font-size="8.5" font-weight="700">Seg. Perimetral</text>
                     </g>
 
-                    <g class="tree-node" data-id="desarrollo" onclick="selectArea('desarrollo')" filter="url(#glow)">
-                        <circle class="node-ring" id="ring-desarrollo" cx="318" cy="336" r="14" fill="#e30613" stroke="#ffffff" stroke-width="2"/>
-                        <text x="318" y="340" text-anchor="middle" fill="#fff" font-size="11">💻</text>
-                        <rect x="274" y="353" width="88" height="16" rx="8" fill="#040914" stroke="#e30613" stroke-width="1"/>
-                        <text x="318" y="364" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">Desarrollo</text>
+                    <g class="tree-orb" data-index="10" transform="translate(304, 362)" filter="url(#orbGlow)">
+                        <circle class="orb-ring" r="16"/>
+                        <circle r="11.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.4"/>
+                        <text y="23" text-anchor="middle" fill="#ffe4e6" font-size="8.5" font-weight="700">Desarrollo</text>
                     </g>
                 </svg>
-            </div>
 
-            <!-- Carrusel Horizontal Deslizable Sincronizado -->
-            <div id="pillsCarousel" class="pills-carousel" aria-label="Selector de áreas"></div>
-
-            <!-- Tarjeta Motivacional Dinámica -->
-            <div class="motivation-box" id="motivationBox">
-                <div class="motivation-top">
-                    <div class="motivation-badge">
-                        <span id="motIcon">⭐</span>
-                        <span id="motTitle">Unión del Equipo</span>
+                <!-- Tarjeta Destacada con Frase Motivacional del Área Seleccionada -->
+                <article id="areaSpotlight" class="area-spotlight">
+                    <div class="spotlight-top">
+                        <div class="spotlight-title-wrap">
+                            <span id="spotlightIcon" class="spotlight-icon">🌟</span>
+                            <h3 id="spotlightName" class="spotlight-name">Unión del Equipo</h3>
+                        </div>
+                        <span id="spotlightBadge" class="spotlight-badge">CORONA PRINCIPAL</span>
                     </div>
-                    <span class="motivation-tag" id="motTag">CORONA PRINCIPAL</span>
+                    <p id="spotlightPhrase" class="spotlight-phrase">
+                        Nuestra mayor fortaleza en Scitum Colombia es caminar juntos: cuando cada área suma su talento, compromiso y compañerismo, no existe reto imposible. ¡Por un 2027 lleno de logros compartidos!
+                    </p>
+                </article>
+
+                <!-- Carrusel Horizontal Deslizable + Botones de Navegación -->
+                <div class="carousel-controls">
+                    <button id="prevAreaBtn" class="nav-arrow-btn" type="button" aria-label="Área anterior">‹</button>
+                    <div id="areasCarousel" class="areas-carousel"></div>
+                    <button id="nextAreaBtn" class="nav-arrow-btn" type="button" aria-label="Siguiente área">›</button>
                 </div>
-                <p class="motivation-quote" id="motQuote"></p>
             </div>
         </section>
 
-        <!-- 4. GENERADOR DE PASE VIP NAVIDEÑO 2027 -->
+        <!-- ==========================================================================
+             5. GENERADOR DE PASE VIP NAVIDEÑO 2027 (SCITUM COLOMBIA)
+             ========================================================================== -->
         <section class="section-card">
             <div class="section-header">
-                <div class="section-tag">// CREDENCIAL DIGITAL DE FIN DE AÑO</div>
+                <span class="section-tag">// CREDENCIAL FESTIVA PERSONALIZADA</span>
                 <h2 class="section-title">Genera tu Pase VIP 2027</h2>
-                <p class="section-hint">Personaliza tu tarjeta y compártela con tus compañeros en WhatsApp o Teams</p>
             </div>
 
-            <div class="form-group">
-                <label for="collabName" class="form-label">Tu Nombre:</label>
-                <input type="text" id="collabName" class="form-input" maxlength="32" placeholder="Ej. Camila Rodríguez" oninput="renderVipCard()">
+            <div class="vip-form">
+                <div class="form-group">
+                    <label for="collabNameInput">Tu nombre (opcional):</label>
+                    <input id="collabNameInput" class="form-control" type="text" maxlength="32" placeholder="Ej. Camila Gómez">
+                </div>
+
+                <div class="form-group">
+                    <label for="collabAreaSelect">Selecciona tu área o pilar:</label>
+                    <select id="collabAreaSelect" class="form-control"></select>
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="collabArea" class="form-label">Área en Scitum Colombia:</label>
-                <select id="collabArea" class="form-select" onchange="renderVipCard()"></select>
-            </div>
-
-            <!-- Vista Previa Credencial Holográfica -->
+            <!-- Credencial Holográfica -->
             <div class="vip-pass">
-                <div class="vip-top">
-                    <div style="display:flex; align-items:center; gap:9px;">
-                        <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
-                            <path d="M32 4L54 13.5V30.5C54 44.8 44.6 56.4 32 60C19.4 56.4 10 44.8 10 30.5V13.5L32 4Z" fill="#e30613" stroke="#ffffff" stroke-width="2.5"/>
-                            <path d="M40 21H26.5C23.5 21 21.5 22.8 21.5 25.3C21.5 27.8 23.5 29.5 26.5 29.5H37.5C40.5 29.5 42.5 31.2 42.5 33.8C42.5 36.4 40.5 38.5 37.5 38.5H23" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+                <div class="vip-header">
+                    <div class="vip-brand">
+                        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 4L54 13.5V30.5C54 44.8 44.6 56.4 32 60C19.4 56.4 10 44.8 10 30.5V13.5L32 4Z" fill="#0066cc" stroke="#48cae4" stroke-width="2.5"/>
+                            <path d="M40 21H26.5C23.5 21 21.5 22.8 21.5 25.3C21.5 27.8 23.5 29.5 26.5 29.5H37.5C40.5 29.5 42.5 31.2 42.5 33.8C42.5 36.4 40.5 38.5 37.5 38.5H23" stroke="#90e0ef" stroke-width="4.5" stroke-linecap="round"/>
                         </svg>
                         <div>
-                            <div style="font-size:0.62rem; letter-spacing:0.18em; color:#ffd166; font-weight:800;">SCITUM COLOMBIA</div>
-                            <div style="font-size:0.92rem; font-weight:900; color:#fff;">PASE VIP NAVIDEÑO 2027</div>
+                            <div style="font-size:10px; font-weight:800; letter-spacing:0.18em; color:#48cae4;">SCITUM COLOMBIA</div>
+                            <div style="font-size:14px; font-weight:900; color:#ffffff;">PASE VIP NAVIDEÑO 2027</div>
                         </div>
                     </div>
-                    <span class="vip-stamp">ACCESO VIP</span>
+                    <span class="vip-tag">VIP 2027</span>
                 </div>
 
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-                    <div>
-                        <div style="font-size:0.62rem; color:#94a3b8; letter-spacing:0.1em;">COLABORADOR AUTORIZADO</div>
-                        <div class="vip-name" id="vipDisplayName">EQUIPO SCITUM COLOMBIA</div>
+                <div class="vip-body">
+                    <div class="vip-holder-row">
+                        <div>
+                            <div style="font-size:10px; color:#94a3b8; letter-spacing:0.08em;">COLABORADOR</div>
+                            <div id="vipHolderName" class="vip-holder-name">FAMILIA SCITUM COLOMBIA</div>
+                        </div>
+                        <span id="vipAreaEmoji" style="font-size:28px;">🌟</span>
                     </div>
-                    <div id="vipDisplayIcon" style="font-size:2rem;">⭐</div>
+
+                    <div id="vipAreaPill" class="vip-area-pill">Unión del Equipo</div>
+
+                    <div class="vip-quote">
+                        "<span id="vipQuoteText">Nuestra mayor fortaleza en Scitum Colombia es caminar juntos: cuando cada área suma su talento, compromiso y compañerismo, no existe reto imposible. ¡Por un 2027 lleno de logros compartidos!</span>"
+                    </div>
                 </div>
-
-                <div class="vip-area-badge" id="vipDisplayArea">Unión del Equipo</div>
-
-                <div class="vip-wish" id="vipDisplayWish"></div>
 
                 <div class="vip-footer">
-                    <span id="vipToken">TOKEN: 0xSCITUM2027</span>
-                    <span style="color:#00e676;">VÁLIDO: TODO 2027</span>
+                    <span>TOKEN: <strong id="vipTokenId" style="color:#ffd166;">0xSCITUM...2027</strong></span>
+                    <span style="color:#06d6a0;">● ACCESO CONCEDIDO</span>
                 </div>
             </div>
 
-            <button type="button" class="btn-copy" onclick="copyShareMessage()">
-                📋 Copiar Mensaje para WhatsApp / Teams
+            <button id="copyGreetingBtn" class="copy-btn" type="button">
+                <span>📋</span> Copiar saludo para WhatsApp / Teams
             </button>
+
             <div id="copyToast" class="copy-toast">
-                ✅ ¡Mensaje copiado! Listo para pegar y compartir con el equipo.
+                ✓ ¡Saludo navideño copiado! Listo para pegar y compartir con tu equipo.
             </div>
         </section>
 
     </main>
 
     <footer class="app-footer">
-        <p style="color:#f8fafc; font-weight:700; margin-bottom:4px;">
-            🎄 Feliz Navidad y Próspero Año Nuevo 2027 — Scitum Colombia 🎄
+        <p style="color:#f1f5f9; font-weight:700; margin-bottom:4px;">
+            🎄 Feliz Navidad y Próspero Año Nuevo 2027 te desea Scitum Colombia 🎄
         </p>
-        <p>Unidos somos más fuertes • Innovación, Protección y Excelencia</p>
+        <p>Unión del Equipo • Innovación • Resiliencia 2027</p>
     </footer>
 
     <script>
         /* ==========================================================================
-           DATOS DE LAS 11 ESTRELLAS (CORONA + 10 ÁREAS DE SCITUM COLOMBIA)
+           DATOS DE LAS 11 ESTRELLAS/ÁREAS DE SCITUM COLOMBIA (CORONA + 10 ÁREAS)
            ========================================================================== */
-        const AREAS_DATA = [
+        const scitumAreas = [
             {
                 id: 'union',
                 name: 'Unión del Equipo',
-                icon: '⭐',
-                tag: 'CORONA PRINCIPAL',
-                isCrown: true,
-                quote: 'Nuestra mayor fortaleza no está en una sola herramienta, sino en la unión de cada talento de Scitum Colombia. Cuando trabajamos como un solo equipo, ningún desafío es imposible. ¡Por un 2027 lleno de logros compartidos!'
+                shortName: 'Unión del Equipo',
+                icon: '🌟',
+                badge: 'CORONA PRINCIPAL',
+                color: '#ffd166',
+                phrase: 'Nuestra mayor fortaleza en Scitum Colombia es caminar juntos: cuando cada área suma su talento, compromiso y compañerismo, no existe reto imposible. ¡Por un 2027 lleno de logros compartidos!'
             },
             {
                 id: 'managers',
                 name: 'Managers',
-                icon: '👑',
-                tag: 'LIDERAZGO',
-                quote: 'Gracias por guiar con visión, cercanía e inspiración cada paso de nuestros equipos. Que el 2027 traiga sabiduría, salud y grandes triunfos colectivos bajo su liderazgo.'
+                shortName: 'Managers',
+                icon: '🧭',
+                badge: 'LIDERAZGO & VISIÓN',
+                color: '#f59e0b',
+                phrase: 'Gracias por guiar con empatía, visión estratégica y confianza a cada equipo de Scitum Colombia. ¡Que el 2027 multiplique el impacto de su liderazgo y traiga grandes victorias!'
             },
             {
                 id: 'comercial',
                 name: 'Comercial',
+                shortName: 'Comercial',
                 icon: '🚀',
-                tag: 'CRECIMIENTO',
-                quote: 'Su energía, determinación y confianza abren puertas y llevan el valor de Scitum Colombia a nuevas alturas. ¡Que el 2027 esté repleto de metas superadas y cierres históricos!'
+                badge: 'CRECIMIENTO & ALIANZAS',
+                color: '#06d6a0',
+                phrase: 'Por abrir puertas, construir relaciones de confianza y llevar el valor de Scitum Colombia cada vez más lejos. ¡Que el 2027 esté lleno de metas superadas y cierres históricos!'
             },
             {
                 id: 'preventa',
                 name: 'Preventa',
+                shortName: 'Preventa',
                 icon: '📐',
-                tag: 'ARQUITECTURA',
-                quote: 'Por transformar retos complejos en soluciones brillantes y conquistar la confianza técnica de cada cliente desde el primer día. ¡Por un 2027 de diseños ganadores!'
+                badge: 'ARQUITECTURA & ESTRATEGIA',
+                color: '#ffd166',
+                phrase: 'Por transformar retos complejos en arquitecturas ganadoras y conquistar la confianza técnica de cada cliente. ¡Por un 2027 repleto de soluciones brillantes y proyectos exitosos!'
             },
             {
                 id: 'ciberseguridad',
                 name: 'Ciberseguridad',
+                shortName: 'Ciberseguridad',
                 icon: '🛡️',
-                tag: 'PROTECCIÓN',
-                quote: 'Ustedes son el escudo digital que resguarda la continuidad y tranquilidad de quienes confían en nosotros. ¡Feliz Navidad y un 2027 de resiliencia y excelencia!'
+                badge: 'PROTECCIÓN INTEGRAL',
+                color: '#00b4d8',
+                phrase: 'Por proteger con excelencia, disciplina y vocación los activos más críticos de nuestros clientes. ¡Que el 2027 llegue con salud, innovación y resiliencia inquebrantable!'
             },
             {
                 id: 'monitoreo',
                 name: 'Monitoreo',
+                shortName: 'Monitoreo',
                 icon: '📡',
-                tag: 'VIGILANCIA 24/7',
-                quote: 'Incansables guardianes 24/7: su atención al detalle y respuesta oportuna marcan la diferencia cada segundo. ¡Que el 2027 traiga guardias tranquilas y grandes éxitos!'
+                badge: 'VIGILANCIA 24/7',
+                color: '#38bdf8',
+                phrase: 'Por ser los ojos incansables que detectan, analizan y responden 24/7 sin bajar la guardia. ¡Que el 2027 les regale turnos tranquilos, alertas claras y enormes satisfacciones!'
             },
             {
                 id: 'ofensiva',
                 name: 'Seguridad Ofensiva',
-                icon: '⚔️',
-                tag: 'RED TEAM & PENTEST',
-                quote: 'Anticipándose a cada amenaza con ingenio ético y rigor técnico para fortalecer cada defensa antes que nadie. ¡Por un 2027 lleno de hallazgos de alto impacto!'
+                shortName: 'Seg. Ofensiva',
+                icon: '🎯',
+                badge: 'ETHICAL HACKING & RED TEAM',
+                color: '#e63946',
+                phrase: 'Por pensar un paso adelante, descubrir lo invisible y elevar el nivel de defensa con rigor ético. ¡Que el 2027 traiga hallazgos memorables y retos apasionantes!'
             },
             {
                 id: 'consultiva',
                 name: 'Seguridad Consultiva',
-                icon: '🧭',
-                tag: 'ESTRATEGIA & GRC',
-                quote: 'Por iluminar el camino estratégico y normativo de nuestros clientes con criterio y excelencia. ¡Que el 2027 siga consolidando su liderazgo y confianza!'
+                shortName: 'Seg. Consultiva',
+                icon: '📋',
+                badge: 'GOBIERNO & CUMPLIMIENTO',
+                color: '#a855f7',
+                phrase: 'Por acompañar a cada organización con criterio experto, madurez y claridad estratégica. ¡Que el 2027 consolide proyectos transformadores y grandes reconocimientos!'
             },
             {
                 id: 'implementaciones',
                 name: 'Implementaciones',
+                shortName: 'Implementaciones',
                 icon: '⚙️',
-                tag: 'DESPLIEGUE',
-                quote: 'Ustedes convierten cada arquitectura en una realidad operativa sólida e impecable. ¡Gracias por su entrega y por un 2027 de proyectos exitosos de principio a fin!'
+                badge: 'DESPLIEGUE & PRECISIÓN',
+                color: '#10b981',
+                phrase: 'Por convertir cada diseño en realidad operativa con precisión técnica y compromiso ejemplar. ¡Que el 2027 esté lleno de despliegues impecables y nuevos éxitos!'
             },
             {
                 id: 'perimetral',
                 name: 'Gestión Seguridad Perimetral',
+                shortName: 'Seg. Perimetral',
                 icon: '🧱',
-                tag: 'DEFENSA DE BORDE',
-                quote: 'Manteniendo firme la primera línea de defensa con precisión, disponibilidad y control total. ¡Feliz Navidad y un 2027 con infraestructuras invencibles!'
+                badge: 'DEFENSA DE FRONTERA',
+                color: '#48cae4',
+                phrase: 'Por mantener cada frontera digital firme, optimizada y protegida frente a cualquier amenaza. ¡Que el 2027 traiga estabilidad total, salud y prosperidad para ustedes y sus familias!'
             },
             {
                 id: 'desarrollo',
                 name: 'Desarrollo',
+                shortName: 'Desarrollo',
                 icon: '💻',
-                tag: 'INNOVACIÓN & CÓDIGO',
-                quote: 'Por crear automatización, plataformas y código seguro que potencian a toda la organización. ¡Que en el 2027 cada despliegue sea limpio y cada idea cobre vida!'
+                badge: 'INNOVACIÓN & CÓDIGO',
+                color: '#f43f5e',
+                phrase: 'Por crear herramientas, automatizaciones y soluciones que potencian nuestro futuro digital. ¡Que el 2027 compile sin errores, con creatividad desbordante y grandes logros!'
             }
         ];
 
-        let currentAreaId = 'union';
+        let currentAreaIndex = 0;
 
         /* ==========================================================================
-           1. INTRO SPLASH SCREEN & TERMINAL FESTIVA
+           1. MOTOR DE AUDIO MÓVIL (IOS SAFARI + ANDROID CHROME) — JINGLE BELLS 8-BIT
            ========================================================================== */
-        const introScreen = document.getElementById('introScreen');
-        const typewriterText = document.getElementById('typewriterText');
-        const introBar = document.getElementById('introBar');
-        const cmdStr = './scitum_colombia_2027.sh --celebrar';
-        let charIndex = 0;
-        let introTimers = [];
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let melodyTimeout = null;
+        let notePointer = 0;
 
-        function clearIntroTimers() {
-            introTimers.forEach(t => clearTimeout(t));
-            introTimers = [];
-        }
+        // Melodía navideña Jingle Bells (frecuencia en Hz y duración en ms)
+        const jingleNotes = [
+            { f: 329.63, d: 210 }, { f: 329.63, d: 210 }, { f: 329.63, d: 420 },
+            { f: 329.63, d: 210 }, { f: 329.63, d: 210 }, { f: 329.63, d: 420 },
+            { f: 329.63, d: 210 }, { f: 392.00, d: 210 }, { f: 261.63, d: 310 }, { f: 293.66, d: 130 }, { f: 329.63, d: 620 },
+            { f: 349.23, d: 210 }, { f: 349.23, d: 210 }, { f: 349.23, d: 310 }, { f: 349.23, d: 130 },
+            { f: 349.23, d: 210 }, { f: 329.63, d: 210 }, { f: 329.63, d: 210 }, { f: 329.63, d: 210 },
+            { f: 329.63, d: 210 }, { f: 293.66, d: 210 }, { f: 293.66, d: 210 }, { f: 329.63, d: 210 }, { f: 293.66, d: 410 }, { f: 392.00, d: 440 }
+        ];
 
-        function runIntroAnimation() {
-            clearIntroTimers();
-            charIndex = 0;
-            typewriterText.textContent = '';
-            introBar.style.width = '8%';
-            document.getElementById('tLog1').style.display = 'none';
-            document.getElementById('tLog2').style.display = 'none';
-            document.getElementById('tLog3').style.display = 'none';
+        function unlockMobileAudio() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
 
-            function typeChar() {
-                if (charIndex < cmdStr.length) {
-                    typewriterText.textContent += cmdStr.charAt(charIndex);
-                    charIndex++;
-                    introBar.style.width = (10 + Math.round((charIndex / cmdStr.length) * 40)) + '%';
-                    introTimers.push(setTimeout(typeChar, 36));
-                } else {
-                    introTimers.push(setTimeout(() => {
-                        document.getElementById('tLog1').style.display = 'block';
-                        introBar.style.width = '68%';
-                    }, 300));
-                    introTimers.push(setTimeout(() => {
-                        document.getElementById('tLog2').style.display = 'block';
-                        introBar.style.width = '86%';
-                    }, 900));
-                    introTimers.push(setTimeout(() => {
-                        document.getElementById('tLog3').style.display = 'block';
-                        introBar.style.width = '100%';
-                    }, 1500));
-                }
+            if (!audioCtx) {
+                audioCtx = new AudioContextClass();
             }
-            typeChar();
+
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            // Reproducir buffer silencioso de 1 sample para desbloquear hardware de audio en iOS/Android
+            try {
+                const buffer = audioCtx.createBuffer(1, 1, 22050);
+                const source = audioCtx.createBufferSource();
+                source.buffer = buffer;
+                source.connect(audioCtx.destination);
+                source.start(0);
+            } catch (e) {
+                // Ignorar si ya está desbloqueado
+            }
         }
 
-        function closeIntro() {
-            clearIntroTimers();
-            introScreen.classList.add('hidden-intro');
-            spawnFirework(window.innerWidth * 0.5, window.innerHeight * 0.3);
-            spawnFirework(window.innerWidth * 0.3, window.innerHeight * 0.25);
-            spawnFirework(window.innerWidth * 0.7, window.innerHeight * 0.28);
+        function playSynthNote(freq, durationMs) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const durSec = durationMs / 1000;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.11, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + durSec);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + durSec + 0.02);
         }
 
-        function openIntro() {
-            introScreen.classList.remove('hidden-intro');
-            runIntroAnimation();
+        function startMusic() {
+            unlockMobileAudio();
+            if (isAudioPlaying) return;
+            isAudioPlaying = true;
+            updateMusicUI();
+
+            function scheduleNext() {
+                if (!isAudioPlaying) return;
+                const current = jingleNotes[notePointer];
+                playSynthNote(current.f, current.d * 0.9);
+                notePointer = (notePointer + 1) % jingleNotes.length;
+                const delay = notePointer === 0 ? 750 : current.d + 35;
+                melodyTimeout = setTimeout(scheduleNext, delay);
+            }
+            scheduleNext();
         }
+
+        function stopMusic() {
+            isAudioPlaying = false;
+            if (melodyTimeout) clearTimeout(melodyTimeout);
+            updateMusicUI();
+        }
+
+        function toggleMusic() {
+            if (isAudioPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function updateMusicUI() {
+            const floatBtn = document.getElementById('floatingAudioBtn');
+            const floatIcon = document.getElementById('floatingAudioIcon');
+            const floatLabel = document.getElementById('floatingAudioLabel');
+
+            const syncBtn = document.getElementById('syncMusicBtn');
+            const syncIcon = document.getElementById('syncMusicIcon');
+            const syncText = document.getElementById('syncMusicText');
+
+            const santaStage = document.getElementById('santaStage');
+            const santaBadge = document.getElementById('santaBadge');
+
+            if (isAudioPlaying) {
+                floatBtn.classList.add('playing');
+                floatIcon.textContent = '🔊';
+                floatLabel.textContent = 'Sonando';
+
+                syncBtn.classList.add('active');
+                syncIcon.textContent = '🔊';
+                syncText.textContent = 'Silenciar 8-Bit';
+
+                santaStage.classList.add('music-active');
+                santaBadge.textContent = '🎵 BAILANDO AL RITMO 8-BIT';
+            } else {
+                floatBtn.classList.remove('playing');
+                floatIcon.textContent = '🔇';
+                floatLabel.textContent = 'Activar Música';
+
+                syncBtn.classList.remove('active');
+                syncIcon.textContent = '🎵';
+                syncText.textContent = 'Música 8-Bit';
+
+                santaStage.classList.remove('music-active');
+                santaBadge.textContent = '🕺 SANTA SCITUM EN PISTA';
+            }
+        }
+
+        document.getElementById('floatingAudioBtn').addEventListener('click', toggleMusic);
+        document.getElementById('syncMusicBtn').addEventListener('click', toggleMusic);
 
         /* ==========================================================================
-           2. PINO CIBERNÉTICO INTERACTIVO Y CARRUSEL SINCRONIZADO
+           2. TERMINAL FESTIVA DE INTRO Y TRANSICIÓN AL MICROSITIO
            ========================================================================== */
-        function initAreasUI() {
-            const carousel = document.getElementById('pillsCarousel');
-            const select = document.getElementById('collabArea');
+        const cmdText = './scitum_colombia_2027.sh --celebrar';
+        const typedEl = document.getElementById('introTyped');
+        let charPos = 0;
 
-            carousel.innerHTML = '';
-            select.innerHTML = '';
+        function runIntroTerminal() {
+            if (charPos < cmdText.length) {
+                typedEl.textContent += cmdText.charAt(charPos);
+                charPos++;
+                setTimeout(runIntroTerminal, 42);
+            } else {
+                setTimeout(() => { document.getElementById('introLog1').style.display = 'block'; }, 280);
+                setTimeout(() => { document.getElementById('introLog2').style.display = 'block'; }, 850);
+                setTimeout(() => { document.getElementById('introLog3').style.display = 'block'; }, 1450);
+            }
+        }
 
-            AREAS_DATA.forEach(area => {
-                // Pill táctil en el carrusel
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'area-pill' + (area.isCrown ? ' crown-pill' : '');
-                btn.id = 'pill-' + area.id;
-                btn.textContent = `${area.icon} ${area.name}`;
-                btn.onclick = () => selectArea(area.id);
-                carousel.appendChild(btn);
+        document.getElementById('enterCelebrationBtn').addEventListener('click', () => {
+            // Desbloquear y activar la música automáticamente al entrar si aún no estaba activa
+            if (!isAudioPlaying) {
+                startMusic();
+            } else {
+                unlockMobileAudio();
+            }
 
-                // Opción en el selector del Pase VIP
+            const overlay = document.getElementById('introOverlay');
+            overlay.classList.add('hidden-intro');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                spawnFirework(window.innerWidth * 0.3, window.innerHeight * 0.25);
+                spawnFirework(window.innerWidth * 0.7, window.innerHeight * 0.22);
+            }, 600);
+        });
+
+        /* ==========================================================================
+           3. PINO INTERACTIVO, CARRUSEL DE ÁREAS Y PASE VIP 2027
+           ========================================================================== */
+        const carouselEl = document.getElementById('areasCarousel');
+        const areaSelectEl = document.getElementById('collabAreaSelect');
+        const treeOrbs = document.querySelectorAll('.tree-orb');
+
+        function buildAreaControls() {
+            carouselEl.innerHTML = '';
+            areaSelectEl.innerHTML = '';
+
+            scitumAreas.forEach((area, index) => {
+                // Chip en carrusel
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'area-chip' + (index === 0 ? ' crown-chip active-chip' : '');
+                chip.dataset.index = index;
+                chip.innerHTML = `<span>${area.icon}</span><span>${area.shortName}</span>`;
+                chip.addEventListener('click', () => selectArea(index));
+                carouselEl.appendChild(chip);
+
+                // Opción en selector Pase VIP
                 const opt = document.createElement('option');
-                opt.value = area.id;
+                opt.value = index;
                 opt.textContent = `${area.icon} ${area.name}`;
-                select.appendChild(opt);
+                areaSelectEl.appendChild(opt);
             });
-
-            selectArea('union', false);
         }
 
-        function selectArea(areaId, triggerBurst = true) {
-            currentAreaId = areaId;
-            const area = AREAS_DATA.find(a => a.id === areaId) || AREAS_DATA[0];
+        function selectArea(index) {
+            currentAreaIndex = index;
+            const area = scitumAreas[index];
 
-            // Actualizar tarjeta motivacional
-            document.getElementById('motIcon').textContent = area.icon;
-            document.getElementById('motTitle').textContent = area.name;
-            document.getElementById('motTag').textContent = area.tag;
-            document.getElementById('motQuote').textContent = `"${area.quote}"`;
+            // Actualizar tarjeta destacada debajo del pino
+            const spotlight = document.getElementById('areaSpotlight');
+            spotlight.style.borderColor = area.color;
+            document.getElementById('spotlightIcon').textContent = area.icon;
+            document.getElementById('spotlightName').textContent = area.name;
+            document.getElementById('spotlightBadge').textContent = area.badge;
+            document.getElementById('spotlightBadge').style.color = area.color;
+            document.getElementById('spotlightPhrase').textContent = area.phrase;
 
-            // Resaltar pill activa y centrarla en móvil
-            document.querySelectorAll('.area-pill').forEach(p => p.classList.remove('selected'));
-            const activePill = document.getElementById('pill-' + areaId);
-            if (activePill) {
-                activePill.classList.add('selected');
-                activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-            }
-
-            // Resaltar nodo en el SVG del pino
-            document.querySelectorAll('.node-ring').forEach(ring => {
-                ring.setAttribute('stroke', '#ffffff');
-                ring.setAttribute('stroke-width', '2');
+            // Resaltar esfera en el pino SVG
+            treeOrbs.forEach(orb => {
+                orb.classList.toggle('selected-orb', Number(orb.dataset.index) === index);
             });
-            const activeRing = document.getElementById('ring-' + areaId);
-            if (activeRing) {
-                activeRing.setAttribute('stroke', '#ffd166');
-                activeRing.setAttribute('stroke-width', '4');
-            }
+
+            // Resaltar chip activo y centrarlo suavemente en el carrusel
+            const chips = carouselEl.querySelectorAll('.area-chip');
+            chips.forEach((chip, idx) => {
+                const isSelected = idx === index;
+                chip.classList.toggle('active-chip', isSelected);
+                if (isSelected) {
+                    chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
 
             // Sincronizar selector del Pase VIP
-            const select = document.getElementById('collabArea');
-            if (select && select.value !== areaId) {
-                select.value = areaId;
-                renderVipCard();
-            }
-
-            if (triggerBurst) {
-                spawnFirework(window.innerWidth * (0.25 + Math.random() * 0.5), window.innerHeight * 0.28);
-            }
+            areaSelectEl.value = index;
+            updateVipPass();
         }
+
+        treeOrbs.forEach(orb => {
+            orb.addEventListener('click', () => {
+                selectArea(Number(orb.dataset.index));
+            });
+        });
+
+        document.getElementById('prevAreaBtn').addEventListener('click', () => {
+            const prev = (currentAreaIndex - 1 + scitumAreas.length) % scitumAreas.length;
+            selectArea(prev);
+        });
+
+        document.getElementById('nextAreaBtn').addEventListener('click', () => {
+            const next = (currentAreaIndex + 1) % scitumAreas.length;
+            selectArea(next);
+        });
 
         /* ==========================================================================
-           3. GENERADOR DE PASE VIP NAVIDEÑO 2027
+           4. PASE VIP NAVIDEÑO 2027 Y COPIADO AL PORTAPAPELES
            ========================================================================== */
-        function renderVipCard() {
-            const rawName = document.getElementById('collabName').value.trim();
-            const areaId = document.getElementById('collabArea').value || 'union';
-            const area = AREAS_DATA.find(a => a.id === areaId) || AREAS_DATA[0];
-
-            const finalName = rawName ? rawName.toUpperCase() : 'EQUIPO SCITUM COLOMBIA';
-            document.getElementById('vipDisplayName').textContent = finalName;
-            document.getElementById('vipDisplayIcon').textContent = area.icon;
-            document.getElementById('vipDisplayArea').textContent = `${area.icon} ${area.name}`;
-            document.getElementById('vipDisplayWish').textContent = `"${area.quote}"`;
-
-            // Hash simbólico
+        function computeToken(text) {
             let h = 2027;
-            const seed = finalName + area.id;
-            for (let i = 0; i < seed.length; i++) {
-                h = ((h << 5) - h) + seed.charCodeAt(i);
+            for (let i = 0; i < text.length; i++) {
+                h = ((h << 5) - h) + text.charCodeAt(i);
                 h |= 0;
             }
-            document.getElementById('vipToken').textContent = 'TOKEN: 0x' + Math.abs(h).toString(16).toUpperCase().slice(0, 6) + '27';
+            return '0x' + Math.abs(h).toString(16).toUpperCase().padStart(6, 'A') + '...2027';
         }
 
-        function copyShareMessage() {
-            const name = document.getElementById('vipDisplayName').textContent;
-            const areaText = document.getElementById('vipDisplayArea').textContent;
-            const wish = document.getElementById('vipDisplayWish').textContent;
+        function updateVipPass() {
+            const nameRaw = document.getElementById('collabNameInput').value.trim();
+            const areaIdx = Number(areaSelectEl.value) || 0;
+            const area = scitumAreas[areaIdx];
 
-            const shareText = `🎄🇨🇴 ¡Feliz Navidad y Próspero Año Nuevo 2027 te desea Scitum Colombia! 🇨🇴🎄\n\n👤 ${name}\n🏷️ Área: ${areaText}\n✨ ${wish}\n\n#ScitumColombia #Navidad2027 #UniónDelEquipo`;
+            const holderName = nameRaw ? nameRaw.toUpperCase() : 'FAMILIA SCITUM COLOMBIA';
+            document.getElementById('vipHolderName').textContent = holderName;
+            document.getElementById('vipAreaEmoji').textContent = area.icon;
+            document.getElementById('vipAreaPill').textContent = area.name;
+            document.getElementById('vipQuoteText').textContent = area.phrase;
+            document.getElementById('vipTokenId').textContent = computeToken(holderName + area.id);
+        }
 
+        document.getElementById('collabNameInput').addEventListener('input', updateVipPass);
+        areaSelectEl.addEventListener('change', () => {
+            selectArea(Number(areaSelectEl.value));
+        });
+
+        document.getElementById('copyGreetingBtn').addEventListener('click', () => {
+            const holder = document.getElementById('vipHolderName').textContent;
+            const area = document.getElementById('vipAreaPill').textContent;
+            const quote = document.getElementById('vipQuoteText').textContent;
+
+            const shareText =
+                `🎄✨ ¡Feliz Navidad y Próspero Año Nuevo 2027 te desea Scitum Colombia! ✨🎄\n\n` +
+                `👤 ${holder}\n` +
+                `🛡️ Pilar / Área: ${area}\n` +
+                `"${quote}"\n\n` +
+                `#ScitumColombia #Navidad2027 #UniónDelEquipo`;
+
+            // Método compatible con iOS/Android/iFrames
             const ta = document.createElement('textarea');
             ta.value = shareText;
+            ta.setAttribute('readonly', '');
             ta.style.position = 'fixed';
             ta.style.opacity = '0';
             document.body.appendChild(ta);
             ta.select();
+            ta.setSelectionRange(0, 99999);
             document.execCommand('copy');
             document.body.removeChild(ta);
 
             const toast = document.getElementById('copyToast');
-            toast.style.display = 'block';
-            spawnFirework(window.innerWidth * 0.5, window.innerHeight * 0.4);
-            setTimeout(() => {
-                toast.style.display = 'none';
-            }, 3500);
-        }
+            toast.classList.add('show');
+            spawnFirework(window.innerWidth * 0.5, window.innerHeight * 0.35);
+            setTimeout(() => toast.classList.remove('show'), 3600);
+        });
 
         /* ==========================================================================
-           4. MODO OVERCLOCK FESTIVO & SINTETIZADOR 8-BIT (WEB AUDIO API)
-           ========================================================================== */
-        let overclockActive = false;
-
-        function toggleOverclock() {
-            overclockActive = !overclockActive;
-            const btn = document.getElementById('overclockBtn');
-            const text = document.getElementById('ocText');
-            const icon = document.getElementById('ocIcon');
-
-            if (overclockActive) {
-                btn.classList.add('active');
-                icon.textContent = '🔥';
-                text.textContent = 'Overclock Activo';
-                spawnFirework(window.innerWidth * 0.3, window.innerHeight * 0.25);
-                spawnFirework(window.innerWidth * 0.7, window.innerHeight * 0.25);
-                if (!musicPlaying) startMusic();
-            } else {
-                btn.classList.remove('active');
-                icon.textContent = '⚡';
-                text.textContent = 'Modo Overclock Festivo';
-            }
-        }
-
-        let audioCtx = null;
-        let musicPlaying = false;
-        let musicTimeout = null;
-
-        const MELODY = [
-            { f: 329.63, d: 210 }, { f: 329.63, d: 210 }, { f: 329.63, d: 420 },
-            { f: 329.63, d: 210 }, { f: 329.63, d: 210 }, { f: 329.63, d: 420 },
-            { f: 329.63, d: 210 }, { f: 392.00, d: 210 }, { f: 261.63, d: 310 }, { f: 293.66, d: 130 }, { f: 329.63, d: 600 },
-            { f: 349.23, d: 210 }, { f: 349.23, d: 210 }, { f: 349.23, d: 310 }, { f: 349.23, d: 130 },
-            { f: 349.23, d: 210 }, { f: 329.63, d: 210 }, { f: 329.63, d: 210 }, { f: 329.63, d: 210 },
-            { f: 329.63, d: 210 }, { f: 293.66, d: 210 }, { f: 293.66, d: 210 }, { f: 329.63, d: 210 }, { f: 293.66, d: 400 }, { f: 392.00, d: 440 }
-        ];
-
-        function playNote(freq, dur) {
-            try {
-                if (!audioCtx) {
-                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                    audioCtx = new AudioContextClass();
-                }
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.065, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur / 1000);
-
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + dur / 1000);
-            } catch (e) {
-                // Ignorar silenciosamente si el navegador bloquea audio sin gesto
-            }
-        }
-
-        function startMusic() {
-            if (musicPlaying) return;
-            musicPlaying = true;
-            updateMusicBtn();
-            let idx = 0;
-
-            function next() {
-                if (!musicPlaying) return;
-                const n = MELODY[idx];
-                playNote(n.f, n.d * 0.9);
-                idx = (idx + 1) % MELODY.length;
-                musicTimeout = setTimeout(next, idx === 0 ? 850 : n.d + 35);
-            }
-            next();
-        }
-
-        function stopMusic() {
-            musicPlaying = false;
-            clearTimeout(musicTimeout);
-            updateMusicBtn();
-        }
-
-        function toggleMusic() {
-            if (musicPlaying) stopMusic();
-            else startMusic();
-        }
-
-        function updateMusicBtn() {
-            const btn = document.getElementById('musicBtn');
-            const icon = document.getElementById('musicIcon');
-            const text = document.getElementById('musicText');
-            if (musicPlaying) {
-                btn.classList.add('playing');
-                icon.textContent = '🔊';
-                text.textContent = 'Sonando 8-Bit';
-            } else {
-                btn.classList.remove('playing');
-                icon.textContent = '🔇';
-                text.textContent = 'Música 8-Bit';
-            }
-        }
-
-        /* ==========================================================================
-           5. CANVAS HTML5: NIEVE BINARIA (0, 1, COPOS) Y FUEGOS ARTIFICIALES
+           5. CANVAS: NIEVE BINARIA (0, 1, COPOS) + FUEGOS ARTIFICIALES + OVERCLOCK
            ========================================================================== */
         const canvas = document.getElementById('bgCanvas');
         const ctx = canvas.getContext('2d');
-        let W = 0, H = 0;
-        let flakes = [];
-        let sparks = [];
+        let cw = 0, ch = 0;
+        let snowFlakes = [];
+        let fireworks = [];
+        let overclockActive = false;
 
-        const CHARS = ['❄', '0', '1', '✦', '0', '1', '❄'];
-        const COLORS = ['#00e5ff', '#00e676', '#ffd166', '#e30613', '#ffffff'];
-
-        function resizeBg() {
-            W = canvas.width = window.innerWidth;
-            H = canvas.height = window.innerHeight;
+        function resizeCanvas() {
+            cw = canvas.width = window.innerWidth;
+            ch = canvas.height = window.innerHeight;
         }
-        window.addEventListener('resize', resizeBg);
-        resizeBg();
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-        function createFlakes() {
-            const total = Math.min(Math.floor(W / 9), 65);
-            flakes = [];
-            for (let i = 0; i < total; i++) {
-                flakes.push({
-                    x: Math.random() * W,
-                    y: Math.random() * H,
+        const snowSymbols = ['❄', '0', '1', '✦', '❄', '0', '1'];
+        const snowPalette = ['#ffffff', '#48cae4', '#00b4d8', '#ffd166'];
+
+        function initSnowParticles() {
+            const count = Math.min(Math.floor(cw / 9), 75);
+            snowFlakes = [];
+            for (let i = 0; i < count; i++) {
+                snowFlakes.push({
+                    x: Math.random() * cw,
+                    y: Math.random() * ch,
                     vy: 0.6 + Math.random() * 1.3,
                     vx: (Math.random() - 0.5) * 0.5,
                     size: 11 + Math.random() * 5,
-                    ch: CHARS[Math.floor(Math.random() * CHARS.length)],
-                    col: COLORS[Math.floor(Math.random() * COLORS.length)],
-                    alpha: 0.3 + Math.random() * 0.55
+                    char: snowSymbols[Math.floor(Math.random() * snowSymbols.length)],
+                    color: snowPalette[Math.floor(Math.random() * snowPalette.length)],
+                    alpha: 0.25 + Math.random() * 0.55
                 });
             }
         }
-        createFlakes();
+        initSnowParticles();
 
         function spawnFirework(x, y) {
-            const color = COLORS[Math.floor(Math.random() * COLORS.length)];
-            const count = 30;
-            for (let i = 0; i < count; i++) {
-                const angle = (Math.PI * 2 * i) / count;
+            const fx = x || (cw * 0.2 + Math.random() * cw * 0.6);
+            const fy = y || (ch * 0.15 + Math.random() * ch * 0.35);
+            const colors = ['#00b4d8', '#ffd166', '#e63946', '#06d6a0', '#48cae4'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const total = 32;
+
+            for (let i = 0; i < total; i++) {
+                const angle = (Math.PI * 2 * i) / total;
                 const speed = 1.4 + Math.random() * 3.2;
-                sparks.push({
-                    x,
-                    y,
+                fireworks.push({
+                    x: fx,
+                    y: fy,
                     vx: Math.cos(angle) * speed,
                     vy: Math.sin(angle) * speed,
                     alpha: 1,
-                    decay: 0.018 + Math.random() * 0.015,
-                    col: color,
-                    ch: i % 2 === 0 ? '✦' : '•'
+                    decay: 0.016 + Math.random() * 0.015,
+                    color: color,
+                    glyph: Math.random() > 0.5 ? '✦' : '•'
                 });
             }
         }
 
-        // Fuegos artificiales al tocar cualquier parte de la pantalla
+        // Fuegos artificiales al tocar cualquier parte libre de la pantalla
         document.addEventListener('pointerdown', (e) => {
-            if (!e.target.closest('button') && !e.target.closest('input') && !e.target.closest('select') && !e.target.closest('.tree-node')) {
+            if (!e.target.closest('button') && !e.target.closest('input') && !e.target.closest('select') && !e.target.closest('.tree-orb')) {
                 spawnFirework(e.clientX, e.clientY);
             }
         });
 
+        document.getElementById('overclockBtn').addEventListener('click', () => {
+            overclockActive = !overclockActive;
+            const btn = document.getElementById('overclockBtn');
+            const text = document.getElementById('overclockText');
+            if (overclockActive) {
+                btn.classList.add('active');
+                text.textContent = 'Overclock Activo 🔥';
+                spawnFirework(cw * 0.3, ch * 0.25);
+                spawnFirework(cw * 0.7, ch * 0.3);
+            } else {
+                btn.classList.remove('active');
+                text.textContent = 'Modo Overclock Festivo';
+            }
+        });
+
         function renderLoop() {
-            ctx.clearRect(0, 0, W, H);
-            const mult = overclockActive ? 2.3 : 1;
+            ctx.clearRect(0, 0, cw, ch);
 
-            for (let i = 0; i < flakes.length; i++) {
-                const f = flakes[i];
-                f.y += f.vy * mult;
-                f.x += f.vx * mult;
-                if (f.y > H + 15) { f.y = -12; f.x = Math.random() * W; }
-                if (f.x > W) f.x = 0;
-                if (f.x < 0) f.x = W;
+            const speedFactor = overclockActive ? 2.4 : 1;
 
-                ctx.globalAlpha = f.alpha;
-                ctx.fillStyle = f.col;
-                ctx.font = `bold ${f.size}px monospace`;
-                ctx.fillText(f.ch, f.x, f.y);
+            for (let i = 0; i < snowFlakes.length; i++) {
+                const s = snowFlakes[i];
+                s.y += s.vy * speedFactor;
+                s.x += s.vx * speedFactor;
+
+                if (s.y > ch + 16) {
+                    s.y = -12;
+                    s.x = Math.random() * cw;
+                }
+                if (s.x > cw) s.x = 0;
+                if (s.x < 0) s.x = cw;
+
+                ctx.globalAlpha = s.alpha;
+                ctx.fillStyle = s.color;
+                ctx.font = `${s.size}px monospace`;
+                ctx.fillText(s.char, s.x, s.y);
             }
 
             if (overclockActive && Math.random() < 0.055) {
-                spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.15 + Math.random() * 0.35));
+                spawnFirework();
             }
 
-            for (let i = sparks.length - 1; i >= 0; i--) {
-                const s = sparks[i];
-                s.x += s.vx;
-                s.y += s.vy;
-                s.vy += 0.04;
-                s.alpha -= s.decay;
-                if (s.alpha <= 0) {
-                    sparks.splice(i, 1);
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                const f = fireworks[i];
+                f.x += f.vx;
+                f.y += f.vy;
+                f.vy += 0.045;
+                f.alpha -= f.decay;
+
+                if (f.alpha <= 0) {
+                    fireworks.splice(i, 1);
                     continue;
                 }
-                ctx.globalAlpha = s.alpha;
-                ctx.fillStyle = s.col;
-                ctx.font = 'bold 13px sans-serif';
-                ctx.fillText(s.ch, s.x, s.y);
+
+                ctx.globalAlpha = f.alpha;
+                ctx.fillStyle = f.color;
+                ctx.font = 'bold 13px monospace';
+                ctx.fillText(f.glyph, f.x, f.y);
             }
 
             ctx.globalAlpha = 1;
             requestAnimationFrame(renderLoop);
         }
 
-        // Inicialización inmediata al cargar el DOM
-        document.addEventListener('DOMContentLoaded', () => {
-            initAreasUI();
-            renderVipCard();
-            runIntroAnimation();
+        /* ==========================================================================
+           INICIALIZACIÓN SEGURA AL CARGAR EL DOM
+           ========================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            buildAreaControls();
+            selectArea(0);
+            runIntroTerminal();
             renderLoop();
         });
     </script>
