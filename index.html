@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cyber-Navidad & Año Nuevo 2027 | Equipo de Ciberseguridad</title>
+    <title>Feliz Navidad y Próspero Año Nuevo 2027 | SCITUM</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: JetBrains Mono & Orbitron/Outfit -->
+    <!-- Google Fonts: JetBrains Mono & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -20,12 +20,14 @@
                         display: ['"Outfit"', 'sans-serif'],
                     },
                     colors: {
-                        obsidian: '#050811',
-                        midnight: '#0a1124',
-                        neonGreen: '#00ff88',
-                        electricCyan: '#00f0ff',
-                        festiveCrimson: '#ff2a5f',
-                        cyberGold: '#ffd700',
+                        scitumDeep: '#020813',
+                        scitumNavy: '#07142b',
+                        scitumBlue: '#0066cc',
+                        scitumCyan: '#00b4d8',
+                        scitumLight: '#48cae4',
+                        festiveRed: '#e63946',
+                        cyberGold: '#ffd166',
+                        neonEmerald: '#06d6a0',
                     },
                     animation: {
                         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
@@ -43,80 +45,151 @@
     </script>
 
     <style>
-        /* Estilos personalizados para atmósfera Cyber-Festiva */
+        /* Paleta corporativa festiva SCITUM */
         body {
-            background-color: #050811;
+            background-color: #020813;
             background-image: 
-                radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 85% 25%, rgba(255, 42, 95, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 50% 85%, rgba(0, 255, 136, 0.07) 0%, transparent 45%);
+                radial-gradient(circle at 18% 12%, rgba(0, 102, 204, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 82% 22%, rgba(0, 180, 216, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 50% 88%, rgba(230, 57, 70, 0.10) 0%, transparent 48%);
             color: #e2e8f0;
             overflow-x: hidden;
         }
 
-        /* Rejilla cibernética sutil en el fondo */
+        /* Rejilla tecnológica sutil */
         .cyber-grid {
-            background-size: 40px 40px;
+            background-size: 44px 44px;
             background-image: 
-                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+                linear-gradient(to right, rgba(0, 180, 216, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 180, 216, 0.045) 1px, transparent 1px);
         }
 
-        /* Efectos de brillo neón */
-        .glow-green {
-            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3), inset 0 0 10px rgba(0, 255, 136, 0.1);
+        /* Efectos de brillo SCITUM */
+        .glow-scitum {
+            box-shadow: 0 0 25px rgba(0, 102, 204, 0.35), inset 0 0 12px rgba(0, 180, 216, 0.12);
         }
         .glow-cyan {
-            box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+            box-shadow: 0 0 20px rgba(0, 180, 216, 0.35);
         }
-        .glow-crimson {
-            box-shadow: 0 0 18px rgba(255, 42, 95, 0.35);
-        }
-        .text-glow {
-            text-shadow: 0 0 12px rgba(0, 255, 136, 0.6), 0 0 28px rgba(0, 240, 255, 0.4);
-        }
-        .text-glow-gold {
-            text-shadow: 0 0 14px rgba(255, 215, 0, 0.65);
+        .text-glow-scitum {
+            text-shadow: 0 0 16px rgba(0, 180, 216, 0.55), 0 0 32px rgba(0, 102, 204, 0.45);
         }
 
         /* Cursor parpadeante de terminal */
         .cursor-blink {
             display: inline-block;
-            width: 10px;
-            height: 1.2em;
-            background-color: #00ff88;
+            width: 9px;
+            height: 1.15em;
+            background-color: #00b4d8;
             vertical-align: middle;
-            animation: blink 1s step-end infinite;
+            animation: blink 0.9s step-end infinite;
         }
         @keyframes blink {
             0%, 100% { opacity: 1; }
             50% { opacity: 0; }
         }
 
+        /* =========================================================
+           ANIMACIONES DEL SANTA CLAUS CYBER-BAILARÍN (INTRO)
+           ========================================================= */
+        @keyframes santaBounce {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            25% { transform: translateY(-9px) rotate(1deg); }
+            50% { transform: translateY(0px) rotate(2deg); }
+            75% { transform: translateY(-8px) rotate(-1deg); }
+        }
+        @keyframes santaHips {
+            0%, 100% { transform: translateX(-3px) rotate(-3deg); }
+            50% { transform: translateX(3px) rotate(3deg); }
+        }
+        @keyframes leftArmDance {
+            0%, 100% { transform: rotate(-18deg); }
+            50% { transform: rotate(28deg); }
+        }
+        @keyframes rightArmDance {
+            0%, 100% { transform: rotate(26deg); }
+            50% { transform: rotate(-22deg); }
+        }
+        @keyframes hatPomDance {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            50% { transform: translate(4px, -5px) rotate(14deg); }
+        }
+        @keyframes legGrooveLeft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        @keyframes legGrooveRight {
+            0%, 100% { transform: translateY(-4px); }
+            50% { transform: translateY(0px); }
+        }
+        @keyframes noteFloat1 {
+            0% { opacity: 0; transform: translate(0, 8px) scale(0.8); }
+            40% { opacity: 1; }
+            100% { opacity: 0; transform: translate(-14px, -24px) scale(1.15); }
+        }
+        @keyframes noteFloat2 {
+            0% { opacity: 0; transform: translate(0, 8px) scale(0.8); }
+            40% { opacity: 1; }
+            100% { opacity: 0; transform: translate(16px, -28px) scale(1.15); }
+        }
+
+        .santa-body-group {
+            animation: santaBounce 0.72s ease-in-out infinite;
+            transform-origin: 100px 150px;
+        }
+        .santa-hips {
+            animation: santaHips 0.72s ease-in-out infinite;
+            transform-origin: 100px 135px;
+        }
+        .santa-arm-left {
+            animation: leftArmDance 0.72s ease-in-out infinite;
+            transform-origin: 68px 104px;
+        }
+        .santa-arm-right {
+            animation: rightArmDance 0.72s ease-in-out infinite;
+            transform-origin: 132px 104px;
+        }
+        .santa-hat-tip {
+            animation: hatPomDance 0.72s ease-in-out infinite;
+            transform-origin: 118px 42px;
+        }
+        .santa-leg-left {
+            animation: legGrooveLeft 0.72s ease-in-out infinite;
+        }
+        .santa-leg-right {
+            animation: legGrooveRight 0.72s ease-in-out infinite;
+        }
+        .music-note-1 {
+            animation: noteFloat1 1.6s ease-out infinite;
+        }
+        .music-note-2 {
+            animation: noteFloat2 1.9s ease-out infinite 0.5s;
+        }
+
         /* Animaciones del árbol SVG */
         .circuit-line {
-            stroke-dasharray: 200;
-            stroke-dashoffset: 200;
-            animation: drawCircuit 2.5s ease-out forwards;
+            stroke-dasharray: 220;
+            stroke-dashoffset: 220;
+            animation: drawCircuit 2.2s ease-out forwards;
         }
         @keyframes drawCircuit {
             to { stroke-dashoffset: 0; }
         }
 
         .led-node {
-            transition: all 0.3s ease;
+            transition: all 0.28s ease;
             transform-origin: center;
             transform-box: fill-box;
         }
         .led-node:hover {
-            transform: scale(1.45);
+            transform: scale(1.42);
             cursor: pointer;
         }
 
-        /* Efecto holográfico en credencial VIP */
+        /* Efecto holográfico en credencial VIP SCITUM */
         .vip-card {
-            background: linear-gradient(135deg, rgba(10, 17, 36, 0.95) 0%, rgba(16, 28, 56, 0.9) 50%, rgba(8, 14, 28, 0.98) 100%);
-            border: 1px solid rgba(0, 240, 255, 0.4);
+            background: linear-gradient(135deg, rgba(7, 20, 43, 0.96) 0%, rgba(0, 74, 153, 0.35) 50%, rgba(2, 8, 19, 0.98) 100%);
+            border: 1px solid rgba(0, 180, 216, 0.45);
             position: relative;
             overflow: hidden;
         }
@@ -130,9 +203,9 @@
             background: linear-gradient(
                 45deg,
                 transparent 40%,
-                rgba(0, 255, 136, 0.08) 48%,
-                rgba(0, 240, 255, 0.14) 50%,
-                rgba(255, 215, 0, 0.08) 52%,
+                rgba(0, 102, 204, 0.14) 47%,
+                rgba(0, 180, 216, 0.22) 50%,
+                rgba(255, 209, 102, 0.12) 53%,
                 transparent 60%
             );
             transform: rotate(25deg);
@@ -146,96 +219,262 @@
 
         /* Scrollbar personalizada */
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #050811; }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #00ff88; }
+        ::-webkit-scrollbar-track { background: #020813; }
+        ::-webkit-scrollbar-thumb { background: #0f294a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00b4d8; }
     </style>
 </head>
-<body class="font-mono antialiased selection:bg-neonGreen selection:text-obsidian cyber-grid">
+<body class="font-mono antialiased selection:bg-scitumCyan selection:text-scitumDeep cyber-grid">
 
-    <!-- Canvas de fondo para Nieve Binaria (0 y 1 + copos) y Fuegos Artificiales Digitales -->
+    <!-- Canvas de fondo para Nieve Suave, Destellos SCITUM y Fuegos Artificiales -->
     <canvas id="cyberCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
 
-    <!-- Barra Superior de Estado SOC -->
-    <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/80 border-b border-cyan-500/20">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5">
-                <span class="relative flex h-3 w-3">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neonGreen opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-3 w-3 bg-neonGreen"></span>
-                </span>
-                <span class="text-xs sm:text-sm font-semibold tracking-wider text-neonGreen">
-                    SOC_STATUS: <span class="text-white">DEFCON_FESTIVE_2027</span>
-                </span>
+    <!-- ==========================================================================
+         1. PANTALLA DE ENTRADA / INTRO CON LOGO SCITUM + SANTA CLAUS BAILANDO
+         ========================================================================== -->
+    <div id="introOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-scitumDeep/95 backdrop-blur-xl p-4 transition-all duration-700">
+        <div class="max-w-4xl w-full rounded-3xl border border-scitumCyan/35 bg-scitumNavy/90 shadow-[0_0_60px_rgba(0,102,204,0.4)] overflow-hidden p-6 sm:p-8 space-y-6 relative">
+            
+            <!-- Encabezado de Intro con Logo Vectorial Oficial Estilizado de SCITUM -->
+            <div class="flex flex-col items-center text-center space-y-2">
+                <div class="inline-flex items-center gap-3.5 px-5 py-2.5 rounded-2xl bg-scitumDeep/80 border border-scitumBlue/50 shadow-lg">
+                    <!-- Emblema Escudo Geométrico SCITUM -->
+                    <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SCITUM">
+                        <defs>
+                            <linearGradient id="scitumShieldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#00b4d8"/>
+                                <stop offset="55%" stop-color="#0066cc"/>
+                                <stop offset="100%" stop-color="#003566"/>
+                            </linearGradient>
+                            <linearGradient id="scitumAccentGrad" x1="18" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#90e0ef"/>
+                                <stop offset="100%" stop-color="#00b4d8"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Contorno de Escudo Corporativo -->
+                        <path d="M32 4L54 13.5V30.5C54 44.8 44.6 56.4 32 60C19.4 56.4 10 44.8 10 30.5V13.5L32 4Z" fill="url(#scitumShieldGrad)" stroke="#48cae4" stroke-width="2"/>
+                        <!-- Trazo interior en forma de S tecnológica -->
+                        <path d="M40 21H26.5C23.5 21 21.5 22.8 21.5 25.3C21.5 27.8 23.5 29.5 26.5 29.5H37.5C40.5 29.5 42.5 31.2 42.5 33.8C42.5 36.4 40.5 38.5 37.5 38.5H23" stroke="url(#scitumAccentGrad)" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="42.5" cy="21" r="2.5" fill="#ffd166"/>
+                        <circle cx="21.5" cy="38.5" r="2.5" fill="#06d6a0"/>
+                    </svg>
+                    <div class="text-left">
+                        <div class="font-display font-black text-2xl sm:text-3xl tracking-[0.2em] text-white leading-none">
+                            SCITUM
+                        </div>
+                        <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.22em] text-scitumLight uppercase mt-1">
+                            TELMEX • CIBERSEGURIDAD
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-300 pt-1">
+                    Iniciando protocolo de celebración corporativa <span class="text-cyberGold font-bold">Navidad & Año Nuevo 2027</span>
+                </p>
             </div>
 
+            <!-- Contenedor Central: Santa Claus Bailando + Terminal Festiva -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                
+                <!-- Santa Claus Animado Bailando con Cyber-Visor SCITUM -->
+                <div class="md:col-span-5 flex flex-col items-center justify-center bg-scitumDeep/70 rounded-2xl border border-scitumCyan/25 p-4 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-scitumBlue/15 via-transparent to-transparent pointer-events-none"></div>
+                    
+                    <svg viewBox="0 0 200 215" class="w-44 sm:w-48 h-auto relative z-10 drop-shadow-[0_10px_20px_rgba(0,180,216,0.3)]" aria-label="Santa Claus Cyber Bailando">
+                        <!-- Notas musicales flotantes -->
+                        <text x="32" y="55" fill="#ffd166" font-size="18" font-weight="bold" class="music-note-1">♪</text>
+                        <text x="152" y="48" fill="#00b4d8" font-size="20" font-weight="bold" class="music-note-2">♫</text>
+
+                        <!-- Sombra en el piso -->
+                        <ellipse cx="100" cy="198" rx="46" ry="8" fill="rgba(0, 180, 216, 0.25)"/>
+
+                        <!-- Piernas y Botas -->
+                        <g class="santa-leg-left">
+                            <rect x="74" y="150" width="18" height="32" rx="6" fill="#d62828"/>
+                            <path d="M66 178H94V191C94 194 91 196 88 196H66C62 196 60 193 60 189C60 183 63 178 66 178Z" fill="#0f172a"/>
+                            <rect x="72" y="176" width="22" height="5" rx="2" fill="#f8fafc"/>
+                        </g>
+                        <g class="santa-leg-right">
+                            <rect x="108" y="150" width="18" height="32" rx="6" fill="#d62828"/>
+                            <path d="M106 178H134C137 178 140 183 140 189C140 193 138 196 134 196H112C109 196 106 194 106 191V178Z" fill="#0f172a"/>
+                            <rect x="106" y="176" width="22" height="5" rx="2" fill="#f8fafc"/>
+                        </g>
+
+                        <!-- Grupo del Cuerpo Bailando -->
+                        <g class="santa-body-group">
+                            <!-- Brazo Izquierdo Bailando -->
+                            <g class="santa-arm-left">
+                                <rect x="34" y="96" width="38" height="16" rx="8" fill="#e63946"/>
+                                <circle cx="34" cy="104" r="9" fill="#0066cc" stroke="#48cae4" stroke-width="1.5"/>
+                                <rect x="40" y="95" width="7" height="18" rx="3" fill="#ffffff"/>
+                            </g>
+
+                            <!-- Brazo Derecho Bailando -->
+                            <g class="santa-arm-right">
+                                <rect x="128" y="96" width="38" height="16" rx="8" fill="#e63946"/>
+                                <circle cx="166" cy="104" r="9" fill="#0066cc" stroke="#48cae4" stroke-width="1.5"/>
+                                <rect x="153" y="95" width="7" height="18" rx="3" fill="#ffffff"/>
+                            </g>
+
+                            <!-- Torso / Abrigo de Santa -->
+                            <g class="santa-hips">
+                                <rect x="64" y="90" width="72" height="68" rx="28" fill="#e63946"/>
+                                <!-- Franja blanca vertical -->
+                                <rect x="94" y="92" width="12" height="64" rx="4" fill="#ffffff"/>
+                                <!-- Cinturón Táctico SCITUM -->
+                                <rect x="63" y="128" width="74" height="13" rx="4" fill="#07142b"/>
+                                <rect x="90" y="125" width="20" height="19" rx="4" fill="#ffd166" stroke="#00b4d8" stroke-width="1.5"/>
+                                <circle cx="100" cy="134.5" r="3.5" fill="#0066cc"/>
+                            </g>
+
+                            <!-- Cabeza y Barba -->
+                            <circle cx="100" cy="68" r="23" fill="#ffcdb2"/>
+                            <!-- Barba esponjosa -->
+                            <path d="M76 68C76 88 86 105 100 105C114 105 124 88 124 68C118 74 110 76 100 76C90 76 82 74 76 68Z" fill="#ffffff"/>
+                            <!-- Bigote -->
+                            <path d="M84 74C90 70 96 72 100 75C104 72 110 70 116 74C113 80 105 80 100 77C95 80 87 80 84 74Z" fill="#f1f5f9"/>
+                            <!-- Nariz -->
+                            <circle cx="100" cy="69" r="4" fill="#f4978e"/>
+
+                            <!-- Lentes Cyber-Visor Azul SCITUM -->
+                            <rect x="81" y="57" width="38" height="11" rx="4" fill="#020813" stroke="#00b4d8" stroke-width="2"/>
+                            <line x1="86" y1="62.5" x2="114" y2="62.5" stroke="#48cae4" stroke-width="2.2" stroke-linecap="round"/>
+
+                            <!-- Gorro Navideño Animado -->
+                            <path d="M77 52C79 34 94 26 114 32L122 48H77V52Z" fill="#e63946"/>
+                            <g class="santa-hat-tip">
+                                <path d="M112 32C126 34 136 42 138 52L120 48Z" fill="#d62828"/>
+                                <circle cx="139" cy="53" r="7" fill="#ffffff"/>
+                            </g>
+                            <rect x="74" y="47" width="52" height="9" rx="4.5" fill="#ffffff"/>
+                        </g>
+                    </svg>
+
+                    <span class="mt-1 px-3 py-1 rounded-full bg-scitumBlue/25 border border-scitumCyan/40 text-[11px] font-semibold text-scitumLight">
+                        🕺 Santa Cyber-SOC en pista
+                    </span>
+                </div>
+
+                <!-- Terminal Festiva Animada -->
+                <div class="md:col-span-7 rounded-2xl overflow-hidden border border-scitumCyan/40 bg-scitumDeep/95 shadow-2xl text-left">
+                    <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/95 border-b border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-festiveRed"></span>
+                            <span class="w-3 h-3 rounded-full bg-cyberGold"></span>
+                            <span class="w-3 h-3 rounded-full bg-neonEmerald"></span>
+                        </div>
+                        <span class="text-[11px] text-slate-400">scitum-hq@navidad2027:~# bash</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-scitumBlue/25 text-scitumLight border border-scitumCyan/30">TLS 1.3</span>
+                    </div>
+
+                    <div class="p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm min-h-[210px] flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="text-scitumLight font-semibold">
+                                <span class="text-neonEmerald">root@scitum:~$</span> 
+                                <span id="introTypewriter"></span><span class="cursor-blink"></span>
+                            </div>
+
+                            <div id="introLogs" class="space-y-1.5 pt-2 text-xs text-slate-300">
+                                <p id="logLine1" class="hidden">[+] Verificando credenciales de <span class="text-scitumLight font-bold">SCITUM</span>... <span class="text-neonEmerald">OK</span></p>
+                                <p id="logLine2" class="hidden">[+] Sincronizando <span class="text-scitumLight">SOC</span>, <span class="text-cyberGold">Preventa</span>, <span class="text-neonEmerald">Comercial</span> y <span class="text-festiveRed">Administración</span>... <span class="text-neonEmerald">100%</span></p>
+                                <p id="logLine3" class="hidden">[+] Compilando buenos deseos y metas cumplidas para <span class="text-cyberGold font-bold">2027</span>... <span class="text-neonEmerald">LISTO</span></p>
+                                <p id="logLine4" class="hidden text-cyberGold font-bold pt-1">[★] Acceso concedido: ¡Felices Fiestas, Equipo SCITUM!</p>
+                            </div>
+                        </div>
+
+                        <!-- Barra de progreso y botón de entrada -->
+                        <div class="pt-3 space-y-3">
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="introProgressBar" class="h-full bg-gradient-to-r from-scitumBlue via-scitumCyan to-cyberGold w-0 transition-all duration-300"></div>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <span id="introTimerText" class="text-[11px] text-slate-400">Cargando experiencia festiva...</span>
+                                <button onclick="enterMicrosite()" 
+                                    class="px-4 py-2 rounded-xl bg-gradient-to-r from-scitumBlue to-scitumCyan text-white font-display font-bold text-xs tracking-wide hover:brightness-110 transition-all cursor-pointer shadow-lg">
+                                    Entrar al Micrositio →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         2. HEADER CORPORATIVO SCITUM
+         ========================================================================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-scitumDeep/85 border-b border-scitumCyan/20">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Marca SCITUM en Header -->
             <div class="flex items-center gap-3">
-                <span class="hidden md:inline-block text-xs text-slate-400">
-                    FIREWALL: <span class="text-electricCyan">MERRY_XMAS_v20.27</span>
-                </span>
-                <!-- Botón de Audio Chiptune -->
+                <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M32 4L54 13.5V30.5C54 44.8 44.6 56.4 32 60C19.4 56.4 10 44.8 10 30.5V13.5L32 4Z" fill="#0066cc" stroke="#48cae4" stroke-width="2.5"/>
+                    <path d="M40 21H26.5C23.5 21 21.5 22.8 21.5 25.3C21.5 27.8 23.5 29.5 26.5 29.5H37.5C40.5 29.5 42.5 31.2 42.5 33.8C42.5 36.4 40.5 38.5 37.5 38.5H23" stroke="#90e0ef" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>
+                <div class="flex items-baseline gap-2">
+                    <span class="font-display font-black text-lg sm:text-xl tracking-[0.18em] text-white">SCITUM</span>
+                    <span class="hidden sm:inline-block text-[10px] font-bold tracking-widest text-scitumLight uppercase border-l border-slate-700 pl-2">
+                        Navidad & Año Nuevo 2027
+                    </span>
+                </div>
+            </div>
+
+            <!-- Controles de Audio y Repetición de Intro -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="replayIntro()" 
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-scitumCyan/40 bg-scitumBlue/15 text-scitumLight hover:bg-scitumBlue/30 transition-all cursor-pointer">
+                    🕺 Ver Intro
+                </button>
                 <button id="audioToggleBtn" onclick="toggleAudio()" 
                     class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyberGold/50 bg-cyberGold/10 text-cyberGold hover:bg-cyberGold/20 transition-all cursor-pointer">
                     <span id="audioIcon">🔇</span>
-                    <span id="audioText">Activar Villancico 8-Bit</span>
+                    <span id="audioText">Villancico 8-Bit</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Contenido Principal -->
-    <main class="relative z-10 max-w-6xl mx-auto px-4 pt-8 pb-20 space-y-20">
+    <!-- ==========================================================================
+         CONTENIDO PRINCIPAL DEL MICROSITIO
+         ========================================================================== -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 pt-10 pb-20 space-y-20">
 
-        <!-- 1. HERO / TERMINAL FESTIVA -->
-        <section class="text-center space-y-6 pt-4">
-            <!-- Ventana de Terminal Simulada -->
-            <div class="max-w-3xl mx-auto rounded-xl overflow-hidden border border-neonGreen/40 bg-midnight/90 backdrop-blur-md shadow-2xl glow-green text-left">
-                <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800">
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-festiveCrimson"></span>
-                        <span class="w-3 h-3 rounded-full bg-cyberGold"></span>
-                        <span class="w-3 h-3 rounded-full bg-neonGreen"></span>
-                    </div>
-                    <span class="text-xs text-slate-400">root@cyber-soc-hq:~# bash</span>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-neonGreen/10 text-neonGreen border border-neonGreen/30">TLS 1.3 SECURED</span>
-                </div>
-                <div class="p-4 sm:p-6 space-y-2 text-xs sm:text-sm md:text-base">
-                    <div class="text-neonGreen font-semibold">
-                        <span class="text-electricCyan">guest@northpole-soc:~$</span> 
-                        <span id="typewriterText"></span><span class="cursor-blink"></span>
-                    </div>
-                    <div id="terminalOutput" class="text-slate-300 space-y-1 pt-2 hidden">
-                        <p class="text-slate-400">[+] Verificando integridad de paquetes festivos... <span class="text-neonGreen">OK (SHA-256 validado)</span></p>
-                        <p class="text-slate-400">[+] Desplegando parches de alegría, salud y éxito para 2027... <span class="text-neonGreen">100%</span></p>
-                        <p class="text-cyberGold font-semibold">[★] Acceso concedido al equipo de élite: SOC / Red Team / Blue Team / AppSec.</p>
-                    </div>
-                </div>
+        <!-- HERO CORPORATIVO SCITUM -->
+        <section class="text-center space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-scitumCyan/40 bg-scitumBlue/20 text-scitumLight text-xs font-bold tracking-widest uppercase shadow-md">
+                <span>🎄</span> Edición Especial • Navidad & Año Nuevo 2027 <span>🛡️</span>
             </div>
 
-            <!-- Título Principal Festivo -->
-            <div class="space-y-4 pt-4">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-festiveCrimson/40 bg-festiveCrimson/10 text-festiveCrimson text-xs font-bold tracking-widest uppercase">
-                    <span>🎄</span> Protocolo de Celebración Activo <span>🛡️</span>
-                </div>
-                <h1 class="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-tight text-white leading-tight">
-                    FELIZ NAVIDAD Y PRÓSPERO <br class="hidden sm:inline" />
-                    <span class="bg-gradient-to-r from-neonGreen via-electricCyan to-cyberGold bg-clip-text text-transparent text-glow">
-                        AÑO NUEVO 2027
-                    </span>
-                </h1>
-                <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed">
-                    A los guardianes incansables de la red, cazadores de amenazas y defensores del perímetro: 
-                    gracias por mantener cada bit a salvo durante todo el año. ¡Que el 2027 llegue con <span class="text-neonGreen font-semibold">cero brechas</span> y <span class="text-cyberGold font-semibold">máxima resiliencia</span>!
-                </p>
+            <h1 class="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-tight text-white leading-tight">
+                FELIZ NAVIDAD Y PRÓSPERO <br class="hidden sm:inline" />
+                <span class="bg-gradient-to-r from-scitumLight via-scitumCyan to-cyberGold bg-clip-text text-transparent text-glow-scitum">
+                    AÑO NUEVO 2027, SCITUM
+                </span>
+            </h1>
+
+            <p class="max-w-3xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed">
+                Hoy celebramos a cada persona que hace grande a <strong class="text-white">SCITUM</strong>: 
+                a quienes protegen operaciones críticas 24/7 en <span class="text-scitumLight font-semibold">Ciberseguridad</span>, 
+                diseñan arquitecturas ganadoras en <span class="text-cyberGold font-semibold">Preventa</span>, 
+                impulsan nuestro crecimiento en el área <span class="text-neonEmerald font-semibold">Comercial</span> y 
+                sostienen cada proceso con excelencia en <span class="text-festiveRed font-semibold">Administración</span>.
+            </p>
+
+            <!-- Etiquetas de Equipos Unidos -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                <span class="px-3.5 py-1.5 rounded-xl bg-scitumNavy border border-scitumCyan/30 text-xs text-scitumLight font-semibold">🛡️ Ciberseguridad & SOC</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-scitumNavy border border-cyberGold/30 text-xs text-cyberGold font-semibold">📐 Preventa & Arquitectura</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-scitumNavy border border-neonEmerald/30 text-xs text-neonEmerald font-semibold">🚀 Área Comercial</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-scitumNavy border border-festiveRed/30 text-xs text-rose-300 font-semibold">⚙️ Administrativos & Soporte</span>
             </div>
         </section>
 
-        <!-- 2. ÁRBOL DE NAVIDAD CIBERNÉTICO INTERACTIVO -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-midnight/70 border border-cyan-500/20 rounded-2xl p-6 sm:p-10 backdrop-blur-md">
+        <!-- 3. ÁRBOL CIBERNÉTICO INTERACTIVO SCITUM -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-scitumNavy/75 border border-scitumCyan/25 rounded-3xl p-6 sm:p-10 backdrop-blur-md glow-scitum">
             
-            <!-- Columna Izquierda: Árbol SVG de Circuitos -->
+            <!-- Columna Izquierda: Árbol SVG de Pilares SCITUM -->
             <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
-                <div id="treeGlowBackdrop" class="absolute w-64 h-64 bg-neonGreen/10 rounded-full blur-3xl transition-all duration-500"></div>
+                <div id="treeGlowBackdrop" class="absolute w-64 h-64 bg-scitumBlue/25 rounded-full blur-3xl transition-all duration-500"></div>
                 
                 <svg id="cyberTreeSvg" viewBox="0 0 360 410" class="w-full max-w-[340px] h-auto relative z-10 drop-shadow-2xl">
                     <defs>
@@ -247,328 +486,327 @@
                             </feMerge>
                         </filter>
                         <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0%" stop-color="#0f172a"/>
-                            <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.4"/>
-                            <stop offset="100%" stop-color="#0f172a"/>
+                            <stop offset="0%" stop-color="#07142b"/>
+                            <stop offset="50%" stop-color="#00b4d8" stop-opacity="0.5"/>
+                            <stop offset="100%" stop-color="#07142b"/>
                         </linearGradient>
                     </defs>
 
-                    <!-- Base / Servidor Raíz -->
-                    <rect x="145" y="340" width="70" height="36" rx="6" fill="url(#trunkGrad)" stroke="#00f0ff" stroke-width="1.5"/>
-                    <line x1="158" y1="352" x2="202" y2="352" stroke="#00ff88" stroke-width="2" stroke-dasharray="4 3"/>
-                    <line x1="158" y1="364" x2="202" y2="364" stroke="#ff2a5f" stroke-width="2" stroke-dasharray="6 2"/>
-                    <rect x="115" y="376" width="130" height="10" rx="5" fill="#1e293b" stroke="#00ff88" stroke-width="1"/>
+                    <!-- Base / Núcleo SCITUM -->
+                    <rect x="145" y="340" width="70" height="36" rx="6" fill="url(#trunkGrad)" stroke="#00b4d8" stroke-width="1.5"/>
+                    <line x1="158" y1="352" x2="202" y2="352" stroke="#48cae4" stroke-width="2" stroke-dasharray="4 3"/>
+                    <line x1="158" y1="364" x2="202" y2="364" stroke="#ffd166" stroke-width="2" stroke-dasharray="6 2"/>
+                    <rect x="115" y="376" width="130" height="10" rx="5" fill="#0f294a" stroke="#00b4d8" stroke-width="1"/>
 
-                    <!-- Estructura de Circuitos del Árbol (Pistas PCB) -->
-                    <g stroke="#00ff88" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
-                        <!-- Nivel Inferior -->
+                    <!-- Estructura de Circuitos del Árbol -->
+                    <g stroke="#00b4d8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
                         <path class="circuit-line" d="M180 340 L180 65" />
                         <path class="circuit-line" d="M180 320 L70 320 L110 265 L180 265" />
                         <path class="circuit-line" d="M180 320 L290 320 L250 265 L180 265" />
                         
-                        <!-- Nivel Medio -->
                         <path class="circuit-line" d="M180 250 L95 250 L135 190 L180 190" />
                         <path class="circuit-line" d="M180 250 L265 250 L225 190 L180 190" />
 
-                        <!-- Nivel Superior -->
                         <path class="circuit-line" d="M180 175 L120 175 L155 115 L180 115" />
                         <path class="circuit-line" d="M180 175 L240 175 L205 115 L180 115" />
 
-                        <!-- Cúspide -->
-                        <path class="circuit-line" d="M145 100 L180 55 L215 100" stroke="#00f0ff" />
+                        <path class="circuit-line" d="M145 100 L180 55 L215 100" stroke="#ffd166" />
 
-                        <!-- Trazas internas de microchips -->
-                        <polyline points="125,320 140,295 180,295" stroke="#00f0ff" stroke-width="1.4" opacity="0.7"/>
-                        <polyline points="235,320 220,295 180,295" stroke="#00f0ff" stroke-width="1.4" opacity="0.7"/>
-                        <polyline points="140,250 155,222 180,222" stroke="#00f0ff" stroke-width="1.4" opacity="0.7"/>
-                        <polyline points="220,250 205,222 180,222" stroke="#00f0ff" stroke-width="1.4" opacity="0.7"/>
+                        <!-- Trazas internas -->
+                        <polyline points="125,320 140,295 180,295" stroke="#0066cc" stroke-width="1.6" opacity="0.9"/>
+                        <polyline points="235,320 220,295 180,295" stroke="#0066cc" stroke-width="1.6" opacity="0.9"/>
+                        <polyline points="140,250 155,222 180,222" stroke="#0066cc" stroke-width="1.6" opacity="0.9"/>
+                        <polyline points="220,250 205,222 180,222" stroke="#0066cc" stroke-width="1.6" opacity="0.9"/>
                     </g>
 
-                    <!-- Estrella / Escudo Root en la cima -->
-                    <g id="treeStar" filter="url(#neonBlur)" class="cursor-pointer" onclick="inspectNode('Root CA 2027', 'Certificado Raíz de Confianza renovado para todo el año.')">
+                    <!-- Estrella / Escudo SCITUM en la cima -->
+                    <g id="treeStar" filter="url(#neonBlur)" class="cursor-pointer" onclick="inspectNode('Familia SCITUM 2027', 'Un solo equipo integrando talento técnico, estratégico, comercial y administrativo.')">
                         <polygon points="180,18 189,38 211,40 194,54 199,75 180,64 161,75 166,54 149,40 171,38" 
-                                 fill="#ffd700" stroke="#ffffff" stroke-width="1.2"/>
-                        <circle cx="180" cy="48" r="5" fill="#050811"/>
+                                 fill="#ffd166" stroke="#ffffff" stroke-width="1.2"/>
+                        <circle cx="180" cy="48" r="5" fill="#0066cc"/>
                     </g>
 
-                    <!-- Nodos LED Interactivos (Esferas de Ciberseguridad) -->
+                    <!-- Nodos LED Interactivos de Pilares SCITUM -->
                     <g id="ledContainer" filter="url(#neonBlur)">
                         <!-- Fila 1 -->
-                        <circle class="led-node" cx="155" cy="115" r="7" fill="#ff2a5f" data-title="WAF Shield" data-desc="Bloqueando el 100% de ataques SQLi e inyecciones de Grinch."/>
-                        <circle class="led-node" cx="205" cy="115" r="7" fill="#00f0ff" data-title="MFA Token" data-desc="Autenticación multifactor verificada en cada chimenea."/>
+                        <circle class="led-node" cx="155" cy="115" r="7.5" fill="#00b4d8" data-title="SOC & Operaciones" data-desc="Monitoreo continuo 24/7, respuesta a incidentes y defensa activa sin descanso."/>
+                        <circle class="led-node" cx="205" cy="115" r="7.5" fill="#ffd166" data-title="Preventa & Arquitectura" data-desc="Diseñando soluciones estratégicas a la medida que ganan la confianza de cada cliente."/>
                         <!-- Fila 2 -->
-                        <circle class="led-node" cx="120" cy="175" r="8" fill="#ffd700" data-title="Zero-Day Patch" data-desc="Sistemas críticos parchados antes de la cena navideña."/>
-                        <circle class="led-node" cx="180" cy="150" r="8" fill="#00ff88" data-title="SIEM Core" data-desc="Correlación de eventos navideños en tiempo real sin falsos positivos."/>
-                        <circle class="led-node" cx="240" cy="175" r="8" fill="#ff2a5f" data-title="EDR Sentinel" data-desc="Endpoints protegidos contra malware festivo."/>
+                        <circle class="led-node" cx="120" cy="175" r="8" fill="#06d6a0" data-title="Comercial & Alianzas" data-desc="Abriendo nuevas oportunidades y llevando el valor de SCITUM a más organizaciones."/>
+                        <circle class="led-node" cx="180" cy="150" r="8.5" fill="#e63946" data-title="Administración & Finanzas" data-desc="El motor operativo que asegura contratos, recursos y procesos impecables todo el año."/>
+                        <circle class="led-node" cx="240" cy="175" r="8" fill="#00b4d8" data-title="Consultoría & SCILabs" data-desc="Investigación, pruebas éticas y cumplimiento normativo de clase mundial."/>
                         <!-- Fila 3 -->
-                        <circle class="led-node" cx="135" cy="190" r="7" fill="#00f0ff" data-title="VPN Tunnel" data-desc="Conexión remota cifrada para brindar desde cualquier lugar."/>
-                        <circle class="led-node" cx="225" cy="190" r="7" fill="#ffd700" data-title="Threat Intel" data-desc="IOCs actualizados: cero amenazas en el horizonte 2027."/>
+                        <circle class="led-node" cx="135" cy="190" r="7" fill="#ffd166" data-title="Ingeniería de Soluciones" data-desc="Transformando retos complejos de negocio en arquitecturas resilientes."/>
+                        <circle class="led-node" cx="225" cy="190" r="7" fill="#06d6a0" data-title="Account Management" data-desc="Construyendo relaciones duraderas basadas en cercanía y resultados."/>
                         <!-- Fila 4 -->
-                        <circle class="led-node" cx="95" cy="250" r="9" fill="#00ff88" data-title="SOC Tier 1-3" data-desc="Analistas listos y alerta, manteniendo la paz digital."/>
-                        <circle class="led-node" cx="180" cy="222" r="8" fill="#ff2a5f" data-title="Red Team" data-desc="Simulaciones éticas superadas con éxito total."/>
-                        <circle class="led-node" cx="265" cy="250" r="9" fill="#00f0ff" data-title="Blue Team" data-desc="Defensa en profundidad impenetrable."/>
+                        <circle class="led-node" cx="95" cy="250" r="9" fill="#00b4d8" data-title="Blue Team & Threat Intel" data-desc="Anticipando amenazas y fortaleciendo cada capa de defensa."/>
+                        <circle class="led-node" cx="180" cy="222" r="8" fill="#ffd166" data-title="Talento & Cultura" data-desc="Cuidando el bienestar y crecimiento de cada integrante de la familia SCITUM."/>
+                        <circle class="led-node" cx="265" cy="250" r="9" fill="#e63946" data-title="Gestión & Operaciones" data-desc="Coordinación precisa para que cada proyecto llegue a buen puerto."/>
                         <!-- Fila 5 -->
-                        <circle class="led-node" cx="110" cy="265" r="7" fill="#ffd700" data-title="Backup Inmutable" data-desc="Copias de seguridad listas y verificadas."/>
-                        <circle class="led-node" cx="250" cy="265" r="7" fill="#00ff88" data-title="Cloud Security" data-desc="Contenedores y clusters blindados."/>
+                        <circle class="led-node" cx="110" cy="265" r="7" fill="#06d6a0" data-title="Nuevos Negocios" data-desc="Impulsando metas ambiciosas y cierres memorables hacia 2027."/>
+                        <circle class="led-node" cx="250" cy="265" r="7" fill="#00b4d8" data-title="Cloud & Zero Trust" data-desc="Protegiendo entornos híbridos con innovación constante."/>
                         <!-- Fila 6 (Base) -->
-                        <circle class="led-node" cx="70" cy="320" r="9" fill="#ff2a5f" data-title="Zero Trust" data-desc="Nunca confiar, siempre verificar... ¡excepto los regalos!"/>
-                        <circle class="led-node" cx="140" cy="295" r="8" fill="#00f0ff" data-title="DLP Active" data-desc="Cero fugas de datos confidenciales."/>
-                        <circle class="led-node" cx="220" cy="295" r="8" fill="#ffd700" data-title="DevSecOps" data-desc="Código seguro desde el primer commit de 2027."/>
-                        <circle class="led-node" cx="290" cy="320" r="9" fill="#00ff88" data-title="99.999% Uptime" data-desc="Disponibilidad absoluta para celebrar sin interrupciones."/>
+                        <circle class="led-node" cx="70" cy="320" r="9" fill="#ffd166" data-title="Excelencia Preventa" data-desc="Propuestas técnicas sólidas que marcan la diferencia en cada licitación."/>
+                        <circle class="led-node" cx="140" cy="295" r="8" fill="#06d6a0" data-title="Crecimiento Comercial" data-desc="Superando objetivos gracias al trabajo en equipo y visión estratégica."/>
+                        <circle class="led-node" cx="220" cy="295" r="8" fill="#e63946" data-title="Soporte Administrativo" data-desc="Agilidad, orden y compromiso detrás de cada logro alcanzado."/>
+                        <circle class="led-node" cx="290" cy="320" r="9" fill="#00b4d8" data-title="Resiliencia SCITUM 2027" data-desc="Unidos somos más fuertes: ¡por un 2027 lleno de éxitos compartidos!"/>
                     </g>
                 </svg>
 
-                <!-- Tooltip interactivo al hacer clic en un nodo del árbol -->
-                <div id="nodeInspector" class="mt-3 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-electricCyan/40 text-center max-w-xs transition-all">
-                    <p id="nodeTitle" class="text-xs font-bold text-electricCyan">💡 Haz clic en cualquier nodo LED del árbol</p>
-                    <p id="nodeDesc" class="text-[11px] text-slate-300 mt-0.5">Inspecciona los módulos de defensa navideña activos.</p>
+                <!-- Inspector interactivo al hacer clic en un nodo del árbol -->
+                <div id="nodeInspector" class="mt-3 px-4 py-3 rounded-xl bg-scitumDeep/90 border border-scitumCyan/40 text-center max-w-sm transition-all">
+                    <p id="nodeTitle" class="text-xs font-bold text-scitumLight">💡 Haz clic en cualquier nodo del árbol SCITUM</p>
+                    <p id="nodeDesc" class="text-[11px] text-slate-300 mt-0.5">Descubre un mensaje de reconocimiento para cada pilar de nuestro equipo.</p>
                 </div>
             </div>
 
-            <!-- Columna Derecha: Controles Overclock y Telemetría Festiva -->
+            <!-- Columna Derecha: Controles de Celebración -->
             <div class="lg:col-span-6 space-y-6">
                 <div class="space-y-2">
-                    <span class="text-xs font-bold tracking-wider uppercase text-neonGreen">// ÁRBOL DE TOPOLOGÍA SEGURA</span>
+                    <span class="text-xs font-bold tracking-wider uppercase text-scitumLight">// ECOSISTEMA DE TALENTO SCITUM</span>
                     <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
-                        Infraestructura Blindada para el Nuevo Año
+                        Un Solo Equipo, Un Mismo Propósito
                     </h2>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Cada nodo de nuestro árbol representa el esfuerzo, la precisión y la camaradería de este equipo. Activa el <strong class="text-cyberGold">Modo Overclock</strong> para celebrar con fuegos artificiales digitales y música sintetizada.
+                        Cada logro de este año es el resultado de la sinergia entre nuestras áreas técnicas, de negocio y administrativas. Activa el <strong class="text-cyberGold">Modo Celebración 2027</strong> para iluminar nuestro árbol y lanzar fuegos artificiales.
                     </p>
                 </div>
 
-                <!-- Métricas en vivo -->
+                <!-- Indicadores Festivos -->
                 <div class="grid grid-cols-3 gap-3">
-                    <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
-                        <div class="text-lg sm:text-xl font-extrabold text-neonGreen">0</div>
-                        <div class="text-[11px] text-slate-400">Brechas 2026</div>
+                    <div class="p-3.5 rounded-xl bg-scitumDeep/80 border border-scitumBlue/30 text-center">
+                        <div class="text-lg sm:text-xl font-extrabold text-scitumLight">4 Áreas</div>
+                        <div class="text-[11px] text-slate-400">En Sinergia</div>
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
-                        <div class="text-lg sm:text-xl font-extrabold text-electricCyan">100%</div>
-                        <div class="text-[11px] text-slate-400">Parches OK</div>
+                    <div class="p-3.5 rounded-xl bg-scitumDeep/80 border border-scitumBlue/30 text-center">
+                        <div class="text-lg sm:text-xl font-extrabold text-neonEmerald">100%</div>
+                        <div class="text-[11px] text-slate-400">Compromiso</div>
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+                    <div class="p-3.5 rounded-xl bg-scitumDeep/80 border border-scitumBlue/30 text-center">
                         <div class="text-lg sm:text-xl font-extrabold text-cyberGold">2027</div>
-                        <div class="text-[11px] text-slate-400">Año Objetivo</div>
+                        <div class="text-[11px] text-slate-400">Nuevas Metas</div>
                     </div>
                 </div>
 
-                <!-- Botón Principal de Overclock -->
+                <!-- Botones Interactivos -->
                 <div class="pt-2 flex flex-col sm:flex-row gap-3">
                     <button id="overclockBtn" onclick="toggleOverclock()" 
-                        class="flex-1 py-3.5 px-6 rounded-xl font-display font-bold text-sm sm:text-base tracking-wide uppercase transition-all duration-300 cursor-pointer flex items-center justify-center gap-2.5 bg-gradient-to-r from-neonGreen to-electricCyan text-obsidian shadow-lg hover:scale-[1.02] active:scale-[0.98]">
-                        <span id="overclockIcon">⚡</span>
-                        <span id="overclockLabel">Activar Modo Overclock Festivo</span>
+                        class="flex-1 py-3.5 px-6 rounded-xl font-display font-bold text-sm sm:text-base tracking-wide uppercase transition-all duration-300 cursor-pointer flex items-center justify-center gap-2.5 bg-gradient-to-r from-scitumBlue to-scitumCyan text-white shadow-lg hover:scale-[1.02] active:scale-[0.98]">
+                        <span id="overclockIcon">✨</span>
+                        <span id="overclockLabel">Activar Modo Celebración 2027</span>
                     </button>
 
                     <button onclick="launchFireworkBurst()" 
-                        class="py-3.5 px-4 rounded-xl font-semibold text-xs sm:text-sm border border-festiveCrimson/60 bg-festiveCrimson/15 text-festiveCrimson hover:bg-festiveCrimson/25 transition-all cursor-pointer flex items-center justify-center gap-2">
-                        <span>🎆</span> Lanzar Salva
+                        class="py-3.5 px-4 rounded-xl font-semibold text-xs sm:text-sm border border-cyberGold/60 bg-cyberGold/15 text-cyberGold hover:bg-cyberGold/25 transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <span>🎆</span> Fuegos Artificiales
                     </button>
                 </div>
 
                 <p id="overclockStatus" class="text-xs text-slate-400 italic">
-                    Estado del reloj: Frecuencia nominal (60 Hz). Listo para overclocking navideño.
+                    Tip: También puedes hacer clic en cualquier parte del cielo para lanzar fuegos artificiales.
                 </p>
             </div>
         </section>
 
-        <!-- 3. TARJETAS DE DESEOS DE CIBERSEGURIDAD (GRID INTERACTIVO) -->
+        <!-- 4. TARJETAS DE RECONOCIMIENTO POR ÁREA (CIBERSEGURIDAD, PREVENTA, COMERCIAL Y ADMINISTRATIVOS) -->
         <section class="space-y-8">
             <div class="text-center space-y-2">
-                <span class="text-xs font-bold tracking-widest uppercase text-electricCyan">// PAYLOADS DE BUENOS DESEOS</span>
+                <span class="text-xs font-bold tracking-widest uppercase text-scitumLight">// RECONOCIMIENTO A NUESTROS EQUIPOS</span>
                 <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
-                    Nuestros Deseos para el Equipo en 2027
+                    Gracias a Cada Área que Impulsa SCITUM
                 </h2>
+                <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
+                    Un mensaje especial de gratitud y buenos deseos para quienes hacen posible cada proyecto y cada éxito.
+                </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Tarjeta 1 -->
-                <article class="group p-6 rounded-2xl bg-midnight/80 border border-slate-800 hover:border-neonGreen transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(0,255,136,0.2)]">
+                <!-- Tarjeta 1: Ciberseguridad & SOC -->
+                <article class="group p-6 rounded-2xl bg-scitumNavy/80 border border-slate-800 hover:border-scitumCyan transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(0,180,216,0.22)]">
                     <div class="flex items-start justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-neonGreen/10 border border-neonGreen/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-scitumCyan/15 border border-scitumCyan/35 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
                             🛡️
                         </div>
-                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-neonGreen/10 text-neonGreen font-semibold">
-                            CVSS: 0.0 (SAFE)
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-scitumCyan/15 text-scitumLight font-semibold">
+                            ESCUDO 24/7
                         </span>
                     </div>
-                    <h3 class="font-display font-bold text-xl text-white group-hover:text-neonGreen transition-colors mb-2">
-                        0 Vulnerabilidades Críticas
+                    <h3 class="font-display font-bold text-xl text-white group-hover:text-scitumLight transition-colors mb-2">
+                        Ciberseguridad & SOC
                     </h3>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Que nuestros servidores, endpoints y aplicaciones duerman tan tranquilos esta Navidad como en Nochebuena, libres de cualquier Zero-Day inesperado.
+                        Por ser el escudo 24/7 de nuestros clientes, contener amenazas con precisión quirúrgica y mantener la resiliencia operativa incluso en los momentos más críticos. ¡Que el 2027 traiga tranquilidad, alertas limpias y grandes logros!
                     </p>
                 </article>
 
-                <!-- Tarjeta 2 -->
-                <article class="group p-6 rounded-2xl bg-midnight/80 border border-slate-800 hover:border-electricCyan transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(0,240,255,0.2)]">
+                <!-- Tarjeta 2: Preventa & Arquitectura -->
+                <article class="group p-6 rounded-2xl bg-scitumNavy/80 border border-slate-800 hover:border-cyberGold transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(255,209,102,0.22)]">
                     <div class="flex items-start justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-electricCyan/10 border border-electricCyan/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            🎅
+                        <div class="w-12 h-12 rounded-xl bg-cyberGold/15 border border-cyberGold/35 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            📐
                         </div>
-                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-electricCyan/10 text-electricCyan font-semibold">
-                            MFA: VERIFIED
-                        </span>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white group-hover:text-electricCyan transition-colors mb-2">
-                        100% Uptime & Zero-Trust
-                    </h3>
-                    <p class="text-sm text-slate-300 leading-relaxed">
-                        Que la única intrusión autorizada en estas fiestas sea la de Santa Claus por la chimenea, con token hardware y segundo factor de autenticación activado.
-                    </p>
-                </article>
-
-                <!-- Tarjeta 3 -->
-                <article class="group p-6 rounded-2xl bg-midnight/80 border border-slate-800 hover:border-festiveCrimson transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(255,42,95,0.2)]">
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-festiveCrimson/10 border border-festiveCrimson/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            🚨
-                        </div>
-                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-festiveCrimson/10 text-festiveCrimson font-semibold">
-                            ALERTAS P1: 0
-                        </span>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white group-hover:text-festiveCrimson transition-colors mb-2">
-                        Parches Aplicados a Tiempo
-                    </h3>
-                    <p class="text-sm text-slate-300 leading-relaxed">
-                        Por un 2027 sin llamadas de guardia a las 3:00 AM, sin incidentes P1 en días festivos y con ventanas de mantenimiento que siempre salgan a la primera.
-                    </p>
-                </article>
-
-                <!-- Tarjeta 4 -->
-                <article class="group p-6 rounded-2xl bg-midnight/80 border border-slate-800 hover:border-cyberGold transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(255,215,0,0.2)]">
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-cyberGold/10 border border-cyberGold/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            🔐
-                        </div>
-                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-cyberGold/10 text-cyberGold font-semibold">
-                            AES-256-GCM
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-cyberGold/15 text-cyberGold font-semibold">
+                            ARQUITECTURA & VISIÓN
                         </span>
                     </div>
                     <h3 class="font-display font-bold text-xl text-white group-hover:text-cyberGold transition-colors mb-2">
-                        Cifrado de Extremo a Extremo
+                        Preventa & Arquitectura
                     </h3>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Que la alegría, la salud, los nuevos proyectos y el éxito profesional lleguen a cada uno de ustedes y sus familias sin latencia ni pérdida de paquetes.
+                        Por diseñar soluciones a la medida, traducir desafíos tecnológicos complejos en propuestas claras y ganar la confianza técnica desde la primera conversación. ¡Por un 2027 lleno de proyectos innovadores y soluciones exitosas!
+                    </p>
+                </article>
+
+                <!-- Tarjeta 3: Área Comercial -->
+                <article class="group p-6 rounded-2xl bg-scitumNavy/80 border border-slate-800 hover:border-neonEmerald transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(6,214,160,0.22)]">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-neonEmerald/15 border border-neonEmerald/35 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            🚀
+                        </div>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-neonEmerald/15 text-neonEmerald font-semibold">
+                            CRECIMIENTO & ALIANZAS
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white group-hover:text-neonEmerald transition-colors mb-2">
+                        Área Comercial
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Por abrir puertas, impulsar cada cierre con energía y llevar la propuesta de valor de SCITUM cada vez más lejos. ¡Que el 2027 esté repleto de alianzas estratégicas, metas superadas y celebraciones memorables!
+                    </p>
+                </article>
+
+                <!-- Tarjeta 4: Administrativos & Soporte -->
+                <article class="group p-6 rounded-2xl bg-scitumNavy/80 border border-slate-800 hover:border-festiveRed transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(230,57,70,0.22)]">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-festiveRed/15 border border-festiveRed/35 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            ⚙️
+                        </div>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-festiveRed/15 text-rose-300 font-semibold">
+                            MOTOR OPERATIVO
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white group-hover:text-rose-300 transition-colors mb-2">
+                        Administrativos & Soporte
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Por ser el motor silencioso que mantiene cada proceso, contrato, gestión y operación en perfecta armonía. Sin su dedicación nada avanzaría con esta solidez. ¡Que el 2027 les traiga salud, bienestar y grandes satisfacciones!
                     </p>
                 </article>
             </div>
         </section>
 
-        <!-- 4. GENERADOR DE CREDENCIAL / PASE VIP NAVIDEÑO 2027 -->
-        <section class="bg-midnight/80 border border-cyberGold/30 rounded-2xl p-6 sm:p-10 backdrop-blur-md">
+        <!-- 5. GENERADOR DE CREDENCIAL / PASE VIP NAVIDEÑO SCITUM 2027 -->
+        <section class="bg-scitumNavy/85 border border-scitumCyan/30 rounded-3xl p-6 sm:p-10 backdrop-blur-md">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 
                 <!-- Formulario -->
                 <div class="lg:col-span-5 space-y-5">
                     <div class="space-y-2">
-                        <span class="text-xs font-bold tracking-widest uppercase text-cyberGold">// GENERADOR DE ACCESO FESTIVO</span>
+                        <span class="text-xs font-bold tracking-widest uppercase text-cyberGold">// CREDENCIAL FESTIVA PERSONALIZADA</span>
                         <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
-                            Tu Pase VIP Navideño 2027
+                            Tu Pase VIP SCITUM 2027
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-300">
-                            Personaliza tu credencial digital de celebración y comparte tu brindis con el resto del equipo.
+                            Ingresa tu nombre, elige tu área en SCITUM y comparte tu saludo navideño con tus compañeros por Teams, Slack o WhatsApp.
                         </p>
                     </div>
 
                     <div class="space-y-4">
                         <div>
                             <label for="memberName" class="block text-xs font-semibold text-slate-300 mb-1.5">
-                                Nombre o Alias / Handle:
+                                Nombre del Colaborador:
                             </label>
-                            <input type="text" id="memberName" maxlength="32" placeholder="Ej. Alex / @CyberGuardian"
+                            <input type="text" id="memberName" maxlength="34" placeholder="Ej. Andrea Martínez"
                                 oninput="updateBadge()"
-                                class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 focus:border-neonGreen focus:outline-none text-sm text-white placeholder-slate-500 transition-colors"/>
+                                class="w-full px-4 py-2.5 rounded-xl bg-scitumDeep border border-slate-700 focus:border-scitumCyan focus:outline-none text-sm text-white placeholder-slate-500 transition-colors"/>
                         </div>
 
                         <div>
                             <label for="memberRole" class="block text-xs font-semibold text-slate-300 mb-1.5">
-                                Especialidad / Escuadrón:
+                                Área / Equipo SCITUM:
                             </label>
                             <select id="memberRole" onchange="updateBadge()"
-                                class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 focus:border-electricCyan focus:outline-none text-sm text-white transition-colors">
-                                <option value="Analista SOC">🛡️ Analista SOC (Blue Team)</option>
-                                <option value="Pentester / Red Team">⚔️ Pentester / Red Team</option>
-                                <option value="Arquitecto de Seguridad">🏗️ Arquitecto de Seguridad</option>
-                                <option value="Threat Hunter">🎯 Threat Hunter & CTI</option>
-                                <option value="Ingeniero DevSecOps">⚙️ Ingeniero DevSecOps</option>
-                                <option value="CISO / Líder Cyber">👑 CISO / Líder de Ciberseguridad</option>
+                                class="w-full px-4 py-2.5 rounded-xl bg-scitumDeep border border-slate-700 focus:border-scitumCyan focus:outline-none text-sm text-white transition-colors">
+                                <option value="Ciberseguridad / SOC">🛡️ Ciberseguridad / SOC</option>
+                                <option value="Preventa">📐 Preventa & Arquitectura</option>
+                                <option value="Comercial">🚀 Área Comercial</option>
+                                <option value="Administrativos">⚙️ Administrativos & Soporte</option>
+                                <option value="Dirección">👑 Dirección & Liderazgo</option>
                             </select>
                         </div>
 
                         <div class="pt-1 flex flex-wrap gap-3">
                             <button onclick="copyToastMessage()" 
-                                class="flex-1 py-2.5 px-4 rounded-xl bg-cyberGold/15 border border-cyberGold/50 text-cyberGold hover:bg-cyberGold/25 text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2">
-                                <span>📋</span> Copiar Brindis para Slack/Teams
+                                class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-scitumBlue to-scitumCyan text-white hover:brightness-110 text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg">
+                                <span>📋</span> Copiar Saludo para Teams / WhatsApp
                             </button>
                         </div>
-                        <p id="copyFeedback" class="text-xs text-neonGreen hidden">
-                            ✓ ¡Brindis copiado al portapapeles! Pégalo en el canal del equipo.
+                        <p id="copyFeedback" class="text-xs text-neonEmerald hidden">
+                            ✓ ¡Saludo copiado al portapapeles! Listo para compartir con el equipo SCITUM.
                         </p>
                     </div>
                 </div>
 
-                <!-- Vista Previa de la Credencial VIP Animada -->
+                <!-- Vista Previa de la Credencial VIP SCITUM 2027 -->
                 <div class="lg:col-span-7 flex justify-center">
                     <div id="vipBadgeCard" class="vip-card w-full max-w-md rounded-2xl p-6 shadow-2xl animate-float">
-                        <!-- Cabecera de Credencial -->
-                        <div class="flex items-center justify-between border-b border-cyan-500/20 pb-4">
+                        <!-- Cabecera de Credencial con Logo SCITUM -->
+                        <div class="flex items-center justify-between border-b border-scitumCyan/25 pb-4">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-neonGreen to-electricCyan flex items-center justify-center text-obsidian font-black text-lg">
-                                    27
-                                </div>
+                                <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M32 4L54 13.5V30.5C54 44.8 44.6 56.4 32 60C19.4 56.4 10 44.8 10 30.5V13.5L32 4Z" fill="#0066cc" stroke="#48cae4" stroke-width="2.5"/>
+                                    <path d="M40 21H26.5C23.5 21 21.5 22.8 21.5 25.3C21.5 27.8 23.5 29.5 26.5 29.5H37.5C40.5 29.5 42.5 31.2 42.5 33.8C42.5 36.4 40.5 38.5 37.5 38.5H23" stroke="#90e0ef" stroke-width="4.5" stroke-linecap="round"/>
+                                </svg>
                                 <div>
-                                    <div class="text-[10px] tracking-widest text-electricCyan font-bold uppercase">CYBERSECURITY DIVISION</div>
+                                    <div class="text-[10px] tracking-[0.2em] text-scitumLight font-bold uppercase">SCITUM • EDICIÓN FESTIVA</div>
                                     <div class="font-display font-extrabold text-white text-base">PASE VIP NAVIDEÑO 2027</div>
                                 </div>
                             </div>
-                            <span class="px-2.5 py-1 rounded bg-festiveCrimson/20 border border-festiveCrimson/50 text-festiveCrimson text-[10px] font-bold">
-                                CLEARANCE: L5
+                            <span class="px-2.5 py-1 rounded bg-cyberGold/20 border border-cyberGold/50 text-cyberGold text-[10px] font-bold">
+                                VIP 2027
                             </span>
                         </div>
 
                         <!-- Cuerpo de Credencial -->
                         <div class="py-5 space-y-4">
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between gap-2">
                                 <div>
-                                    <div class="text-[10px] text-slate-400 uppercase">OPERADOR AUTORIZADO</div>
+                                    <div class="text-[10px] text-slate-400 uppercase tracking-wider">COLABORADOR SCITUM</div>
                                     <div id="badgeDisplayName" class="font-display font-black text-xl sm:text-2xl text-white tracking-wide">
-                                        AGENTE CYBER_2027
+                                        EQUIPO SCITUM 2027
                                     </div>
                                 </div>
                                 <div id="badgeEmoji" class="text-3xl">🛡️</div>
                             </div>
 
-                            <div class="inline-block px-3 py-1 rounded-lg bg-neonGreen/10 border border-neonGreen/30 text-neonGreen text-xs font-semibold">
-                                <span id="badgeDisplayRole">Analista SOC (Blue Team)</span>
+                            <div class="inline-block px-3 py-1 rounded-lg bg-scitumBlue/25 border border-scitumCyan/40 text-scitumLight text-xs font-semibold">
+                                <span id="badgeDisplayRole">Ciberseguridad / SOC</span>
                             </div>
 
-                            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-slate-800 text-xs text-slate-300 leading-relaxed italic">
-                                "<span id="badgeDisplayWish">Que tus logs siempre estén limpios, tus alertas sean precisas y tu 2027 esté lleno de éxitos y tranquilidad junto a los tuyos.</span>"
+                            <div class="p-3.5 rounded-xl bg-scitumDeep/85 border border-slate-800 text-xs text-slate-200 leading-relaxed italic">
+                                "<span id="badgeDisplayWish">Gracias por proteger cada operación con pasión y excelencia. ¡Que el 2027 llegue con salud, éxitos y grandes victorias junto a tus seres queridos!</span>"
                             </div>
                         </div>
 
                         <!-- Pie con Hash y Código QR Simulado -->
-                        <div class="pt-3 border-t border-cyan-500/20 flex items-center justify-between text-[10px] text-slate-400">
+                        <div class="pt-3 border-t border-scitumCyan/25 flex items-center justify-between text-[10px] text-slate-400">
                             <div class="space-y-0.5">
-                                <div>HASH: <span id="badgeHash" class="text-cyberGold font-mono">0xXMAS2027...F9A1</span></div>
-                                <div>VÁLIDO: <span class="text-neonGreen">DIC 2026 - DIC 2027</span></div>
+                                <div>ID_TOKEN: <span id="badgeHash" class="text-cyberGold font-mono">0xSCITUM...2027</span></div>
+                                <div>VIGENCIA: <span class="text-neonEmerald">NAVIDAD 2026 — AÑO NUEVO 2027</span></div>
                             </div>
                             <!-- Mini matriz SVG estilo QR -->
-                            <svg width="36" height="36" viewBox="0 0 36 36" class="text-electricCyan opacity-80">
+                            <svg width="36" height="36" viewBox="0 0 36 36" class="text-scitumLight opacity-85">
                                 <rect x="2" y="2" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/>
                                 <rect x="5" y="5" width="4" height="4" fill="currentColor"/>
                                 <rect x="24" y="2" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/>
                                 <rect x="27" y="5" width="4" height="4" fill="currentColor"/>
                                 <rect x="2" y="24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/>
                                 <rect x="5" y="27" width="4" height="4" fill="currentColor"/>
-                                <rect x="16" y="4" width="4" height="4" fill="#00ff88"/>
-                                <rect x="16" y="16" width="4" height="4" fill="#ffd700"/>
+                                <rect x="16" y="4" width="4" height="4" fill="#06d6a0"/>
+                                <rect x="16" y="16" width="4" height="4" fill="#ffd166"/>
                                 <rect x="24" y="16" width="4" height="4" fill="currentColor"/>
-                                <rect x="16" y="24" width="4" height="4" fill="#ff2a5f"/>
-                                <rect x="28" y="28" width="6" height="6" fill="#00ff88"/>
+                                <rect x="16" y="24" width="4" height="4" fill="#e63946"/>
+                                <rect x="28" y="28" width="6" height="6" fill="#00b4d8"/>
                             </svg>
                         </div>
                     </div>
@@ -578,48 +816,108 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer class="relative z-10 border-t border-slate-800/80 bg-obsidian/90 py-8 text-center text-xs text-slate-400 space-y-2">
-        <p class="text-slate-300 font-semibold">
-            Hecho con 💚, código limpio y espíritu festivo para nuestro Equipo de Ciberseguridad.
+    <!-- Footer Corporativo -->
+    <footer class="relative z-10 border-t border-scitumCyan/20 bg-scitumDeep/95 py-8 text-center text-xs text-slate-400 space-y-2">
+        <p class="text-slate-200 font-semibold">
+            🎄 Feliz Navidad y Próspero Año Nuevo 2027 a toda la familia <span class="text-scitumLight font-bold">SCITUM</span> 🎄
         </p>
         <p>
-            <span class="text-neonGreen">EOF</span> // Que el 2027 sea un año de innovación, resiliencia y grandes victorias.
+            Ciberseguridad • Preventa • Comercial • Administración // Unidos hacia un 2027 extraordinario.
         </p>
     </footer>
 
-    <!-- Lógica JavaScript: Efecto Terminal, Canvas Nieve Binaria + Fuegos Artificiales, Audio Chiptune y Credencial VIP -->
+    <!-- Lógica JavaScript -->
     <script>
         /* ==========================================================================
-           1. EFECTO MÁQUINA DE ESCRIBIR EN TERMINAL
+           1. SECUENCIA DE ENTRADA / INTRO CON TERMINAL FESTIVA Y SANTA BAILANDO
            ========================================================================== */
-        const commandText = 'sudo ./celebrate_holidays.sh --team="CyberSecurity" --year=2027';
-        const typewriterEl = document.getElementById('typewriterText');
-        const terminalOutputEl = document.getElementById('terminalOutput');
-        let charIndex = 0;
+        const introCommand = 'sudo ./scitum_xmas_2027.sh --all-teams --celebrate';
+        const introTypewriterEl = document.getElementById('introTypewriter');
+        const introProgressBar = document.getElementById('introProgressBar');
+        const introTimerText = document.getElementById('introTimerText');
+        const introOverlay = document.getElementById('introOverlay');
 
-        function runTypewriter() {
-            if (charIndex < commandText.length) {
-                typewriterEl.textContent += commandText.charAt(charIndex);
-                charIndex++;
-                setTimeout(runTypewriter, 45);
-            } else {
-                setTimeout(() => {
-                    terminalOutputEl.classList.remove('hidden');
-                }, 350);
+        let introCharIdx = 0;
+        let autoCloseTimeout = null;
+
+        function startIntroSequence() {
+            // Reiniciar estado visual de la intro
+            introCharIdx = 0;
+            introTypewriterEl.textContent = '';
+            introProgressBar.style.width = '5%';
+            introTimerText.textContent = 'Ejecutando secuencia festiva...';
+            ['logLine1', 'logLine2', 'logLine3', 'logLine4'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            function typeStep() {
+                if (introCharIdx < introCommand.length) {
+                    introTypewriterEl.textContent += introCommand.charAt(introCharIdx);
+                    introCharIdx++;
+                    const progress = Math.min(45, Math.round((introCharIdx / introCommand.length) * 45));
+                    introProgressBar.style.width = `${progress}%`;
+                    setTimeout(typeStep, 38);
+                } else {
+                    // Desplegar logs escalonados mientras Santa baila
+                    setTimeout(() => {
+                        document.getElementById('logLine1').classList.remove('hidden');
+                        introProgressBar.style.width = '62%';
+                    }, 350);
+
+                    setTimeout(() => {
+                        document.getElementById('logLine2').classList.remove('hidden');
+                        introProgressBar.style.width = '80%';
+                    }, 1050);
+
+                    setTimeout(() => {
+                        document.getElementById('logLine3').classList.remove('hidden');
+                        introProgressBar.style.width = '94%';
+                    }, 1750);
+
+                    setTimeout(() => {
+                        document.getElementById('logLine4').classList.remove('hidden');
+                        introProgressBar.style.width = '100%';
+                        introTimerText.textContent = '¡Listo! Entrando al micrositio SCITUM...';
+                    }, 2400);
+
+                    // Transición automática suave tras completar la secuencia
+                    autoCloseTimeout = setTimeout(() => {
+                        enterMicrosite();
+                    }, 4300);
+                }
             }
+
+            typeStep();
+        }
+
+        function enterMicrosite() {
+            if (autoCloseTimeout) clearTimeout(autoCloseTimeout);
+            introOverlay.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+            setTimeout(() => {
+                introOverlay.classList.add('hidden');
+                launchFireworkBurst();
+                launchFireworkBurst();
+            }, 650);
+        }
+
+        function replayIntro() {
+            if (autoCloseTimeout) clearTimeout(autoCloseTimeout);
+            introOverlay.classList.remove('hidden');
+            // Pequeño reflow para animar entrada
+            void introOverlay.offsetWidth;
+            introOverlay.classList.remove('opacity-0', 'pointer-events-none', 'scale-105');
+            startIntroSequence();
         }
 
         /* ==========================================================================
-           2. CANVAS: NIEVE BINARIA (0, 1 Y COPOS) + FUEGOS ARTIFICIALES DIGITALES
+           2. CANVAS: NIEVE SUAVE + DESTELLOS SCITUM + FUEGOS ARTIFICIALES AL CLIC
            ========================================================================== */
         const canvas = document.getElementById('cyberCanvas');
         const ctx = canvas.getContext('2d');
         let width, height;
         let snowParticles = [];
-        let fireworks = [];
         let fireworkParticles = [];
-        let isOverclocked = false;
+        let isCelebrationMode = false;
 
         function resizeCanvas() {
             width = canvas.width = window.innerWidth;
@@ -628,19 +926,18 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        // Inicializar partículas de nieve binaria
-        const glyphs = ['0', '1', '❄', '0', '1', '✦'];
-        const snowColors = ['#00ff88', '#00f0ff', '#ffffff', '#ffd700'];
+        const glyphs = ['❄', '✦', '•', '❄', '✧', '0', '1'];
+        const snowColors = ['#ffffff', '#48cae4', '#00b4d8', '#ffd166'];
 
         function initSnow() {
-            const count = Math.min(Math.floor(width / 14), 110);
+            const count = Math.min(Math.floor(width / 14), 105);
             snowParticles = [];
             for (let i = 0; i < count; i++) {
                 snowParticles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    speedY: 0.6 + Math.random() * 1.4,
-                    speedX: (Math.random() - 0.5) * 0.6,
+                    speedY: 0.55 + Math.random() * 1.3,
+                    speedX: (Math.random() - 0.5) * 0.55,
                     size: 10 + Math.random() * 6,
                     glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
                     color: snowColors[Math.floor(Math.random() * snowColors.length)],
@@ -650,35 +947,40 @@
         }
         initSnow();
 
-        // Clase para Fuegos Artificiales Digitales
         function launchFireworkBurst(customX, customY) {
             const targetX = customX || (width * 0.15 + Math.random() * width * 0.7);
-            const targetY = customY || (height * 0.12 + Math.random() * height * 0.4);
-            const palette = ['#00ff88', '#00f0ff', '#ff2a5f', '#ffd700'];
+            const targetY = customY || (height * 0.14 + Math.random() * height * 0.38);
+            const palette = ['#00b4d8', '#48cae4', '#ffd166', '#e63946', '#06d6a0'];
             const color = palette[Math.floor(Math.random() * palette.length)];
 
-            const particleCount = 42;
+            const particleCount = 44;
             for (let i = 0; i < particleCount; i++) {
                 const angle = (Math.PI * 2 * i) / particleCount;
-                const speed = 1.5 + Math.random() * 3.8;
+                const speed = 1.6 + Math.random() * 3.8;
                 fireworkParticles.push({
                     x: targetX,
                     y: targetY,
                     vx: Math.cos(angle) * speed,
                     vy: Math.sin(angle) * speed,
                     alpha: 1,
-                    decay: 0.014 + Math.random() * 0.015,
+                    decay: 0.014 + Math.random() * 0.014,
                     color: color,
-                    char: Math.random() > 0.5 ? (Math.random() > 0.5 ? '1' : '0') : '•'
+                    char: Math.random() > 0.45 ? '✦' : '•'
                 });
             }
         }
 
+        // Fuegos artificiales interactivos al hacer clic en el fondo
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('button') && !e.target.closest('input') && !e.target.closest('select') && !e.target.closest('.led-node')) {
+                launchFireworkBurst(e.clientX, e.clientY);
+            }
+        });
+
         function animateCanvas() {
             ctx.clearRect(0, 0, width, height);
 
-            // Dibujar nieve binaria
-            const speedMultiplier = isOverclocked ? 2.4 : 1;
+            const speedMultiplier = isCelebrationMode ? 2.2 : 1;
             snowParticles.forEach(p => {
                 p.y += p.speedY * speedMultiplier;
                 p.x += p.speedX * speedMultiplier;
@@ -698,17 +1000,15 @@
                 ctx.restore();
             });
 
-            // Lanzar fuegos artificiales automáticos en Modo Overclock
-            if (isOverclocked && Math.random() < 0.06) {
+            if (isCelebrationMode && Math.random() < 0.06) {
                 launchFireworkBurst();
             }
 
-            // Actualizar y dibujar explosiones de fuegos artificiales
             for (let i = fireworkParticles.length - 1; i >= 0; i--) {
                 const fp = fireworkParticles[i];
                 fp.x += fp.vx;
                 fp.y += fp.vy;
-                fp.vy += 0.04; // gravedad suave
+                fp.vy += 0.04;
                 fp.alpha -= fp.decay;
 
                 if (fp.alpha <= 0) {
@@ -719,7 +1019,7 @@
                 ctx.save();
                 ctx.globalAlpha = fp.alpha;
                 ctx.fillStyle = fp.color;
-                ctx.font = 'bold 12px "JetBrains Mono", monospace';
+                ctx.font = 'bold 13px "JetBrains Mono", monospace';
                 ctx.fillText(fp.char, fp.x, fp.y);
                 ctx.restore();
             }
@@ -728,22 +1028,20 @@
         }
 
         /* ==========================================================================
-           3. INTERACTIVIDAD DEL ÁRBOL LED Y MODO OVERCLOCK
+           3. INTERACTIVIDAD DEL ÁRBOL LED Y MODO CELEBRACIÓN 2027
            ========================================================================== */
         const ledNodes = document.querySelectorAll('.led-node');
-        const ledColors = ['#00ff88', '#00f0ff', '#ff2a5f', '#ffd700'];
+        const ledColors = ['#00b4d8', '#ffd166', '#06d6a0', '#e63946', '#48cae4'];
 
-        // Parpadeo orgánico de las luces LED del árbol
         setInterval(() => {
             ledNodes.forEach((node, idx) => {
-                if (isOverclocked || Math.random() > 0.65) {
+                if (isCelebrationMode || Math.random() > 0.65) {
                     const nextColor = ledColors[(idx + Math.floor(Math.random() * ledColors.length)) % ledColors.length];
                     node.setAttribute('fill', nextColor);
                 }
             });
         }, 550);
 
-        // Clic en cada nodo del árbol
         ledNodes.forEach(node => {
             node.addEventListener('click', () => {
                 const title = node.getAttribute('data-title');
@@ -755,24 +1053,24 @@
         function inspectNode(title, desc) {
             const titleEl = document.getElementById('nodeTitle');
             const descEl = document.getElementById('nodeDesc');
-            titleEl.textContent = `⚡ Módulo Activo: ${title}`;
+            titleEl.textContent = `✨ Pilar SCITUM: ${title}`;
             descEl.textContent = desc;
         }
 
         function toggleOverclock() {
-            isOverclocked = !isOverclocked;
+            isCelebrationMode = !isCelebrationMode;
             const btn = document.getElementById('overclockBtn');
             const label = document.getElementById('overclockLabel');
             const status = document.getElementById('overclockStatus');
             const backdrop = document.getElementById('treeGlowBackdrop');
 
-            if (isOverclocked) {
-                label.textContent = 'Desactivar Modo Overclock';
-                btn.classList.remove('from-neonGreen', 'to-electricCyan');
-                btn.classList.add('from-festiveCrimson', 'to-cyberGold');
-                status.textContent = '🔥 OVERCLOCK ACTIVO: Frecuencia 5.2 GHz | Fuegos artificiales y luces al máximo.';
+            if (isCelebrationMode) {
+                label.textContent = 'Pausar Modo Celebración';
+                btn.classList.remove('from-scitumBlue', 'to-scitumCyan');
+                btn.classList.add('from-festiveRed', 'to-cyberGold');
+                status.textContent = '🎉 ¡Modo Celebración 2027 activo! Fuegos artificiales y música festiva encendidos.';
                 status.classList.add('text-cyberGold');
-                backdrop.classList.remove('bg-neonGreen/10');
+                backdrop.classList.remove('bg-scitumBlue/25');
                 backdrop.classList.add('bg-cyberGold/25', 'scale-125');
                 launchFireworkBurst();
                 launchFireworkBurst();
@@ -780,31 +1078,30 @@
                     startChiptune();
                 }
             } else {
-                label.textContent = 'Activar Modo Overclock Festivo';
-                btn.classList.remove('from-festiveCrimson', 'to-cyberGold');
-                btn.classList.add('from-neonGreen', 'to-electricCyan');
-                status.textContent = 'Estado del reloj: Frecuencia nominal (60 Hz). Listo para overclocking navideño.';
+                label.textContent = 'Activar Modo Celebración 2027';
+                btn.classList.remove('from-festiveRed', 'to-cyberGold');
+                btn.classList.add('from-scitumBlue', 'to-scitumCyan');
+                status.textContent = 'Tip: También puedes hacer clic en cualquier parte del cielo para lanzar fuegos artificiales.';
                 status.classList.remove('text-cyberGold');
                 backdrop.classList.remove('bg-cyberGold/25', 'scale-125');
-                backdrop.classList.add('bg-neonGreen/10');
+                backdrop.classList.add('bg-scitumBlue/25');
             }
         }
 
         /* ==========================================================================
-           4. SINTETIZADOR DE VILLANCICO 8-BIT (WEB AUDIO API SIN ARCHIVOS EXTERNOS)
+           4. SINTETIZADOR DE VILLANCICO 8-BIT (JINGLE BELLS - WEB AUDIO API)
            ========================================================================== */
         let audioCtx = null;
         let isPlayingAudio = false;
         let melodyTimer = null;
 
-        // Melodía de "Jingle Bells" en frecuencias Hz + duración en ms
         const jingleBellsNotes = [
-            { f: 329.63, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 440 }, // E E E
-            { f: 329.63, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 440 }, // E E E
-            { f: 329.63, d: 220 }, { f: 392.00, d: 220 }, { f: 261.63, d: 320 }, { f: 293.66, d: 140 }, { f: 329.63, d: 650 }, // E G C D E
-            { f: 349.23, d: 220 }, { f: 349.23, d: 220 }, { f: 349.23, d: 320 }, { f: 349.23, d: 140 }, // F F F F
-            { f: 349.23, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 220 }, // F E E E
-            { f: 329.63, d: 220 }, { f: 293.66, d: 220 }, { f: 293.66, d: 220 }, { f: 329.63, d: 220 }, { f: 293.66, d: 420 }, { f: 392.00, d: 450 } // E D D E D G
+            { f: 329.63, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 440 },
+            { f: 329.63, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 440 },
+            { f: 329.63, d: 220 }, { f: 392.00, d: 220 }, { f: 261.63, d: 320 }, { f: 293.66, d: 140 }, { f: 329.63, d: 650 },
+            { f: 349.23, d: 220 }, { f: 349.23, d: 220 }, { f: 349.23, d: 320 }, { f: 349.23, d: 140 },
+            { f: 349.23, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 220 }, { f: 329.63, d: 220 },
+            { f: 329.63, d: 220 }, { f: 293.66, d: 220 }, { f: 293.66, d: 220 }, { f: 329.63, d: 220 }, { f: 293.66, d: 420 }, { f: 392.00, d: 450 }
         ];
 
         function playTone(freq, duration) {
@@ -817,10 +1114,10 @@
 
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            osc.type = 'square'; // Onda cuadrada clásica 8-bit
+            osc.type = 'triangle';
             osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
 
-            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration / 1000);
 
             osc.connect(gain);
@@ -866,40 +1163,41 @@
             const text = document.getElementById('audioText');
             if (isPlayingAudio) {
                 icon.textContent = '🔊';
-                text.textContent = 'Silenciar Villancico';
+                text.textContent = 'Silenciar';
             } else {
                 icon.textContent = '🔇';
-                text.textContent = 'Activar Villancico 8-Bit';
+                text.textContent = 'Villancico 8-Bit';
             }
         }
 
         /* ==========================================================================
-           5. GENERADOR DE CREDENCIAL VIP NAVIDEÑA 2027
+           5. GENERADOR DE CREDENCIAL / PASE VIP NAVIDEÑO SCITUM 2027
            ========================================================================== */
-        const roleWishes = {
-            'Analista SOC': {
+        const areaWishes = {
+            'Ciberseguridad / SOC': {
                 emoji: '🛡️',
-                wish: 'Que tus dashboards brillen solo con luces navideñas, tus alertas sean siempre verdaderos positivos y tu 2027 sea de total tranquilidad.'
+                label: 'Ciberseguridad / SOC',
+                wish: 'Gracias por proteger cada operación 24/7 con pasión y excelencia. ¡Que el 2027 llegue con alertas tranquilas, salud y grandes victorias junto a los tuyos!'
             },
-            'Pentester / Red Team': {
-                emoji: '⚔️',
-                wish: 'Que encuentres todas las banderas del éxito en 2027, escales privilegios hacia tus mayores metas y disfrutes de unas fiestas sin bloqueos.'
+            'Preventa': {
+                emoji: '📐',
+                label: 'Preventa & Arquitectura',
+                wish: 'Gracias por diseñar soluciones brillantes que abren camino y conquistan la confianza de nuestros clientes. ¡Por un 2027 lleno de proyectos ganadores!'
             },
-            'Arquitecto de Seguridad': {
-                emoji: '🏗️',
-                wish: 'Que cada diseño en 2027 sea tan sólido como un búnker Zero-Trust y tan armonioso como una noche de paz en familia.'
+            'Comercial': {
+                emoji: '🚀',
+                label: 'Área Comercial',
+                wish: 'Gracias por tu energía, cercanía y empuje para llevar a SCITUM cada vez más lejos. ¡Que el 2027 esté repleto de metas superadas y grandes celebraciones!'
             },
-            'Threat Hunter': {
-                emoji: '🎯',
-                wish: 'Que en 2027 caces grandes oportunidades, mantengas cada amenaza a raya y celebres estas fiestas con la satisfacción del deber cumplido.'
-            },
-            'Ingeniero DevSecOps': {
+            'Administrativos': {
                 emoji: '⚙️',
-                wish: 'Que todos tus pipelines desplieguen felicidad en verde, cero regresiones y un 2027 automatizado hacia el éxito.'
+                label: 'Administrativos & Soporte',
+                wish: 'Gracias por ser el motor que mantiene cada proceso en armonía y hace posible cada logro del equipo. ¡Feliz Navidad y un 2027 lleno de bienestar y éxitos!'
             },
-            'CISO / Líder Cyber': {
+            'Dirección': {
                 emoji: '👑',
-                wish: 'Gracias por guiar al escuadrón con visión y liderazgo. ¡Por un 2027 con riesgo residual mínimo y logros extraordinarios!'
+                label: 'Dirección & Liderazgo',
+                wish: 'Gracias por guiar a la familia SCITUM con visión, inspiración y respaldo constante. ¡Por un 2027 de crecimiento histórico y logros compartidos!'
             }
         };
 
@@ -909,19 +1207,19 @@
                 hash = ((hash << 5) - hash) + str.charCodeAt(i);
                 hash |= 0;
             }
-            return '0x' + Math.abs(hash).toString(16).toUpperCase().padStart(8, 'F');
+            return '0x' + Math.abs(hash).toString(16).toUpperCase().padStart(6, 'F');
         }
 
         function updateBadge() {
             const nameInput = document.getElementById('memberName').value.trim();
             const roleSelect = document.getElementById('memberRole').value;
-            const displayName = nameInput ? nameInput.toUpperCase() : 'AGENTE CYBER_2027';
-            const roleData = roleWishes[roleSelect] || roleWishes['Analista SOC'];
+            const displayName = nameInput ? nameInput.toUpperCase() : 'EQUIPO SCITUM 2027';
+            const areaData = areaWishes[roleSelect] || areaWishes['Ciberseguridad / SOC'];
 
             document.getElementById('badgeDisplayName').textContent = displayName;
-            document.getElementById('badgeDisplayRole').textContent = roleSelect;
-            document.getElementById('badgeEmoji').textContent = roleData.emoji;
-            document.getElementById('badgeDisplayWish').textContent = roleData.wish;
+            document.getElementById('badgeDisplayRole').textContent = areaData.label;
+            document.getElementById('badgeEmoji').textContent = areaData.emoji;
+            document.getElementById('badgeDisplayWish').textContent = areaData.wish;
             document.getElementById('badgeHash').textContent = `${simpleHash(displayName + roleSelect)}...2027`;
         }
 
@@ -930,9 +1228,8 @@
             const role = document.getElementById('badgeDisplayRole').textContent;
             const wish = document.getElementById('badgeDisplayWish').textContent;
 
-            const message = `🎄🛡️ ¡Feliz Navidad y Próspero Año Nuevo 2027, equipo! 🛡️🎄\nOperador: ${name} (${role})\n"${wish}"\n#CyberNavidad2027 #ZeroTrust #BlueTeam #RedTeam`;
+            const message = `🎄🛡️ ¡Feliz Navidad y Próspero Año Nuevo 2027, familia SCITUM! 🛡️🎄\nColaborador: ${name} (${role})\n"${wish}"\n#SCITUM #Navidad2027 #UnSoloEquipo`;
 
-            // Uso de textarea temporal + execCommand para máxima compatibilidad en iframes
             const tempTextArea = document.createElement('textarea');
             tempTextArea.value = message;
             document.body.appendChild(tempTextArea);
@@ -948,9 +1245,8 @@
             }, 3500);
         }
 
-        // Inicialización al cargar la ventana
         window.onload = function() {
-            runTypewriter();
+            startIntroSequence();
             animateCanvas();
             updateBadge();
         };
